@@ -1,0 +1,85 @@
+import { expect, test, type Page } from "@playwright/test";
+import { checkPage, trackErrors } from "./utils/layout";
+
+async function remplir(page: Page) {
+  await page.getByLabel("Votre nom").fill("Awa Ndong");
+  await page.getByLabel("Adresse e-mail").fill("awa@exemple.ga");
+  await page.getByLabel("Nom de l'entreprise").fill("Boutique Awa");
+  await page.getByLabel("Secteur d'activité").selectOption("Commerce & Distribution");
+  await page.getByLabel("Téléphone").fill("+241 77 12 34 56");
+  await page.getByLabel("Budget annuel (XAF)").selectOption("500k-2m");
+  await page.getByLabel("Refondre mon identité visuelle").check();
+  await page.getByLabel(/J'accepte la politique de confidentialité/).check();
+}
+
+test.describe("Audit gratuit", () => {
+  test("s'affiche sans erreur ni débordement", async ({ page }, testInfo) => {
+    const { errors } = trackErrors(page);
+    await page.goto("/audit-gratuit");
+    await expect(page.getByRole("heading", { level: 1, name: "Prêt à décupler votre impact ?" })).toBeVisible();
+    await checkPage(page, testInfo, "audit-gratuit", errors);
+  });
+
+  test("affiche les erreurs en français sous les champs", async ({ page }) => {
+    await page.goto("/audit-gratuit");
+    await page.getByRole("button", { name: "Recevoir mon audit gratuit" }).click();
+    await expect(page.getByText("Indiquez votre nom.")).toBeVisible();
+    await expect(page.getByText("Adresse e-mail invalide.")).toBeVisible();
+    await expect(page.getByText("Cochez au moins un besoin.")).toBeVisible();
+    await expect(page.getByText("Vous devez accepter la politique de confidentialité.")).toBeVisible();
+    await expect(page.getByLabel("Votre nom")).toHaveAttribute("aria-invalid", "true");
+  });
+
+  test("téléphone invalide", async ({ page }) => {
+    await page.goto("/audit-gratuit");
+    await page.getByLabel("Téléphone").fill("12");
+    await page.getByLabel("Téléphone").blur();
+    await expect(page.getByText("Numéro de téléphone invalide.")).toBeVisible();
+  });
+
+  test("envoi réussi avec un fichier joint → écran de succès + WhatsApp", async ({ page }) => {
+    let corps: Record<string, unknown> | null = null;
+    await page.route("**/api/audit/upload-urls", (r) =>
+      r.fulfill({ json: { uploadId: "3f1c2b9e-8a4d-4c7b-9f0e-1a2b3c4d5e6f", uploads: [{ path: "3f1c2b9e-8a4d-4c7b-9f0e-1a2b3c4d5e6f/1-logo.png", token: "t" }] } }));
+    await page.route("**/storage/v1/object/upload/sign/**", (r) => r.fulfill({ json: { Key: "audit-fichiers/x" } }));
+    await page.route("**/api/audit", async (r) => { corps = r.request().postDataJSON(); await r.fulfill({ json: { ok: true, id: "d1" } }); });
+
+    await page.goto("/audit-gratuit");
+    await remplir(page);
+    await page.locator('input[type="file"]').first().setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: Buffer.from([137, 80, 78, 71]) });
+    await expect(page.getByText("logo.png")).toBeVisible();
+    await page.getByRole("button", { name: "Recevoir mon audit gratuit" }).click();
+
+    await expect(page.getByRole("heading", { name: /Merci Awa Ndong/ })).toBeVisible();
+    await expect(page.getByRole("main").getByText(/Nous vous répondons sous 24h ouvrables/)).toBeVisible();
+    await expect(page.getByRole("link", { name: "Continuer sur WhatsApp" })).toHaveAttribute("href", /wa\.me/);
+    expect(corps).toMatchObject({ uploadId: "3f1c2b9e-8a4d-4c7b-9f0e-1a2b3c4d5e6f", fichiers: ["3f1c2b9e-8a4d-4c7b-9f0e-1a2b3c4d5e6f/1-logo.png"], consentMarketing: false });
+  });
+
+  test("refuse un fichier trop lourd sans l'envoyer", async ({ page }) => {
+    await page.goto("/audit-gratuit");
+    await page.locator('input[type="file"]').first().setInputFiles({ name: "gros.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(10 * 1024 * 1024 + 1) });
+    await expect(page.getByText("10 Mo maximum par fichier.")).toBeVisible();
+    await expect(page.getByText("gros.pdf")).toHaveCount(0);
+  });
+
+  test("erreur serveur → message clair et WhatsApp de secours", async ({ page }) => {
+    await page.route("**/api/audit", (r) => r.fulfill({ status: 500, json: { ok: false, code: "enregistrement_impossible" } }));
+    await page.goto("/audit-gratuit");
+    await remplir(page);
+    await page.getByRole("button", { name: "Recevoir mon audit gratuit" }).click();
+    const alerte = page.getByRole("alert").filter({ hasText: "L'envoi a échoué" });
+    await expect(alerte).toBeVisible();
+    await expect(alerte.getByRole("link", { name: "Écrire sur WhatsApp" })).toBeVisible();
+  });
+
+  test("le bouton WhatsApp flottant ne cache pas le bouton d'envoi", async ({ page }) => {
+    await page.goto("/audit-gratuit");
+    const envoyer = page.getByRole("button", { name: "Recevoir mon audit gratuit" });
+    await envoyer.scrollIntoViewIfNeeded();
+    const a = await envoyer.boundingBox();
+    const b = await page.getByRole("link", { name: "Nous écrire sur WhatsApp" }).boundingBox();
+    const chevauche = a && b && a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+    expect(chevauche).toBeFalsy();
+  });
+});

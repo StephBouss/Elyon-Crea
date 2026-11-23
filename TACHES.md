@@ -48,10 +48,10 @@ Une tâche est cochée seulement quand build, lint, tests et tests Playwright pa
 - [ ] 25. [Claude] Appel final + Google + vitesse mobile ≥ 90 (tâche 21)
 
 ## Étape 1 · Lot 5 — Audit gratuit
-- [ ] 26. [Claude] Règles du formulaire (tâche 22)
-- [ ] 27. [Claude] Anti-spam, enregistrement, e-mails (tâche 23)
-- [ ] 28. [Claude] E-mails et routes serveur (tâche 24)
-- [ ] 29. [Claude] Page Audit gratuit (tâche 25)
+- [x] 26. [Claude] Règles du formulaire (tâche 22) ✅ (2026-11-23 — build et lint OK · 108/108 tests unitaires · Playwright 144/144 · captures vérifiées)
+- [x] 27. [Claude] Anti-spam, enregistrement, e-mails (tâche 23) ✅ (2026-11-23 — build et lint OK · 108/108 tests unitaires · Playwright 144/144 · captures vérifiées)
+- [x] 28. [Claude] E-mails et routes serveur (tâche 24) ✅ (2026-11-23 — build et lint OK · 108/108 tests unitaires · Playwright 144/144 · captures vérifiées)
+- [x] 29. [Claude] Page Audit gratuit (tâche 25) ✅ (2026-11-23 — build et lint OK · 108/108 tests unitaires · Playwright 144/144 · captures vérifiées)
 
 ## Étape 1 · Lot 6 — Autres pages
 - [ ] 30. [Claude] Page Réalisations (tâche 26)
