@@ -1,6 +1,6 @@
 import type { StackItem } from "./types";
 
-/** Valeurs de la maquette à faire valider avant publication. */
+/** Valeurs confirmées par Steph le 2026-11-23 (total 990 000 FCFA). */
 export const STACK_ITEMS: StackItem[] = [
   { label: "Logo relooké + charte graphique complète", valeur: 200000 },
   { label: "Site vitrine / landing page mobile-first", valeur: 350000 },
