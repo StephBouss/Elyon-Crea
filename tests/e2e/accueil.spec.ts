@@ -215,6 +215,12 @@ test.describe("Accueil", () => {
     await expect(stats).not.toContainText("98");
   });
 
+  test("problème → solution", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByText("Une image qui fait « amateur »")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Réserve ton offre" })).toHaveAttribute("href", "/#formules");
+  });
+
   test("s’affiche sans erreur ni débordement", async ({ page }, testInfo) => {
     const { errors } = trackErrors(page);
     await page.goto("/");

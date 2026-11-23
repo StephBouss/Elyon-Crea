@@ -37,7 +37,7 @@ Une tâche est cochée seulement quand build, lint, tests et tests Playwright pa
 
 ## Étape 1 · Lot 4b — Landing : le message
 - [x] 18. [Claude] Chiffres clés géants (tâche 14) ✅ (build et lint OK · 67/67 tests unitaires · Playwright 96/96 · captures vérifiées)
-- [ ] 19. [Claude] Problème → Solution (tâche 15)
+- [x] 19. [Claude] Problème → Solution (tâche 15) ✅ (build et lint OK · 67/67 tests unitaires · Playwright 104/104 · captures vérifiées)
 - [ ] 20. [Claude] Ce que contient l'offre + places en temps réel (tâche 16)
 
 ## Étape 1 · Lot 4c — Landing : l'offre et la fin
