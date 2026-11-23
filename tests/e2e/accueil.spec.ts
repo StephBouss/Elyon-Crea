@@ -204,6 +204,17 @@ test.describe("Accueil", () => {
     }
   });
 
+  test("chiffres clés : 4 indicateurs, aucun chiffre inventé", async ({ page }) => {
+    await page.goto("/");
+    const stats = page.getByRole("region", { name: "Chiffres clés" });
+    for (const label of ["Projets livrés", "Clients satisfaits", "Années d'expérience", "Taux de satisfaction"]) {
+      await expect(stats.getByText(label)).toBeVisible();
+    }
+    await expect(stats.getByText("[À CONFIRMER]")).toHaveCount(4);
+    await expect(stats).not.toContainText("+250");
+    await expect(stats).not.toContainText("98");
+  });
+
   test("s’affiche sans erreur ni débordement", async ({ page }, testInfo) => {
     const { errors } = trackErrors(page);
     await page.goto("/");

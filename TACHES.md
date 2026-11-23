@@ -36,7 +36,7 @@ Une tâche est cochée seulement quand build, lint, tests et tests Playwright pa
 - [x] 17. [Claude] Hero plein écran avec les 4 messages (tâche 13) ✅ (build et lint OK · 62/62 tests unitaires · Playwright 88/88 · captures vérifiées)
 
 ## Étape 1 · Lot 4b — Landing : le message
-- [ ] 18. [Claude] Chiffres clés géants (tâche 14)
+- [x] 18. [Claude] Chiffres clés géants (tâche 14) ✅ (build et lint OK · 67/67 tests unitaires · Playwright 96/96 · captures vérifiées)
 - [ ] 19. [Claude] Problème → Solution (tâche 15)
 - [ ] 20. [Claude] Ce que contient l'offre + places en temps réel (tâche 16)
 
