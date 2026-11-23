@@ -18,3 +18,10 @@ export function ipDepuisEnTetes(headers: Headers): string {
     "inconnue"
   );
 }
+
+/** Sel secret d'anonymisation. Sans lui, une empreinte d'IPv4 se retrouve en quelques secondes. */
+export function selIp(): string {
+  const sel = process.env.IP_HASH_SALT ?? "";
+  if (sel.length < 16) console.error("[audit] IP_HASH_SALT absent ou trop court : les adresses IP sont mal anonymisées.");
+  return sel;
+}

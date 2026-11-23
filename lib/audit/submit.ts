@@ -79,7 +79,10 @@ export async function soumettreAudit(data: AuditSubmission, ipHash: string, deps
     deps.envoyerConfirmation(email),
   ]);
   const statut = { notification: notification.status === "fulfilled", confirmation: confirmation.status === "fulfilled" };
-  if (!statut.notification || !statut.confirmation) console.error("[audit] envoi d'e-mail en échec", id, statut);
+  if (!statut.notification || !statut.confirmation) {
+    const raison = (r: PromiseSettledResult<void>) => (r.status === "rejected" ? String(r.reason?.message ?? r.reason) : "ok");
+    console.error("[audit] envoi d'e-mail en échec", id, { notification: raison(notification), confirmation: raison(confirmation) });
+  }
   await deps.noterEnvois(id, statut).catch((e) => console.error("[audit] statut e-mails non noté", e));
 
   return { ok: true, id };
