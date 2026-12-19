@@ -46,7 +46,7 @@ Une tâche est cochée seulement quand build, lint, tests et tests Playwright pa
 ## Étape 1 · Lot 4c — Landing : l'offre et la fin
 - [x] 21. [Claude] 11 cartes d’expertise Banani avec détail des prestations au survol, au toucher et au clavier (tâche 17). Vérifié le 19 décembre 2026 sur les huit configurations Playwright.
 - [x] 22. [Claude] Formules (tâche 18) ✅ (2026-12-19 — build et lint OK · 109/109 tests unitaires · Playwright 184/184 · captures vérifiées) — Envol 360° à 500 000 FCFA lue dans Supabase ; Découverte et Signature restent masquées
-- [ ] 23. [Claude] Galerie de réalisations Banani (tâche 19). Grille intégrée avec illustrations de domaines en attendant les projets clients validés.
+- [x] 23. [Claude] Galerie de réalisations ✅ (2026-12-19 · 4 sites clients publiés avec capture et lien « Voir le site » : NCE SARL, ADB Immo, Iwadu Cash, AF2G · colonne `lien` ajoutée dans Supabase)
 - [x] 24. [Claude] Garantie + FAQ ✅ (2026-12-19 · les 5 questions publiées, question 4 alignée sur la Garantie · Playwright 7 tailles)
 - [x] 25. [Claude] Appel final + Google + vitesse mobile ≥ 90 (tâche 21) ✅ (2026-12-19 — build et lint OK · 109/109 tests unitaires · Playwright 184/184 · captures vérifiées) — plan du site, robots, fiche agence Google, image d’aperçu ; Lighthouse mobile accueil 91–93 (accessibilité, bonnes pratiques, référencement 100), audit gratuit 98
 

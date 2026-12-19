@@ -46,11 +46,17 @@ describe("mapPlaces", () => {
 describe("mapRealisation", () => {
   const row = {
     id: "r1", titre: "T", client: "C", categorie: "Branding & Print", resultat: "R", description: "D",
-    image_path: "projet-1.jpg", ordre: 1, publie: true, created_at: "", updated_at: "",
+    image_path: "projet-1.jpg", lien: null, ordre: 1, publie: true, created_at: "", updated_at: "",
   };
   it("construit l'URL publique de l'image", () => {
     const r = mapRealisation(row, (p) => `https://cdn/${p}`);
     expect(r.imageUrl).toBe("https://cdn/projet-1.jpg");
+    expect(r.lien).toBeNull();
+  });
+  it("garde une image du site (chemin commençant par /) et le lien du projet", () => {
+    const r = mapRealisation({ ...row, image_path: "/images/realisations/nce-sarl.webp", lien: "https://nce-sarl.com" }, (p) => `https://cdn/${p}`);
+    expect(r.imageUrl).toBe("/images/realisations/nce-sarl.webp");
+    expect(r.lien).toBe("https://nce-sarl.com");
   });
   it("utilise l'image provisoire si aucune image", () => {
     const r = mapRealisation({ ...row, image_path: null }, (p) => p);

@@ -3,9 +3,9 @@ import { cn } from "@/lib/utils";
 /** Largeur et marges communes à toutes les sections. */
 export const CONTENEUR = "mx-auto w-full max-w-7xl px-5 md:px-10";
 /** Rythme vertical des sections. */
-export const SECTION = "py-20 md:py-28 lg:py-32";
-/** Grand titre de section : Montserrat 700, très présent, y compris sur mobile. */
-export const GRAND_TITRE = "font-display text-[clamp(2.125rem,5.4vw,4rem)] leading-[1.05] font-bold tracking-[-0.03em] text-balance text-ink";
+export const SECTION = "py-16 md:py-24 lg:py-28";
+/** Grand titre de section : Montserrat 600, net sans être massif. */
+export const GRAND_TITRE = "font-display text-[clamp(1.875rem,3.6vw,2.875rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-balance text-ink";
 
 /**
  * Surtitre de la charte : capitales Montserrat, précédées d'un point cyan
@@ -51,13 +51,13 @@ export function TitreSection({ id, label, titre, accent, texte, centre = true, c
   className?: string;
 }) {
   return (
-    <header className={cn("mb-12 max-w-4xl md:mb-16", centre && "mx-auto text-center", className)}>
+    <header className={cn("mb-10 max-w-3xl md:mb-14", centre && "mx-auto text-center", className)}>
       <Surtitre clair={clair}>{label}</Surtitre>
       <h2 id={id} data-titre className={cn(GRAND_TITRE, "mt-5")}>
         <AvecAccent texte={titre} accent={accent} clair={clair} />
       </h2>
       {texte && (
-        <p data-apparition className={cn("text-body-lg mt-6 text-pretty text-ink-muted", centre ? "mx-auto max-w-2xl" : "max-w-2xl")}>
+        <p data-apparition className={cn("text-body-lg mt-5 text-pretty text-ink-muted", centre ? "mx-auto max-w-2xl" : "max-w-2xl")}>
           {texte}
         </p>
       )}

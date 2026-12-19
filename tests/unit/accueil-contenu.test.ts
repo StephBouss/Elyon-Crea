@@ -36,7 +36,7 @@ it("affiche les cartes, les projets et les questions publiés lorsque la base r�
   vi.mocked(getPlaces).mockResolvedValue({ total: 5, restantes: 0 });
   vi.mocked(getRealisations).mockResolvedValue([{
     id: "r", titre: "Projet publié", client: "Client test", resultat: "Identité déployée",
-    description: "", categorie: "Print", imageUrl: "/photo-test.webp",
+    description: "", categorie: "Print", imageUrl: "/photo-test.webp", lien: "https://exemple.ga",
   }]);
   vi.mocked(getFaq).mockResolvedValue([{ id: "q", question: "Question publiée", reponse: "Réponse publiée" }]);
   const accueil = await lireAccueil();
@@ -49,6 +49,8 @@ it("affiche les cartes, les projets et les questions publiés lorsque la base r�
   expect(galerie).toContain("Projet publié");
   expect(galerie).toContain("Identité déployée");
   expect(galerie).not.toContain("Illustration");
+  // Le site livré se consulte dans un nouvel onglet.
+  expect(galerie).toMatch(/<a [^>]*href="https:\/\/exemple\.ga"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
   expect(renderToStaticMarkup(createElement(Faq, { questions: accueil.faq }))).toContain("Réponse publiée");
 });
 

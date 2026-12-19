@@ -87,7 +87,7 @@
 @utility text-display {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.25rem, 7vw, 3.5rem); /* 36 → 56 px */
+  font-size: clamp(2rem, 6vw, 3rem); /* 32 → 48 px */
   line-height: 1.07;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -118,14 +118,14 @@
 @utility text-subheading {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.125rem, 1.8vw, 1.25rem); /* 18 → 20 px (h3 charte) */
+  font-size: clamp(1rem, 1.4vw, 1.125rem); /* 16 → 18 px */
   line-height: 1.3;
 }
 @utility text-body-lg {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 1.125rem; /* 18/28 */
-  line-height: 1.556;
+  font-size: 1.0625rem; /* 17/27 */
+  line-height: 1.6;
 }
 /* Surtitre : Montserrat, capitales, interlettrage +14 % (600 pour rester lisible en petite taille). */
 @utility text-label {

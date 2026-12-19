@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import type { Realisation } from "@/lib/content/types";
 import { REALISATION_PLACEHOLDER } from "@/lib/content/static";
 import { siteConfig } from "@/lib/site-config";
@@ -14,31 +15,48 @@ const domaines = [
 ];
 
 const GRILLE = "grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3";
+// 4 projets s'affichent en 2 × 2 sur PC : de grandes captures, plus lisibles qu'une ligne de 3 + 1 orpheline.
+const grillePour = (n: number) => (n % 3 === 0 ? GRILLE : "grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2");
 
-function CarteProjet({ titre, categorie, src, resultat, illustration }: {
-  titre: string; categorie: string; src: string; resultat?: string; illustration?: boolean;
+function CarteProjet({ titre, categorie, src, resultat, illustration, lien }: {
+  titre: string; categorie: string; src: string; resultat?: string; illustration?: boolean; lien?: string | null;
 }) {
-  return (
-    <article className="group min-w-0">
-      <div className="relative aspect-4/3 overflow-clip rounded-3xl bg-raised">
-        <Image src={src} alt="" fill sizes="(min-width: 1280px) 400px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"
-          className="object-cover transition-transform duration-700 ease-premium group-hover:scale-[1.06] motion-reduce:transition-none" />
+  const contenu = (
+    <>
+      <div className="relative aspect-16/10 overflow-clip rounded-3xl border border-white/10 bg-raised">
+        <Image src={src} alt="" fill sizes="(min-width: 1280px) 600px, (min-width: 640px) 46vw, 92vw"
+          className="object-cover object-top transition-transform duration-700 ease-premium group-hover:scale-[1.04] motion-reduce:transition-none" />
         {(resultat || illustration) && (
           <span className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] rounded-full border border-white/15 bg-deep/70 px-3 py-1 text-xs font-medium text-on-dark backdrop-blur-md">
             {illustration ? "Illustration" : resultat}
+          </span>
+        )}
+        {lien && (
+          <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-full bg-magenta px-3.5 py-1.5 text-xs font-semibold text-white transition-transform duration-300 group-hover:-translate-y-0.5">
+            Voir le site <span data-allow-overflow className="sr-only">(nouvel onglet)</span>
+            <ArrowUpRight aria-hidden className="size-3.5" strokeWidth={2.25} />
           </span>
         )}
       </div>
       <div className="mt-4 px-1">
         <p className="text-sm font-semibold text-accent">{categorie}</p>
         <h3 className="text-subheading mt-1 text-ink">{titre}</h3>
+        {lien && <p className="mt-1 text-sm break-words text-ink-muted transition-colors group-hover:text-white">{new URL(lien).hostname.replace(/^www\./, "")}</p>}
       </div>
+    </>
+  );
+  return (
+    <article className="group min-w-0">
+      {lien ? (
+        <a href={lien} target="_blank" rel="noopener noreferrer"
+          className="block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan">{contenu}</a>
+      ) : contenu}
     </article>
   );
 }
 
 function ProjetPublie({ projet }: { projet: Realisation }) {
-  return <CarteProjet titre={projet.titre} categorie={projet.categorie} src={projet.imageUrl}
+  return <CarteProjet titre={projet.titre} categorie={projet.categorie} src={projet.imageUrl} lien={projet.lien}
     resultat={projet.resultat} illustration={projet.imageUrl === REALISATION_PLACEHOLDER} />;
 }
 
@@ -48,9 +66,9 @@ export function Portfolio({ projets }: { projets: Realisation[] }) {
       <div className={CONTENEUR}>
         <TitreSection id="realisations-titre" label="Réalisations" titre="Des résultats qui parlent d’eux-mêmes" accent="d’eux-mêmes"
           texte={projets.length
-            ? "Découvrez une sélection de projets livrés pour des marques gabonaises et panafricaines."
+            ? "Une sélection de sites livrés à nos clients. Cliquez sur un projet pour le visiter."
             : "Ces visuels illustrent nos domaines d’intervention. Écrivez-nous pour recevoir une sélection de projets."} />
-        <div data-cascade className={GRILLE}>
+        <div data-cascade className={projets.length ? grillePour(Math.min(projets.length, 6)) : GRILLE}>
           {projets.length ? projets.slice(0, 6).map((p) => <ProjetPublie key={p.id} projet={p} />) :
             domaines.map((d) => <CarteProjet key={d.image} titre={d.titre} categorie={d.categorie} illustration src={`/images/domaines/${d.image}.webp`} />)}
         </div>

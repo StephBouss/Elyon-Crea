@@ -24,6 +24,8 @@ export type Realisation = {
   resultat: string;
   description: string;
   imageUrl: string;
+  /** Adresse du projet en ligne (ex. site livré), ouverte dans un nouvel onglet. */
+  lien: string | null;
 };
 
 export type FaqItem = { id: string; question: string; reponse: string };

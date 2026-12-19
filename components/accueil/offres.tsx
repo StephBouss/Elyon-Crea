@@ -33,7 +33,7 @@ export function ContenuOffre({ formule, places, tarifIndicatif }: {
           <ul data-cascade className="border-t border-line">{STACK_ITEMS.map(({ label, valeur }) => (
             <li key={label} className="group flex items-center gap-3 border-b border-line py-5 transition-colors hover:bg-white/[0.03] md:gap-5 md:py-6">
               <Coche />
-              <span className="min-w-0 flex-1 text-ink md:text-lg">{label}</span>
+              <span className="min-w-0 flex-1 text-ink">{label}</span>
               <strong className="shrink-0 font-display text-[0.9375rem] font-semibold whitespace-nowrap text-ink-muted transition-colors group-hover:text-ink md:text-base">{formatFCFA(valeur)}</strong>
             </li>
           ))}</ul>
@@ -42,10 +42,10 @@ export function ContenuOffre({ formule, places, tarifIndicatif }: {
               <Plumes dessin className="absolute top-6 right-6 w-11" />
               <p className="text-label text-magenta-text-dark">{formule.nom}</p>
               <p className="mt-7 text-sm text-ink-muted">Valeur totale</p>
-              <del className="mt-1 font-display text-xl font-semibold whitespace-nowrap text-ink-muted decoration-magenta-dark decoration-2">{total}</del>
+              <del className="mt-1 font-display text-lg font-semibold whitespace-nowrap text-ink-muted decoration-magenta-dark decoration-2">{total}</del>
               <div className="my-7 h-px bg-line" />
               <p className="text-sm text-ink-muted">{tarifIndicatif ? "Prix de référence" : "Votre prix"}</p>
-              <strong className="mt-2 font-display text-[clamp(2.75rem,6vw,3.75rem)] leading-none font-bold tracking-[-0.03em] whitespace-nowrap text-ink">
+              <strong className="mt-2 font-display text-[clamp(2.25rem,4.4vw,3rem)] leading-none font-bold tracking-[-0.03em] whitespace-nowrap text-ink">
                 {formule.prix !== null ? formatNombre(formule.prix) : prixAffiche(formule)}
               </strong>
               {formule.prix !== null && <span className="mt-2 font-display text-sm font-semibold tracking-[0.14em] text-magenta-text-dark">FCFA</span>}
@@ -81,7 +81,7 @@ export function Formules({ formules, tarifIndicatif }: { formules: Formule[]; ta
               </span>
             )}
             <h3 className="text-label text-magenta-text-dark">{formule.nom}</h3>
-            <p className="mt-4 font-display text-[clamp(2rem,3.4vw,2.75rem)] leading-tight font-bold tracking-[-0.02em] text-ink">{prixAffiche(formule)}</p>
+            <p className="mt-4 font-display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-tight font-bold tracking-[-0.02em] text-ink">{prixAffiche(formule)}</p>
             {tarifIndicatif && <p className="mt-2 text-sm text-ink-muted">Tarif de référence · Disponibilités sur demande</p>}
             {formule.prixNote && <p className="mt-2 text-sm text-ink-muted">{formule.prixNote}</p>}
             <p className="text-subheading mt-6 text-ink">{formule.accroche}</p>

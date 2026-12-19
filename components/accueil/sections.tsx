@@ -26,7 +26,7 @@ export function Chiffres() {
             <dt className="text-sm text-ink-muted md:text-base">{label}</dt>
             <dd className={cn(
               "font-display leading-tight font-bold text-magenta-text-dark",
-              valeur === null ? "text-lg break-words md:text-2xl" : "text-[clamp(2.25rem,5vw,3.5rem)]",
+              valeur === null ? "text-lg break-words md:text-2xl" : "text-[clamp(2rem,3.6vw,2.75rem)]",
             )}>
               {valeur === null ? A_CONFIRMER : <Counter to={valeur} prefixe={prefixe} suffixe={suffixe} />}
             </dd>
@@ -37,22 +37,25 @@ export function Chiffres() {
   );
 }
 
-/** Bandeau infini des métiers (titres des pôles d'expertise), séparés par des points cyan. */
+/** Bandeau infini des métiers (titres des pôles d'expertise), séparés par des points magenta. */
 export function BandeauMetiers() {
   const serie = POLES.map(({ titre }) => titre);
   return (
-    <div aria-hidden="true" data-allow-overflow className="defilant-cadre overflow-clip border-y border-line bg-canvas py-4 md:py-5">
-      <div className="defilant">
-        {[0, 1].map((copie) => (
-          <ul key={copie} className="flex shrink-0 items-center">
-            {serie.map((titre) => (
-              <li key={titre} className="flex items-center gap-6 pe-6 font-display text-[0.8125rem] font-semibold tracking-[0.16em] whitespace-nowrap text-on-dark-muted uppercase transition-colors duration-300 hover:text-white md:gap-10 md:pe-10 md:text-sm">
-                {titre}
-                <span className="size-1.5 rounded-full bg-cyan" />
-              </li>
-            ))}
-          </ul>
-        ))}
+    // Bande claire (rose poudré) : une respiration dans la page sombre. Le fondu des bords ne touche que le texte.
+    <div aria-hidden="true" data-allow-overflow className="theme-clair bg-magenta-soft py-4 md:py-5">
+      <div className="defilant-cadre overflow-clip">
+        <div className="defilant">
+          {[0, 1].map((copie) => (
+            <ul key={copie} className="flex shrink-0 items-center">
+              {serie.map((titre) => (
+                <li key={titre} className="flex items-center gap-6 pe-6 font-display text-[0.8125rem] font-semibold tracking-[0.16em] whitespace-nowrap text-ink uppercase transition-colors duration-300 hover:text-magenta md:gap-10 md:pe-10 md:text-sm">
+                  {titre}
+                  <span className="size-1.5 rounded-full bg-magenta" />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -83,7 +86,7 @@ export function ProblemeSolution() {
       <div className={cn(CONTENEUR, DUO)}>
         <div className="min-w-0 lg:py-12">
           <Surtitre>Le problème</Surtitre>
-          <h2 id="probleme-titre" data-titre className="mt-5 font-display text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.1] font-bold tracking-[-0.025em] text-balance text-ink">
+          <h2 id="probleme-titre" data-titre className="mt-5 font-display text-[clamp(1.625rem,2.8vw,2.25rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-balance text-ink">
             Une image qui fait « amateur » fait fuir vos clients avant même de vous parler.
           </h2>
           <p data-apparition className="text-body-lg mt-6 text-pretty text-ink-muted">On vous juge en 3 secondes. Un logo bricolé, un site absent, des visuels réseaux incohérents… et le client sérieux passe à côté, même si votre travail est excellent. Et jongler avec cinq prestataires différents ne donne qu’une image décousue et des délais qui s’éternisent.</p>
@@ -91,7 +94,7 @@ export function ProblemeSolution() {
         <Separateur fleche />
         <div data-apparition className="carte-lumineuse relative min-w-0 rounded-3xl border border-line bg-raised p-6 md:p-10">
           <Surtitre className="text-accent">Solution — L’Envol 360°</Surtitre>
-          <h2 className="mt-5 font-display text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.1] font-bold tracking-[-0.025em] text-balance text-ink">
+          <h2 className="mt-5 font-display text-[clamp(1.625rem,2.8vw,2.25rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-balance text-ink">
             <AvecAccent texte="L’Envol 360° — votre marque complète, clé en main." accent="clé en main." />
           </h2>
           <p className="text-body-lg mt-6 text-pretty text-ink-muted">Tout ce qu’il faut pour être vu, reconnu et choisi, réuni par une seule équipe créative. Vous validez, on exécute.</p>
@@ -130,7 +133,7 @@ export function Garantie() {
       <div className={cn(CONTENEUR, DUO, "lg:items-center")}>
         <div className="min-w-0">
           <Surtitre>Garantie</Surtitre>
-          <h2 className={cn(GRAND_TITRE, "mt-5 text-[clamp(2rem,4.4vw,3.25rem)]")} data-titre id="garantie-titre">
+          <h2 className={cn(GRAND_TITRE, "mt-5 text-[clamp(1.75rem,3.2vw,2.5rem)]")} data-titre id="garantie-titre">
             <AvecAccent texte="Vous ne validez que si vous êtes fier de votre image." accent="fier" />
           </h2>
           <div data-cascade className="mt-8 flex flex-wrap gap-3">
@@ -144,7 +147,7 @@ export function Garantie() {
         <Separateur />
         <div data-apparition className="min-w-0">
           <Surtitre className="text-accent">Notre engagement</Surtitre>
-          <p className="mt-5 font-display text-[clamp(1.25rem,2vw,1.5rem)] leading-snug font-semibold text-pretty text-ink">On retravaille chaque livrable jusqu’à votre « oui » franc. Votre équipe créative vous accompagne jusqu’à la validation.</p>
+          <p className="mt-5 font-display text-[clamp(1.0625rem,1.5vw,1.25rem)] leading-snug font-semibold text-pretty text-ink">On retravaille chaque livrable jusqu’à votre « oui » franc. Votre équipe créative vous accompagne jusqu’à la validation.</p>
           <div className="mt-8 flex items-start gap-4 rounded-2xl border border-magenta-dark/40 bg-magenta/15 p-5 text-ink">
             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-magenta text-white">
               <Gift aria-hidden className="size-5" strokeWidth={TRAIT} />
@@ -178,14 +181,14 @@ export function Faq({ questions }: { questions: FaqItem[] }) {
         <div data-cascade className="min-w-0 border-t border-line">
           {liste.map(({ id, question, reponse }, i) => (
             <details key={id} name="faq-accueil" open={i === 0} className="group border-b border-line">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-6 font-display text-[1.0625rem] font-semibold text-ink transition-colors hover:text-magenta-text-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan md:text-xl [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-5 font-display text-base md:text-[1.0625rem] font-semibold text-ink transition-colors hover:text-magenta-text-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan md:text-xl [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">{question}</span>
                 <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-line text-magenta-text-dark transition-colors group-open:border-magenta group-open:bg-magenta group-open:text-white">
                   <Plus className="size-4 group-open:hidden" strokeWidth={2} />
                   <Minus className="hidden size-4 group-open:block" strokeWidth={2} />
                 </span>
               </summary>
-              <p className="max-w-2xl pe-14 pb-7 text-pretty text-ink-muted md:text-lg">{reponse}</p>
+              <p className="max-w-2xl pe-14 pb-6 text-pretty text-ink-muted">{reponse}</p>
             </details>
           ))}
         </div>
@@ -201,7 +204,7 @@ export function AppelAudit() {
         <div data-apparition className="theme-sombre relative isolate overflow-clip rounded-3xl bg-magenta px-6 py-16 text-center md:px-12 md:py-24">
           <header className="mx-auto max-w-4xl">
             <p className="text-label inline-flex items-center gap-2.5 text-white before:size-1.5 before:rounded-full before:bg-cyan before:content-['']">Audit gratuit</p>
-            <h2 id="appel-titre" data-titre className="mt-5 font-display text-[clamp(2.375rem,7vw,5.5rem)] leading-[1] font-bold tracking-[-0.035em] text-balance text-white">
+            <h2 id="appel-titre" data-titre className="mt-5 font-display text-[clamp(2rem,4.8vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-white">
               Prêt à faire décoller votre marque ?
             </h2>
             <p className="text-body-lg mx-auto mt-6 max-w-2xl text-pretty text-white/90">Commencez par un audit gratuit de votre image. Nous identifions avec vous ce qui peut être amélioré et les premières actions à mettre en place.</p>

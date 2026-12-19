@@ -208,6 +208,7 @@ export type Database = {
           description: string
           id: string
           image_path: string | null
+          lien: string | null
           ordre: number
           publie: boolean
           resultat: string
@@ -221,6 +222,7 @@ export type Database = {
           description?: string
           id?: string
           image_path?: string | null
+          lien?: string | null
           ordre?: number
           publie?: boolean
           resultat?: string
@@ -234,6 +236,7 @@ export type Database = {
           description?: string
           id?: string
           image_path?: string | null
+          lien?: string | null
           ordre?: number
           publie?: boolean
           resultat?: string

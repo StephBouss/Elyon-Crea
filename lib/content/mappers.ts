@@ -40,7 +40,10 @@ export function mapRealisation(row: Row<"realisations">, publicImageUrl: (path: 
     categorie: row.categorie,
     resultat: row.resultat,
     description: row.description,
-    imageUrl: row.image_path ? publicImageUrl(row.image_path) : REALISATION_PLACEHOLDER,
+    // Un chemin qui commence par « / » désigne une image servie par le site (ex. capture d’un site livré).
+    imageUrl: !row.image_path ? REALISATION_PLACEHOLDER
+      : row.image_path.startsWith("/") ? row.image_path : publicImageUrl(row.image_path),
+    lien: row.lien,
   };
 }
 

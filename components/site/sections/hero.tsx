@@ -12,7 +12,7 @@ const ROTATION_MS = 7000;
 /** Durée pendant laquelle le colibri reste formé à l’arrivée sur la page. */
 const COLIBRI_MS = 3500;
 
-const CLASSE_TITRE = "text-display lg:text-[clamp(2.75rem,min(4.2vw,8vh),4.5rem)]";
+const CLASSE_TITRE = "text-display font-semibold lg:text-[clamp(2.375rem,min(3.4vw,6.5vh),3.5rem)]";
 const CLASSE_SOUS_TITRE = "text-body-lg mt-5 max-w-[30rem] text-pretty text-on-dark-muted md:mt-6";
 /** Surtitre de la charte : capitales précédées d’un point cyan (une plume tombée du colibri). */
 const CLASSE_SURTITRE = "text-label flex items-center gap-2.5";
