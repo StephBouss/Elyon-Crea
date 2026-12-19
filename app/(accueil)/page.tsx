@@ -6,6 +6,7 @@ import { ContenuOffre, Formules } from "@/components/accueil/offres";
 import { Expertise } from "@/components/accueil/expertise";
 import { Portfolio } from "@/components/accueil/portfolio";
 import { lireAccueil } from "@/lib/content/accueil";
+import { ficheAgence } from "@/lib/donnees-structurees";
 
 export const revalidate = 60;
 
@@ -13,6 +14,7 @@ export default async function AccueilPage() {
   const { formules, places, projets, faq, tarifIndicatif } = await lireAccueil();
   return (
     <main id="contenu">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ficheAgence()).replace(/</g, "\\u003c") }} />
       <Hero messages={HERO_MESSAGES} />
       <Chiffres />
       <ProblemeSolution />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Places } from "@/lib/content/types";
 import { mapPlaces } from "@/lib/content/mappers";
 import type { Database } from "@/lib/supabase/types";
@@ -9,9 +9,11 @@ type LignePlaces = Database["public"]["Tables"]["places"]["Row"];
 
 export function PlacesRestantes({ initial }: { initial: Places }) {
   const [places, setPlaces] = useState<Places | null>(initial);
+  const bloc = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let actif = true;
     let quitter: (() => void) | undefined;
+    let observateur: IntersectionObserver | undefined;
     async function ecouter() {
       const { createSupabaseBrowserClient } = await import("@/lib/supabase/browser");
       if (!actif) return;
@@ -37,12 +39,20 @@ export function PlacesRestantes({ initial }: { initial: Places }) {
         });
       quitter = () => { void client.removeChannel(canal); };
     }
-    void ecouter().catch(() => { if (actif) setPlaces(null); });
-    return () => { actif = false; quitter?.(); };
+    const demarrer = () => { void ecouter().catch(() => { if (actif) setPlaces(null); }); };
+    // Le client Supabase (~260 Ko) n’est chargé qu’à l’approche de la carte : il ne ralentit pas l’ouverture de la page.
+    // En attendant, la valeur lue par le serveur reste affichée.
+    if (bloc.current && "IntersectionObserver" in window) {
+      observateur = new IntersectionObserver((entrees) => {
+        if (entrees.some((e) => e.isIntersecting)) { observateur?.disconnect(); demarrer(); }
+      }, { rootMargin: "600px 0px" });
+      observateur.observe(bloc.current);
+    } else demarrer();
+    return () => { actif = false; observateur?.disconnect(); quitter?.(); };
   }, []);
 
   return (
-    <div className="mt-6 border-t border-line pt-5 text-sm text-ink" aria-live="polite">
+    <div ref={bloc} className="mt-6 border-t border-line pt-5 text-sm text-ink" aria-live="polite">
       {places ? <>
         <p className="text-label text-magenta-text-dark">Places limitées ce mois-ci</p>
         {places.total > 0 && places.total <= 16 && (

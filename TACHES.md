@@ -40,15 +40,15 @@ Une tâche est cochée seulement quand build, lint, tests et tests Playwright pa
 ## Étape 1 · Lot 4b — Landing : le message
 - [x] 18. [Claude] Chiffres clés géants (tâche 14) ✅ (build et lint OK · 67/67 tests unitaires · Playwright 96/96 · captures vérifiées)
 - [x] 19. [Claude] Problème → Solution (tâche 15) ✅ (build et lint OK · 67/67 tests unitaires · Playwright 104/104 · captures vérifiées)
-- [ ] 20. [Claude] Ce que contient l'offre + places en temps réel (tâche 16)
-      → Section Banani intégrée. L’abonnement aux places reste à vérifier sur la base en ligne. Si la lecture échoue, le site invite à demander les disponibilités.
+- [x] 20. [Claude] Ce que contient l'offre + places en temps réel (tâche 16) ✅ (2026-12-19 — build et lint OK · 109/109 tests unitaires · Playwright 184/184 · captures vérifiées) — le site lit bien « 4 places disponibles sur 5 » dans Supabase
+      → Le suivi en temps réel se branche seulement quand le visiteur approche de la carte (vitesse mobile). Si la lecture échoue, le site invite à demander les disponibilités.
 
 ## Étape 1 · Lot 4c — Landing : l'offre et la fin
 - [x] 21. [Claude] 11 cartes d’expertise Banani avec détail des prestations au survol, au toucher et au clavier (tâche 17). Vérifié le 19 décembre 2026 sur les huit configurations Playwright.
-- [ ] 22. [Claude] Formules (tâche 18). Cartes intégrées et testées. Vérifier les tarifs publiés lorsque Supabase est joignable.
+- [x] 22. [Claude] Formules (tâche 18) ✅ (2026-12-19 — build et lint OK · 109/109 tests unitaires · Playwright 184/184 · captures vérifiées) — Envol 360° à 500 000 FCFA lue dans Supabase ; Découverte et Signature restent masquées
 - [ ] 23. [Claude] Galerie de réalisations Banani (tâche 19). Grille intégrée avec illustrations de domaines en attendant les projets clients validés.
-- [ ] 24. [Claude] Garantie + FAQ (tâche 20). Engagement et accordéon intégrés. Vérifier les questions publiées sur la base en ligne.
-- [ ] 25. [Claude] Appel final + Google + vitesse mobile ≥ 90 (tâche 21). Les deux boutons de l’appel final sont en place. Le référencement et la mesure de vitesse restent à valider.
+- [ ] 24. [Claude] Garantie + FAQ (tâche 20). Engagement et accordéon intégrés. Les 5 questions de la maquette sont dans Supabase mais **non publiées** : le site affiche 4 questions pratiques en attendant la décision de Steph.
+- [x] 25. [Claude] Appel final + Google + vitesse mobile ≥ 90 (tâche 21) ✅ (2026-12-19 — build et lint OK · 109/109 tests unitaires · Playwright 184/184 · captures vérifiées) — plan du site, robots, fiche agence Google, image d’aperçu ; Lighthouse mobile accueil 91–93 (accessibilité, bonnes pratiques, référencement 100), audit gratuit 98
 
 ## Étape 1 · Lot 5 — Audit gratuit
 - [x] 26. [Claude] Règles du formulaire (tâche 22) ✅ (2026-11-23 — build et lint OK · 108/108 tests unitaires · Playwright 144/144 · captures vérifiées)

@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "constellation": "tsx scripts/generate-constellation.ts"
+    "constellation": "tsx scripts/generate-constellation.ts",
+    "og-image": "tsx scripts/generate-og-image.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
