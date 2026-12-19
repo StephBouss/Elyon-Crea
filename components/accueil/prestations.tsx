@@ -4,7 +4,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Prestation } from "@/lib/content/expertises";
 
 /** Puce = point cyan de la charte ; le libellé passe en magenta quand l’infobulle est ouverte. */
-const BOUTON = "flex min-h-11 w-full items-center gap-3 rounded-sm py-1.5 text-left text-ink-muted transition-colors before:size-1.5 before:shrink-0 before:rounded-full before:bg-cyan before:content-[''] hover:text-magenta aria-expanded:text-magenta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-text";
+// Zone de 44 px au doigt ; plus serrée à la souris (pointer-fine) pour garder des cartes compactes.
+const BOUTON = "flex min-h-11 w-full items-center gap-2.5 rounded-sm py-1.5 text-left text-base text-ink-muted pointer-fine:min-h-8 pointer-fine:py-1 pointer-fine:text-sm transition-colors before:size-1.5 before:shrink-0 before:rounded-full before:bg-cyan before:content-[''] hover:text-magenta aria-expanded:text-magenta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-text";
 const INFOBULLE = "theme-sombre absolute bottom-full left-0 z-20 mb-2 w-[min(100%,18rem)] rounded-xl bg-deep px-4 py-3 text-sm leading-relaxed text-on-dark after:absolute after:top-full after:left-5 after:border-[6px] after:border-transparent after:border-t-deep after:content-['']";
 
 export function Prestations({ items }: { items: Prestation[] }) {
@@ -24,7 +25,7 @@ export function Prestations({ items }: { items: Prestation[] }) {
   }, [active]);
 
   return (
-    <ul ref={liste} className="mt-5 border-t border-line pt-3">
+    <ul ref={liste} className="mt-4 border-t border-line pt-2">
       {items.map(({ label, desc }, index) => {
         const ouvert = active?.index === index;
         const id = prefixe + "-" + index;

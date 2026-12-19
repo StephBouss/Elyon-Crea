@@ -12,18 +12,19 @@ export function Expertise() {
       <div className={CONTENEUR}>
         <TitreSection clair id="services-titre" label="Notre expertise" titre="Une agence 360°, un seul partenaire." accent="un seul partenaire."
           texte="De la stratégie à la mesure des résultats, nous couvrons l’intégralité de votre communication." />
-        <div data-cascade className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">{POLES.map(({ icone: Icone, titre, sousTitre, items }, i) => (
+        {/* Cartes compactes : 4 par ligne sur PC (3 lignes pour 11 pôles), 3 sur petit PC, 2 sur tablette. */}
+        <div data-cascade className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{POLES.map(({ icone: Icone, titre, sousTitre, items }, i) => (
           // focus-within : la carte active passe au-dessus de ses voisines pour ne pas masquer l’infobulle.
-          <article key={titre} className="carte-lumineuse relative min-w-0 rounded-2xl border border-line bg-surface p-6 hover:z-10 focus-within:z-10 md:p-8">
-            <span aria-hidden className="absolute top-6 right-6 font-display text-sm font-semibold text-ink-muted md:top-8 md:right-8">{String(i + 1).padStart(2, "0")}</span>
+          <article key={titre} className="carte-lumineuse relative min-w-0 rounded-2xl border border-line bg-surface p-5 hover:z-10 focus-within:z-10">
+            <span aria-hidden className="absolute top-5 right-5 font-display text-xs font-semibold text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
             <span className={cn(
-              "mb-6 grid size-12 place-items-center rounded-xl",
+              "mb-4 grid size-10 place-items-center rounded-xl",
               i % 2 === 0 ? "bg-magenta-soft text-magenta" : "bg-cyan/15 text-cyan-text",
             )}>
-              <Icone aria-hidden className="size-6" strokeWidth={1.75} />
+              <Icone aria-hidden className="size-5" strokeWidth={1.75} />
             </span>
-            <h3 className="text-subheading pe-8 text-ink">{titre}</h3>
-            {sousTitre && <p className="mt-1 text-sm font-medium text-cyan-text">{sousTitre}</p>}
+            <h3 className="pe-6 font-display text-base leading-snug font-semibold text-ink">{titre}</h3>
+            {sousTitre && <p className="mt-0.5 text-xs font-medium text-cyan-text">{sousTitre}</p>}
             <Prestations items={items} />
           </article>
         ))}</div>
