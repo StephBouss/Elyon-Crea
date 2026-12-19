@@ -3,6 +3,8 @@
 Légende : `[Claude]` = Claude le fait · `[Steph]` = tu le fais (étapes détaillées données au moment venu).
 Une tâche est cochée seulement quand build, lint, tests et tests Playwright passent et que les captures ont été vérifiées.
 
+**Direction de l’accueil mise à jour en décembre 2026.** Le Hero conserve sa constellation et sa charte. L’en-tête, les sections suivantes et le pied de page suivent l’export `design/banani/screens/ElyonLanding_copy1_copy1.jsx`. Les anciens choix visuels des lots 3 et 4 ci-dessous décrivent l’historique du projet.
+
 ## Phase 1 — Cadrage ✅
 - [x] 1. [Steph] Répondre aux 7 décisions de cadrage ✅ (2026-11-21)
 - [x] 2. [Claude] Document de conception de l'étape 1 ✅ (docs/superpowers/specs/)
@@ -39,13 +41,14 @@ Une tâche est cochée seulement quand build, lint, tests et tests Playwright pa
 - [x] 18. [Claude] Chiffres clés géants (tâche 14) ✅ (build et lint OK · 67/67 tests unitaires · Playwright 96/96 · captures vérifiées)
 - [x] 19. [Claude] Problème → Solution (tâche 15) ✅ (build et lint OK · 67/67 tests unitaires · Playwright 104/104 · captures vérifiées)
 - [ ] 20. [Claude] Ce que contient l'offre + places en temps réel (tâche 16)
+      → Section Banani intégrée. L’abonnement aux places reste à vérifier sur la base en ligne. Si la lecture échoue, le site invite à demander les disponibilités.
 
 ## Étape 1 · Lot 4c — Landing : l'offre et la fin
-- [ ] 21. [Claude] 11 pôles d'expertise dépliables (tâche 17)
-- [ ] 22. [Claude] Formules (tâche 18)
-- [ ] 23. [Claude] Réalisations en défilement horizontal (tâche 19)
-- [ ] 24. [Claude] Garantie + FAQ (tâche 20)
-- [ ] 25. [Claude] Appel final + Google + vitesse mobile ≥ 90 (tâche 21)
+- [x] 21. [Claude] 11 cartes d’expertise Banani avec détail des prestations au survol, au toucher et au clavier (tâche 17). Vérifié le 19 décembre 2026 sur les huit configurations Playwright.
+- [ ] 22. [Claude] Formules (tâche 18). Cartes intégrées et testées. Vérifier les tarifs publiés lorsque Supabase est joignable.
+- [ ] 23. [Claude] Galerie de réalisations Banani (tâche 19). Grille intégrée avec illustrations de domaines en attendant les projets clients validés.
+- [ ] 24. [Claude] Garantie + FAQ (tâche 20). Engagement et accordéon intégrés. Vérifier les questions publiées sur la base en ligne.
+- [ ] 25. [Claude] Appel final + Google + vitesse mobile ≥ 90 (tâche 21). Les deux boutons de l’appel final sont en place. Le référencement et la mesure de vitesse restent à valider.
 
 ## Étape 1 · Lot 5 — Audit gratuit
 - [x] 26. [Claude] Règles du formulaire (tâche 22) ✅ (2026-11-23 — build et lint OK · 108/108 tests unitaires · Playwright 144/144 · captures vérifiées)
@@ -55,6 +58,7 @@ Une tâche est cochée seulement quand build, lint, tests et tests Playwright pa
 
 ## Étape 1 · Lot 6 — Autres pages
 - [ ] 30. [Claude] Page Réalisations (tâche 26)
+      → Pour publier cette page dédiée, retirer la redirection temporaire de `/realisations` vers la galerie de l’accueil dans `next.config.ts`.
 - [ ] 31. [Claude] Mentions légales (tâche 27)
 - [ ] 32. [Claude] Connexion + back-office protégé (tâche 28)
 - [ ] 33. [Steph] Activer Google, Microsoft et ton compte admin (tâche 29)

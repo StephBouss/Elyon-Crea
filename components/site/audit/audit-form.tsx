@@ -2,8 +2,8 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  BarChart2, Briefcase, ChevronDown, Mail, Megaphone, MessageSquare, Palette, Phone, ShoppingCart,
-  TrendingUp, User, Video, type LucideIcon,
+  AlertCircle, ArrowRight, BarChart2, Briefcase, ChevronDown, Loader2, Mail, Megaphone, MessageSquare, Palette, Phone,
+  ShoppingCart, TrendingUp, User, Video, type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -23,15 +23,22 @@ const ICONES_BESOINS: Record<string, LucideIcon> = {
   "audit-marketing": BarChart2, evenement: Megaphone,
 };
 
-const champ = "block min-h-12 w-full min-w-0 rounded-[12px] border border-line bg-transparent px-4 py-3 text-base text-ink placeholder:text-ash focus:border-accent focus:outline-none aria-invalid:border-destructive disabled:opacity-60";
-const libelle = "text-label mb-2 block text-ink";
-const caseACocher = "case-a-cocher";
+/** Champ sombre de la charte : fond aubergine profond, filet fin, arrondi 6 px, halo magenta lumineux au focus. */
+const champ = "block min-h-12 w-full min-w-0 rounded-sm border border-line bg-deep-2 px-4 py-3 text-base text-ink transition-[border-color,box-shadow,background-color] duration-300 placeholder:text-ink-muted/65 hover:border-ink-muted/40 focus:border-magenta-dark focus:bg-deep-2 focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-magenta-dark)_22%,transparent),0_0_28px_-6px_var(--color-magenta-dark)] focus:outline-none aria-invalid:border-destructive aria-invalid:focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-destructive)_22%,transparent)] disabled:cursor-not-allowed disabled:opacity-60";
+const libelle = "mb-2 block font-display text-[0.9375rem] leading-snug font-semibold text-ink";
+/** Le focus de la case passe en cyan plein, lisible sur l'aubergine. */
+const caseACocher = "case-a-cocher focus-visible:outline-accent";
 
 type Etat = { etape: "formulaire" | "envoi" } | { etape: "erreur"; message: string } | { etape: "succes"; nom: string; entreprise: string };
 
 function Erreur({ id, erreur }: { id: string; erreur?: FieldError }) {
   if (!erreur?.message) return null;
-  return <p id={`${id}-erreur`} className="mt-2 text-sm text-destructive">{erreur.message}</p>;
+  return (
+    <p id={`${id}-erreur`} className="mt-2 flex items-start gap-1.5 text-[0.9375rem] leading-snug font-medium text-destructive">
+      <AlertCircle aria-hidden size={16} strokeWidth={1.75} className="mt-0.5 shrink-0" />
+      <span className="min-w-0">{erreur.message}</span>
+    </p>
+  );
 }
 
 /** Attributs d'accessibilité d'un champ selon son erreur. */
@@ -68,7 +75,7 @@ export function AuditForm() {
 
   const avecIcone = (Icone: LucideIcon, contenu: React.ReactNode) => (
     <div className="relative">
-      <Icone aria-hidden size={18} className="pointer-events-none absolute top-[0.9rem] left-4 text-ash" />
+      <Icone aria-hidden size={18} strokeWidth={1.75} className="pointer-events-none absolute top-[0.9rem] left-4 text-ink-muted" />
       {contenu}
     </div>
   );
@@ -76,7 +83,7 @@ export function AuditForm() {
   return (
     <form noValidate onSubmit={handleSubmit(envoyer)} className="scheme-dark space-y-8" aria-busy={envoi}>
       <fieldset disabled={envoi} className="min-w-0 space-y-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="min-w-0">
             <label htmlFor="nom" className={libelle}>Votre nom</label>
             {avecIcone(User, <input {...aria("nom", errors.nom)} {...register("nom")} autoComplete="name" placeholder="Jean Dupont" className={cn(champ, "ps-11")} />)}
@@ -95,11 +102,11 @@ export function AuditForm() {
           <div className="min-w-0">
             <label htmlFor="secteur" className={libelle}>{"Secteur d'activité"}</label>
             <div className="relative">
-              <select {...aria("secteur", errors.secteur)} {...register("secteur")} defaultValue="" className={cn(champ, "appearance-none pe-11")}>
+              <select {...aria("secteur", errors.secteur)} {...register("secteur")} defaultValue="" className={cn(champ, "cursor-pointer appearance-none pe-11")}>
                 <option value="" disabled>Sélectionner un secteur</option>
                 {SECTEURS.map((s) => <option key={s} value={s}>{s}</option>)}
               </select>
-              <ChevronDown aria-hidden size={18} className="pointer-events-none absolute top-[0.9rem] right-4 text-ash" />
+              <ChevronDown aria-hidden size={18} strokeWidth={1.75} className="pointer-events-none absolute top-[0.9rem] right-4 text-ink-muted" />
             </div>
             <Erreur id="secteur" erreur={errors.secteur} />
           </div>
@@ -111,25 +118,25 @@ export function AuditForm() {
           <div className="min-w-0">
             <label htmlFor="budget" className={libelle}>Budget annuel (XAF)</label>
             <div className="relative">
-              <select {...aria("budget", errors.budget)} {...register("budget")} defaultValue="" className={cn(champ, "appearance-none pe-11")}>
+              <select {...aria("budget", errors.budget)} {...register("budget")} defaultValue="" className={cn(champ, "cursor-pointer appearance-none pe-11")}>
                 <option value="" disabled>Sélectionner une tranche</option>
                 {BUDGETS.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
               </select>
-              <ChevronDown aria-hidden size={18} className="pointer-events-none absolute top-[0.9rem] right-4 text-ash" />
+              <ChevronDown aria-hidden size={18} strokeWidth={1.75} className="pointer-events-none absolute top-[0.9rem] right-4 text-ink-muted" />
             </div>
             <Erreur id="budget" erreur={errors.budget} />
           </div>
         </div>
 
-        <fieldset aria-describedby={errors.besoins ? "besoins-erreur" : undefined} className="min-w-0">
-          <legend className={libelle}>Quel est votre besoin principal ? (cochez toutes les cases pertinentes)</legend>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <fieldset aria-describedby={errors.besoins ? "besoins-erreur" : undefined} className="min-w-0 border-t border-line pt-8">
+          <legend className={cn(libelle, "float-left w-full")}>Quel est votre besoin principal ? (cochez toutes les cases pertinentes)</legend>
+          <div className="clear-left grid grid-cols-1 gap-3 md:grid-cols-2">
             {BESOINS.map(({ value, label }) => {
               const Icone = ICONES_BESOINS[value];
               return (
-                <label key={value} className="flex min-h-12 cursor-pointer items-start gap-3 rounded-[12px] border border-line px-4 py-3 text-base text-ink hover:border-accent has-checked:border-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+                <label key={value} className="flex min-h-12 min-w-0 cursor-pointer items-start gap-3 rounded-md border border-line px-4 py-3 text-base text-ink transition-colors duration-200 bg-deep-2/60 hover:border-ink-muted/40 has-checked:border-magenta-dark has-checked:bg-magenta/20 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
                   <input type="checkbox" value={value} {...register("besoins")} className={caseACocher} />
-                  <Icone aria-hidden size={18} className="mt-0.5 shrink-0 text-accent" />
+                  <Icone aria-hidden size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-accent" />
                   <span className="min-w-0">{label}</span>
                 </label>
               );
@@ -138,7 +145,7 @@ export function AuditForm() {
           <Erreur id="besoins" erreur={errors.besoins as FieldError | undefined} />
         </fieldset>
 
-        <div className="min-w-0">
+        <div className="min-w-0 border-t border-line pt-8">
           <label htmlFor="message" className={libelle}>Parlez-nous de votre projet (optionnel)</label>
           {avecIcone(MessageSquare, (
             <textarea
@@ -155,7 +162,7 @@ export function AuditForm() {
         <div className="min-w-0">
           <p className={libelle}>Partagez les documents à auditer (optionnel)</p>
           <FilePicker fichiers={fichiers} onChange={setFichiers} desactive={envoi} />
-          <div className="mt-3">
+          <div className="mt-4">
             <LinksInput
               liens={liens}
               erreurs={Array.isArray(errors.liens) ? errors.liens.map((e) => e?.message) : []}
@@ -167,18 +174,18 @@ export function AuditForm() {
           </div>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-4 border-t border-line pt-8">
           <div>
-            <label className="flex cursor-pointer items-start gap-3 text-base text-mist">
+            <label className="flex cursor-pointer items-start gap-3 text-base text-ink-muted">
               <input type="checkbox" {...aria("consentConfidentialite", errors.consentConfidentialite)} {...register("consentConfidentialite")} className={caseACocher} />
               <span>
                 {"J'accepte la "}
-                <Link href="/mentions-legales#donnees-personnelles" prefetch={false} className="text-accent underline underline-offset-4">politique de confidentialité</Link>.
+                <Link href="/mentions-legales#donnees-personnelles" prefetch={false} className="font-medium text-magenta-text-dark underline underline-offset-4 hover:no-underline">politique de confidentialité</Link>.
               </span>
             </label>
             <Erreur id="consentConfidentialite" erreur={errors.consentConfidentialite} />
           </div>
-          <label className="flex cursor-pointer items-start gap-3 text-base text-mist">
+          <label className="flex cursor-pointer items-start gap-3 text-base text-ink-muted">
             <input type="checkbox" {...register("consentMarketing")} className={caseACocher} />
             <span>Je souhaite recevoir les conseils d’Elyon Créa par e-mail.</span>
           </label>
@@ -192,21 +199,26 @@ export function AuditForm() {
       </fieldset>
 
       {etat.etape === "erreur" && (
-        <div role="alert" className="rounded-[12px] border border-destructive px-4 py-4 text-base text-ink">
-          <p>{etat.message}</p>
-          {whatsapp && (
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-2 text-accent">
-              <WhatsAppIcon className="size-5" /> Écrire sur WhatsApp
-            </a>
-          )}
+        <div role="alert" className="flex items-start gap-3 rounded-md border border-destructive/40 bg-destructive/10 p-4 text-base text-ink">
+          <AlertCircle aria-hidden size={20} strokeWidth={1.75} className="mt-0.5 shrink-0 text-destructive" />
+          <div className="min-w-0">
+            <p>{etat.message}</p>
+            {whatsapp && (
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-3">
+                <WhatsAppIcon className="size-5" /> Écrire sur WhatsApp
+              </a>
+            )}
+          </div>
         </div>
       )}
 
       <div>
-        <button type="submit" disabled={envoi} className="btn-pill min-h-12 w-full disabled:opacity-70">
+        <button type="submit" disabled={envoi} className="btn-pill group min-h-13 w-full text-base shadow-[0_12px_40px_-14px_var(--color-magenta-dark)] transition-shadow hover:shadow-[0_16px_48px_-12px_var(--color-magenta-dark)] disabled:cursor-wait disabled:opacity-75 disabled:hover:translate-y-0">
+          {envoi && <Loader2 aria-hidden size={18} strokeWidth={2} className="animate-spin" />}
           {envoi ? "Envoi en cours…" : "Recevoir mon audit gratuit"}
+          {!envoi && <ArrowRight aria-hidden size={18} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-x-1" />}
         </button>
-        <p className="mt-4 text-center text-sm text-ash">Nous vous répondrons {siteConfig.delaiReponse}.</p>
+        <p className="mt-4 text-center text-sm text-ink-muted">Nous vous répondrons {siteConfig.delaiReponse}.</p>
       </div>
     </form>
   );

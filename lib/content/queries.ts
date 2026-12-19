@@ -3,8 +3,7 @@ import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { mapFaq, mapFormule, mapPlaces, mapRealisation } from "./mappers";
 import type { FaqItem, Formule, Places, Realisation } from "./types";
 
-// En cas d'erreur Supabase, on lève : le build échoue (jamais de page vide publiée)
-// et, en ISR, Next.js garde la dernière version valide.
+// Distingue une lecture impossible d’une liste volontairement vide.
 
 export async function getFormules(): Promise<Formule[]> {
   const { data, error } = await createSupabasePublicClient()

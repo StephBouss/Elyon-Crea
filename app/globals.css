@@ -2,8 +2,13 @@
 @import "tw-animate-css";
 @import "lenis/dist/lenis.css";
 
+/*
+ * Charte graphique Elyon Crea — V1, décembre 2026 (design/charte-2026/charte-graphique.pdf).
+ * Proportions : 60 % blanc / clairs · 25 % aubergine · 10 % magenta · 5 % cyan.
+ * Pas de dégradés, pas d'ombres lourdes, pas de contours épais.
+ */
 @theme {
-  /* Official identity-provider colors, restricted to their brand icons. */
+  /* Couleurs officielles des fournisseurs d'identité, réservées à leurs icônes. */
   --color-google-blue: #4285f4;
   --color-google-green: #34a853;
   --color-google-yellow: #fbbc05;
@@ -12,136 +17,164 @@
   --color-microsoft-green: #7fba00;
   --color-microsoft-blue: #00a4ef;
   --color-microsoft-yellow: #ffb900;
-  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  /* Charte du logo + style premium (design/style-guide-premium.md) */
-  --color-canvas: #000000;          /* fond de TOUTES les sections */
-  --color-ink: #fcf8fb;             /* Blanc rosé : titres et texte principal */
-  --color-ash: #9a9a9a;             /* texte secondaire, liens inactifs */
-  --color-mist: #bdbdbd;            /* texte tertiaire */
-  --color-poudre: #eedce9;          /* Rose poudré : touches douces */
-  --color-prune: #281b2a;           /* Prune nuit : profondeur, halos */
-  --color-line: #2e2430;            /* bordure des champs de formulaire uniquement */
+  --font-display: var(--font-montserrat), system-ui, "Segoe UI", Arial, sans-serif;
+  --font-body: var(--font-inter), system-ui, "Segoe UI", Arial, sans-serif;
+  --font-sans: var(--font-inter), system-ui, "Segoe UI", Arial, sans-serif;
+
+  /* --- Palette de la charte --- */
+  --color-magenta: #a3007a;          /* Magenta Colibri : signature, CTA */
+  --color-magenta-soft: #f6e3f0;     /* Rose poudré : fonds teintés */
+  --color-cyan: #16b9d2;             /* Cyan Plume : accents, points, icônes (jamais du texte sur blanc) */
+  --color-cyan-text: #0e7f92;        /* Cyan lisible sur fond clair (4,7:1) */
+  --color-deep: #22131e;             /* Aubergine : fonds sombres */
+  --color-surface: #ffffff;          /* Fond principal */
+  --color-surface-alt: #f8f3f6;      /* Brume : sections alternées */
+  /* Thème sombre (sur aubergine) */
+  --color-magenta-dark: #d33aa6;     /* magenta décoratif sur fond sombre */
+  --color-magenta-text-dark: #e86bc4;/* texte magenta sur fond sombre */
+  --color-on-dark: #ffffff;          /* texte principal sur aubergine */
+  --color-on-dark-muted: #cbbcc6;    /* texte secondaire sur aubergine (≥ 7:1) */
+  --color-line-dark: #3d2b37;        /* filets sur fond sombre */
+
+  /* --- Noms sémantiques : le site est SOMBRE par défaut (thème sombre de la charte, demande de Steph
+         du 2026-12-19 : « premium, dynamique, effet waou »). Les blocs clairs portent la classe .theme-clair. --- */
+  --color-deep-2: #170c14;           /* aubergine plus profonde : sections alternées sombres */
+  --color-raised: #2c1a27;           /* cartes posées sur l'aubergine */
+  --color-canvas: #22131e;           /* fond de page = Aubergine */
+  --color-ink: #ffffff;              /* titres et texte principal */
+  --color-ink-muted: #cbbcc6;        /* texte secondaire (≥ 7:1 sur aubergine) */
+  --color-ash: #cbbcc6;
+  --color-mist: #cbbcc6;
+  --color-poudre: #f6e3f0;
+  --color-prune: #170c14;
+  --color-line: #3d2b37;             /* filets et bordures fines */
   --color-whatsapp: #25d366;
 
   /* Noms attendus par shadcn/ui */
-  --color-background: #000000;
-  --color-foreground: #fcf8fb;
-  --color-primary: #a10684;         /* Orchidée : bouton plein, jamais du texte sur noir */
+  --color-background: #22131e;
+  --color-foreground: #ffffff;
+  --color-primary: #a3007a;
   --color-primary-foreground: #ffffff;
-  --color-accent: #38bfcb;          /* Cyan doux : petits titres, liens, mots mis en valeur */
-  --color-accent-foreground: #000000;
-  --color-secondary: #281b2a;
-  --color-secondary-foreground: #fcf8fb;
-  --color-muted: #281b2a;
-  --color-muted-foreground: #9a9a9a;
-  --color-card: #000000;
-  --color-card-foreground: #fcf8fb;
-  --color-popover: #0b070c;
-  --color-popover-foreground: #fcf8fb;
-  --color-border: #2e2430;
-  --color-input: #2e2430;
-  --color-ring: #38bfcb;
-  --color-destructive: #ff6b6b;
+  --color-accent: #16b9d2;           /* cyan plein : lisible sur fond sombre */
+  --color-accent-foreground: #22131e;
+  --color-secondary: #2c1a27;
+  --color-secondary-foreground: #ffffff;
+  --color-muted: #2c1a27;
+  --color-muted-foreground: #cbbcc6;
+  --color-card: #2c1a27;
+  --color-card-foreground: #ffffff;
+  --color-popover: #2c1a27;
+  --color-popover-foreground: #ffffff;
+  --color-border: #3d2b37;
+  --color-input: #3d2b37;
+  --color-ring: #16b9d2;
+  --color-destructive: #ff7a7a;
 
+  /* Arrondis de la charte : 6 px champs · 12 px boutons/cartes · 24 px grands visuels · pilule. */
   --radius-sm: 6px;
   --radius-md: 12px;
-  --radius-lg: 24px;
+  --radius-lg: 12px;
   --radius-xl: 24px;
+  --radius-2xl: 24px;
   --radius-3xl: 24px;
-  --radius: 24px;
+  --radius: 12px;
 
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Échelle typographique premium : grande aussi sur mobile (minimums élevés). */
+/* Échelle typographique de la charte (§ 4 et § 5). */
 @utility text-display {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.5rem, 10.5vw, 7.0625rem); /* 40 px → 113 px */
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  font-size: clamp(2.25rem, 7vw, 3.5rem); /* 36 → 56 px */
+  line-height: 1.07;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 @utility text-heading-lg {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.25rem, 7vw, 4.875rem); /* 36 → 78 px */
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3rem); /* 32 → 48 px */
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 @utility text-heading {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2rem, 5vw, 3rem); /* 32 → 48 px */
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 2.5rem); /* 28 → 40 px (h1 charte) */
+  line-height: 1.15;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 @utility text-heading-sm {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.5rem, 3.4vw, 2.625rem); /* 24 → 42 px */
-  line-height: 1.2;
-  letter-spacing: -0.04em;
+  font-weight: 600;
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem); /* 22 → 28 px (h2 charte) */
+  line-height: 1.22;
+  letter-spacing: -0.01em;
 }
 @utility text-subheading {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.375rem, 2.6vw, 2.25rem); /* 22 → 36 px */
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: clamp(1.125rem, 1.8vw, 1.25rem); /* 18 → 20 px (h3 charte) */
+  line-height: 1.3;
 }
 @utility text-body-lg {
   font-family: var(--font-body);
-  font-weight: 200;
-  font-size: 1.125rem; /* 18 px */
-  line-height: 1.5;
+  font-weight: 400;
+  font-size: 1.125rem; /* 18/28 */
+  line-height: 1.556;
 }
+/* Surtitre : Montserrat, capitales, interlettrage +14 % (600 pour rester lisible en petite taille). */
 @utility text-label {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.875rem; /* 14 px */
-  line-height: 1.2;
-  letter-spacing: 0.025em;
+  font-size: 0.8125rem; /* 13 px */
+  line-height: 1.3;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+/* Bouton primaire de la charte : fond magenta, texte blanc, arrondi 12 px. */
 @utility btn-pill {
   display: inline-flex;
-  min-height: 2.875rem;
+  min-height: 3rem;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 9999px;
-  background-color: var(--color-primary);
-  color: var(--color-primary-foreground);
-  padding: 0.9rem 1.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-magenta);
+  color: #ffffff;
+  padding: 0.8rem 1.5rem;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.875rem;
-  letter-spacing: 0.025em;
-  text-transform: uppercase;
-  transition: transform 0.4s var(--ease-premium);
-  &:hover { transform: translateY(-2px) scale(1.02); }
-  &:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color 0.2s ease, transform 0.3s var(--ease-premium);
+  &:hover { background-color: color-mix(in srgb, var(--color-magenta) 85%, black); transform: translateY(-1px); }
+  &:focus-visible { outline: 2px solid var(--couleur-focus, var(--color-cyan-text)); outline-offset: 3px; }
 }
+/* Bouton secondaire : contour fin aubergine. */
 @utility btn-ghost {
   display: inline-flex;
-  min-height: 2.75rem;
+  min-height: 3rem;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1.5rem;
   color: var(--color-ink);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.875rem;
-  letter-spacing: 0.025em;
-  text-transform: uppercase;
-  text-underline-offset: 6px;
-  &:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
-  &:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  &:hover { background-color: color-mix(in srgb, currentColor 7%, transparent); }
+  &:focus-visible { outline: 2px solid var(--couleur-focus, var(--color-cyan-text)); outline-offset: 3px; }
 }
 /* Entrée du Hero : CSS seul, donc fluide avant même le chargement du JavaScript. */
 @keyframes hero-mot { from { transform: translateY(125%); } }
@@ -150,11 +183,11 @@
   .hero-mot { animation: hero-mot 0.8s var(--ease-premium) var(--delai, 0s) backwards; }
   .hero-fondu { animation: hero-fondu 0.6s var(--ease-premium) var(--delai, 0s) backwards; }
 }
-/* Sous 1024 px, le texte passe devant la constellation : un halo noir le détache. */
+/* Sous 1024 px, le texte passe devant la constellation : un halo aubergine le détache. */
 @media (max-width: 1023.98px) {
-  .hero-halo { text-shadow: 0 0 8px var(--color-canvas); }
+  .hero-halo { text-shadow: 0 0 8px var(--color-deep); }
 }
-/* Case à cocher sombre (formulaires) : cadre gris, Orchidée et coche blanche une fois cochée. */
+/* Case à cocher de la charte : cadre fin, magenta et coche blanche une fois cochée. */
 @utility case-a-cocher {
   appearance: none;
   display: grid;
@@ -163,24 +196,39 @@
   width: 1.25rem;
   height: 1.25rem;
   margin-top: 0.125rem;
-  border: 1px solid var(--color-ash);
+  border: 1.5px solid var(--color-ink-muted);
   border-radius: 6px;
   background-color: transparent;
   cursor: pointer;
   &:checked {
-    border-color: var(--color-primary);
-    background-color: var(--color-primary);
+    border-color: var(--color-magenta);
+    background-color: var(--color-magenta);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
     background-size: 0.875rem;
     background-position: center;
     background-repeat: no-repeat;
   }
-  &:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  &:focus-visible { outline: 2px solid var(--couleur-focus, var(--color-cyan)); outline-offset: 2px; }
   &[aria-invalid="true"] { border-color: var(--color-destructive); }
 }
-html { scroll-padding-top: 5rem; }
-body { background-color: var(--color-canvas); color: var(--color-ink); font-family: var(--font-body); font-weight: 200; }
+html { scroll-padding-top: 5.5rem; }
+body { background-color: var(--color-canvas); color: var(--color-ink); font-family: var(--font-body); font-weight: 400; }
 @layer base {
-  h1,h2,h3,h4 { font-family: var(--font-display); font-weight: 400; }
+  h1,h2,h3,h4 { font-family: var(--font-display); font-weight: 700; }
+  ::selection { background: var(--color-magenta); color: #ffffff; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } .btn-pill:hover { transform: none; } }
+/* Sections sur fond aubergine : focus en cyan plein (le cyan texte manque de contraste sur l'aubergine). */
+.theme-sombre { --couleur-focus: var(--color-cyan); }
+:root { --couleur-focus: var(--color-cyan); }
+/* Blocs clairs (contraste ponctuel) : on rebascule les noms sémantiques sur la palette claire de la charte. */
+.theme-clair {
+  --couleur-focus: var(--color-cyan-text);
+  --color-canvas: #ffffff; --color-ink: #22131e; --color-ink-muted: #6e5a68; --color-ash: #6e5a68; --color-mist: #6e5a68;
+  --color-line: #e7dce3; --color-background: #ffffff; --color-foreground: #22131e;
+  --color-accent: #0e7f92; --color-accent-foreground: #ffffff;
+  --color-secondary: #f8f3f6; --color-secondary-foreground: #22131e; --color-muted: #f8f3f6; --color-muted-foreground: #6e5a68;
+  --color-card: #ffffff; --color-card-foreground: #22131e; --color-popover: #ffffff; --color-popover-foreground: #22131e;
+  --color-border: #e7dce3; --color-input: #e7dce3; --color-ring: #a3007a; --color-destructive: #c62828;
+  color: var(--color-ink);
+}

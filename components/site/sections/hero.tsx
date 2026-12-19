@@ -12,8 +12,13 @@ const ROTATION_MS = 7000;
 /** Durée pendant laquelle le colibri reste formé à l’arrivée sur la page. */
 const COLIBRI_MS = 3500;
 
-const CLASSE_TITRE = "text-display lg:text-[clamp(3rem,min(5.2vw,9.2vh),5.5rem)]";
-const CLASSE_SOUS_TITRE = "text-body-lg mt-5 max-w-[30rem] text-pretty text-mist md:mt-6";
+const CLASSE_TITRE = "text-display lg:text-[clamp(2.75rem,min(4.2vw,8vh),4.5rem)]";
+const CLASSE_SOUS_TITRE = "text-body-lg mt-5 max-w-[30rem] text-pretty text-on-dark-muted md:mt-6";
+/** Surtitre de la charte : capitales précédées d’un point cyan (une plume tombée du colibri). */
+const CLASSE_SURTITRE = "text-label flex items-center gap-2.5";
+const POINT_CYAN = <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-cyan" />;
+/** Focus visible sur l’aubergine : anneau cyan Plume. */
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-cyan";
 
 const delai = (secondes: number) => ({ "--delai": `${secondes}s` }) as CSSProperties;
 const mouvementReduit = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -118,7 +123,7 @@ export function Hero({ messages }: { messages: HeroMessage[] }) {
     <section
       ref={ref}
       aria-labelledby="hero-titre"
-      className="relative flex min-h-dvh flex-col overflow-hidden"
+      className="relative flex min-h-dvh flex-col overflow-hidden bg-deep text-on-dark"
       onPointerEnter={(e) => { if (e.pointerType === "mouse") setSurvol(true); }}
       onPointerLeave={() => setSurvol(false)}
       onFocus={(e) => setFocus(!(e.target as HTMLElement).closest("[data-pause]"))}
@@ -130,7 +135,7 @@ export function Hero({ messages }: { messages: HeroMessage[] }) {
         dispersionAuDefilement
         enPause={enPause}
       />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-canvas via-canvas/80 to-transparent lg:hidden" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-deep via-deep/80 to-transparent lg:hidden" />
 
       <div
         ref={texte}
@@ -140,7 +145,7 @@ export function Hero({ messages }: { messages: HeroMessage[] }) {
           {/* Réserve la hauteur du plus long message : les boutons ne bougent jamais. */}
           {messages.map((m) => (
             <div key={m.tag} aria-hidden="true" className="invisible col-start-1 row-start-1 min-w-0">
-              <p className="text-label">{m.tag}</p>
+              <p className={CLASSE_SURTITRE}>{POINT_CYAN}{m.tag}</p>
               <p className={cn(CLASSE_TITRE, "mt-4 md:mt-6")}>
                 <span className="block">{m.titre}</span>
                 <span className="block">{m.titreAccent}</span>
@@ -150,17 +155,19 @@ export function Hero({ messages }: { messages: HeroMessage[] }) {
           ))}
           {/* Le sous-titre n’est jamais recréé : cela évite que chaque rotation compte comme un nouvel affichage principal (LCP). */}
           <div className="hero-halo col-start-1 row-start-1 min-w-0 self-end">
-            <p key={`tag-${passage}`} data-fondu className={cn("text-label text-accent", premier && "hero-fondu")} style={delai(0.2)}>{message.tag}</p>
+            <p key={`tag-${passage}`} data-fondu className={cn(CLASSE_SURTITRE, "text-on-dark-muted", premier && "hero-fondu")} style={delai(0.2)}>
+              {POINT_CYAN}{message.tag}
+            </p>
             <h1
               key={passage}
               id="hero-titre"
               aria-label={`${message.titre} ${message.titreAccent}`}
-              className={cn(CLASSE_TITRE, "mt-4 text-ink md:mt-6")}
+              className={cn(CLASSE_TITRE, "mt-4 text-on-dark md:mt-6")}
             >
               <span aria-hidden="true" className="block">
                 <Mots texte={message.titre} debut={premier ? 0.35 : 0} rang={0} />
               </span>
-              <span aria-hidden="true" className="block text-accent">
+              <span aria-hidden="true" className="block text-magenta-text-dark">
                 <Mots texte={message.titreAccent} debut={premier ? 0.35 : 0} rang={message.titre.split(" ").length} />
               </span>
             </h1>
@@ -169,8 +176,10 @@ export function Hero({ messages }: { messages: HeroMessage[] }) {
         </div>
 
         <div className="hero-fondu mt-7 flex flex-col items-stretch gap-2 md:mt-9 md:flex-row md:items-center md:gap-8" style={delai(1.05)}>
-          <Link prefetch={false} href="/audit-gratuit" className="btn-pill">Démarrer mon projet</Link>
-          <Link prefetch={false} href="/realisations" className="btn-ghost justify-center">Voir nos réalisations</Link>
+          <Link prefetch={false} href="/audit-gratuit" className={cn("btn-pill", FOCUS)}>Démarrer mon projet</Link>
+          <a href="#realisations" className={cn("btn-ghost justify-center border-on-dark/70 text-on-dark hover:border-on-dark", FOCUS)}>
+            Voir nos réalisations
+          </a>
         </div>
       </div>
 
@@ -182,9 +191,15 @@ export function Hero({ messages }: { messages: HeroMessage[] }) {
             aria-label={`Afficher le message ${i + 1}`}
             aria-current={cible === i ? "true" : undefined}
             onClick={() => allerA(i)}
-            className="grid size-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent"
+            className="group grid size-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cyan"
           >
-            <span aria-hidden="true" className={cn("h-2 rounded-full", cible === i ? "w-6 bg-accent" : "w-2 bg-ash/70")} />
+            <span
+              aria-hidden="true"
+              className={cn(
+                "h-2 rounded-full transition-colors",
+                cible === i ? "w-6 bg-magenta-dark" : "w-2 bg-on-dark-muted/50 group-hover:bg-on-dark-muted",
+              )}
+            />
           </button>
         ))}
         <button
@@ -192,14 +207,14 @@ export function Hero({ messages }: { messages: HeroMessage[] }) {
           data-pause
           aria-label={enPause ? "Reprendre le défilement des messages" : "Mettre les messages en pause"}
           onClick={() => setEnPause((valeur) => !valeur)}
-          className="grid size-11 place-items-center rounded-full text-ash hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent motion-reduce:hidden"
+          className="grid size-11 place-items-center rounded-full text-on-dark-muted hover:text-on-dark focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cyan motion-reduce:hidden"
         >
           {/* Sans pointer-events-none, Safari ne signale pas le départ de la souris quand l’icône survolée est remplacée. */}
           {enPause
             ? <Play aria-hidden size={16} className="pointer-events-none" />
             : <Pause aria-hidden size={16} className="pointer-events-none" />}
         </button>
-        <span aria-hidden="true" className="text-label absolute left-1/2 hidden -translate-x-1/2 text-ash lg:block">Défiler</span>
+        <span aria-hidden="true" className="text-label absolute left-1/2 hidden -translate-x-1/2 text-on-dark-muted lg:block">Défiler</span>
       </div>
     </section>
   );

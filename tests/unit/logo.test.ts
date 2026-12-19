@@ -6,37 +6,44 @@ import { Logo } from "@/components/site/logo";
 
 const DOSSIER = "public/images/logos";
 const lire = (nom: string) => readFileSync(`${DOSSIER}/${nom}.svg`, "utf8");
-/** Bornes verticales d'un tracé (commandes absolues M, L, Q, C, Z uniquement). */
-function bornesY(svg: string, id: string) {
-  const d = svg.match(new RegExp(`<path id="${id}"[^>]* d="([^"]+)"`))?.[1];
-  if (!d) throw new Error(`tracé « ${id} » introuvable`);
-  const ys = (d.match(/-?\d+(\.\d+)?/g) ?? []).map(Number).filter((_, i) => i % 2 === 1);
-  return { haut: Math.min(...ys), bas: Math.max(...ys) };
-}
+/** Tracés (attributs d) dans l’ordre du fichier. */
+const traces = (svg: string) => Array.from(svg.matchAll(/ d="([^"]+)"/g), (m) => m[1]);
+/** Le fichier sans ses tracés, ses couleurs ni ses métadonnées de provenance (propres à chaque fichier). */
+const squelette = (svg: string) =>
+  svg.replace(/<metadata>[\s\S]*?<\/metadata>/, "").replace(/ d="[^"]+"/g, "").replace(/fill="#[0-9A-Fa-f]{6}"/g, 'fill=""');
 
-describe.each(["fond_clair", "fond_sombre"])("logo %s", (fond) => {
-  for (const nom of [`elyon_crea_logo_${fond}`, `elyon_crea_logo_compact_${fond}`]) {
-    it(`${nom} ne dépend d’aucune police`, () => {
-      expect(lire(nom)).not.toMatch(/<text|font-family/);
-    });
+describe("logos d’origine de la charte (décembre 2026)", () => {
+  it.each(["elyon-crea-logo", "elyon-crea-logo-blanc"])("%s existe, sans police à charger", (nom) => {
+    expect(existsSync(`${DOSSIER}/${nom}.svg`)).toBe(true);
+    expect(lire(nom)).not.toMatch(/<text|font-family/);
+    expect(lire(nom)).toContain('viewBox="-50 87 2236 589"');
+  });
 
-    it(`${nom} pose l’accent juste au-dessus du « e »`, () => {
-      const accent = bornesY(lire(nom), "accent");
-      const e = bornesY(lire(nom), "lettre-e");
-      expect(accent.bas).toBeLessThanOrEqual(e.haut);
-      expect(e.haut - accent.bas).toBeLessThan(10);
-    });
-  }
+  it("la version blanche a exactement les mêmes tracés : seules les couleurs changent", () => {
+    const couleur = lire("elyon-crea-logo");
+    const blanc = lire("elyon-crea-logo-blanc");
+    expect(traces(couleur).length).toBeGreaterThan(0);
+    expect(traces(blanc)).toEqual(traces(couleur));
+    expect(squelette(blanc)).toBe(squelette(couleur));
+  });
 
-  it("garde la signature dans la version complète seulement", () => {
-    expect(lire(`elyon_crea_logo_${fond}`)).toContain('id="signature"');
-    expect(lire(`elyon_crea_logo_compact_${fond}`)).not.toContain('id="signature"');
+  it("garde les couleurs de la charte : colibri magenta, plumes cyan, nom aubergine (blanc en version sombre)", () => {
+    const couleur = lire("elyon-crea-logo");
+    const blanc = lire("elyon-crea-logo-blanc");
+    expect(couleur).toContain('fill="#A3007A"');
+    expect(couleur).toContain('fill="#22131E"');
+    expect(couleur).toContain('fill="#16B9D2"');
+    expect(blanc).not.toContain('fill="#22131E"');
+    expect(blanc).toContain('fill="#16B9D2"');
   });
 });
 
-it.each([["dark", "sombre"], ["light", "clair"]] as const)("affiche la version compacte sur fond %s", (background, fond) => {
-  const html = renderToStaticMarkup(createElement(Logo, { background }));
-  expect(decodeURIComponent(html)).toContain(`/images/logos/elyon_crea_logo_compact_fond_${fond}.svg`);
-  expect(existsSync(`${DOSSIER}/elyon_crea_logo_compact_fond_${fond}.svg`)).toBe(true);
+it.each([
+  ["light", "elyon-crea-logo"],
+  ["dark", "elyon-crea-logo-blanc"],
+] as const)("Logo sur fond %s affiche %s.svg", (background, fichier) => {
+  const html = decodeURIComponent(renderToStaticMarkup(createElement(Logo, { background })));
+  expect(html).toContain(`/images/logos/${fichier}.svg`);
+  expect(html).not.toMatch(new RegExp(`/images/logos/${background === "light" ? "elyon-crea-logo-blanc" : "elyon-crea-logo"}\\.svg`));
   expect(html).toContain('alt="Elyon Créa"');
 });

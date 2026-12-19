@@ -54,22 +54,16 @@ export function ProblemSolution() {
     return () => mm.revert();
   }, { scope: section });
 
+  // lg:py-12 au lieu de lg:py-40 : épinglée, la section doit tenir dans un écran de 900 px (contenu ≈ 800 px), sinon le bas de la solution est coupé.
   return (
     <section
       ref={section}
       id="probleme"
       aria-labelledby="probleme-titre"
-      className="bg-canvas py-24 md:py-32 lg:flex lg:min-h-screen lg:items-center lg:py-0"
+      className="bg-canvas py-24 md:py-32 lg:flex lg:min-h-dvh lg:items-center lg:py-12"
     >
       <div className="mx-auto w-full max-w-[1280px] px-5 md:px-10">
         <div className="grid gap-y-14 lg:grid-cols-2 lg:gap-x-24 lg:gap-y-16">
-          {/* Trait de marque : entre les deux blocs en mobile, au-dessus sur PC. */}
-          <div
-            ref={trait}
-            aria-hidden="true"
-            className="h-px origin-left bg-gradient-to-r from-primary to-accent lg:order-first lg:col-span-2"
-          />
-
           <div ref={probleme}>
             <Reveal>
               <span className="text-label mb-5 block text-accent">Le problème</span>
@@ -81,6 +75,13 @@ export function ProblemSolution() {
               </p>
             </Reveal>
           </div>
+
+          {/* Trait de marque : placé entre les deux blocs dans le DOM (mobile), remonté en première ligne sur PC. */}
+          <div
+            ref={trait}
+            aria-hidden="true"
+            className="h-px origin-left bg-gradient-to-r from-primary to-accent lg:order-first lg:col-span-2"
+          />
 
           <div ref={solution}>
             <Reveal>
@@ -95,7 +96,7 @@ export function ProblemSolution() {
                 {BENEFICES.map((b) => (
                   <li key={b.titre}>
                     <h3 className="text-subheading text-ink">{b.titre}</h3>
-                    <p className="mt-1 text-mist">{b.description}</p>
+                    <p className="text-body-lg mt-1 text-mist">{b.description}</p>
                   </li>
                 ))}
               </ul>

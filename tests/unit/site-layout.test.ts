@@ -2,8 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 
-vi.mock("@/components/site/header", () => ({ Header: () => null }));
-vi.mock("@/components/site/footer-name", () => ({ FooterName: () => null }));
+vi.mock("@/components/accueil/entete", () => ({ Entete: () => null }));
 vi.mock("@/components/site/motion/smooth-scroll", () => ({
   SmoothScroll: ({ children }: { children: React.ReactNode }) => children,
 }));

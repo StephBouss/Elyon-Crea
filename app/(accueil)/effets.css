@@ -1,0 +1,91 @@
+/*
+ * Effets lumineux de l'accueil (direction « sombre premium », 2026-12-19).
+ * Ce sont des jeux de lumière (halos, liserés) : les surfaces, boutons et textes restent unis,
+ * comme le veut la charte. Seuls transform et opacity sont animés.
+ */
+@property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* Halo : tache de lumière très diffuse, posée derrière une section. */
+.halo {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--halo-couleur), transparent);
+}
+.halo-magenta { --halo-couleur: color-mix(in srgb, var(--color-magenta-dark) 32%, transparent); }
+.halo-cyan { --halo-couleur: color-mix(in srgb, var(--color-cyan) 20%, transparent); }
+
+/* Grain photographique très léger sur toute la page. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Carte dont la bordure s'allume sous la souris (--x/--y posés par AnimationsAccueil). */
+.carte-lumineuse {
+  --x: 50%;
+  --y: 0%;
+  isolation: isolate;
+  transition: transform 0.5s var(--ease-premium), border-color 0.3s ease;
+}
+.carte-lumineuse::before,
+.carte-vedette::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.carte-lumineuse::before {
+  background: radial-gradient(16rem circle at var(--x) var(--y), var(--color-magenta-dark), color-mix(in srgb, var(--color-cyan) 70%, transparent) 45%, transparent 75%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.carte-lumineuse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(22rem circle at var(--x) var(--y), color-mix(in srgb, var(--color-magenta-dark) 10%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.carte-lumineuse:is(:hover, :focus-within)::before,
+.carte-lumineuse:is(:hover, :focus-within)::after { opacity: 1; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .carte-lumineuse:hover { transform: translateY(-4px); }
+}
+
+/* Formule mise en avant : un liseré de lumière magenta/cyan tourne autour de la carte. */
+.carte-vedette { position: relative; isolation: isolate; }
+.carte-vedette::before {
+  padding: 1.5px;
+  background: conic-gradient(from var(--angle), transparent 0 50%, var(--color-magenta-dark) 72%, var(--color-cyan) 84%, transparent 96%);
+  animation: lisere 5s linear infinite;
+}
+@keyframes lisere { to { --angle: 360deg; } }
+
+/* Bandeau des métiers qui défile sans fin (le contenu est doublé, on glisse de 50 %). */
+.defilant { display: flex; width: max-content; animation: defile 48s linear infinite; }
+.defilant-cadre:hover .defilant { animation-play-state: paused; }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+/* Plumes qui planent doucement. */
+.plumes-planent { animation: planer 7s ease-in-out infinite; }
+@keyframes planer { 50% { transform: translate3d(0, -12px, 0) rotate(-3deg); } }
+
+/* Flèche des liens et boutons : elle glisse au survol. */
+.fleche-glisse { transition: transform 0.4s var(--ease-premium); }
+:is(a, button):hover > .fleche-glisse { transform: translateX(4px); }

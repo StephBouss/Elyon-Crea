@@ -1,6 +1,6 @@
+import { Entete } from "@/components/accueil/entete";
+import { PiedDePage } from "@/components/accueil/pied-de-page";
 import { SmoothScroll } from "@/components/site/motion/smooth-scroll";
-import { Footer } from "@/components/site/footer";
-import { Header } from "@/components/site/header";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { siteConfig } from "@/lib/site-config";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -11,9 +11,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <SmoothScroll>
       <div className="flex min-h-dvh flex-col bg-canvas">
-        <Header />
+        <Entete />
         <div className="flex-1">{children}</div>
-        <Footer whatsAppHref={whatsAppHref} />
+        <PiedDePage whatsapp={whatsAppHref} />
         {whatsAppHref && <WhatsAppButton href={whatsAppHref} />}
       </div>
     </SmoothScroll>

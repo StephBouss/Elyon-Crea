@@ -7,10 +7,10 @@ test.describe("Accueil", () => {
     await page.goto("/");
     const footer = page.getByRole("contentinfo");
     await expect(footer.getByRole("link", { name: "contact@elyoncrea.com" })).toHaveAttribute("href", "mailto:contact@elyoncrea.com");
-    const mentions = footer.getByRole("link", { name: "Mentions légales" });
-    await expect(mentions).toHaveAttribute("href", "/mentions-legales");
+    const mentions = footer.getByRole("link", { name: "Demander les mentions légales" });
+    await expect(mentions).toHaveAttribute("href", /^mailto:contact@elyoncrea\.com\?subject=/);
     await expect(footer.getByRole("link", { name: "Audit gratuit" })).toHaveAttribute("href", "/audit-gratuit");
-    await expect(footer.getByRole("link", { name: "Réalisations" })).toHaveAttribute("href", "/realisations");
+    await expect(footer.getByRole("link", { name: "Réalisations" })).toHaveAttribute("href", "/#realisations");
     await expect(footer).toContainText(`© ${new Date().getFullYear()} Elyon Créa · Libreville · Gabon`);
     await expect(footer).toContainText("sous 24h ouvrables");
     await expect(footer).not.toContainText("hello@");
@@ -27,30 +27,23 @@ test.describe("Accueil", () => {
     const mentionsBox = (await mentions.boundingBox())!;
     expect(floatingBox.width).toBe(56);
     expect(floatingBox.height).toBe(56);
-    expect(mentionsBox.y + mentionsBox.height).toBeLessThanOrEqual(floatingBox.y);
+    const chevauchement = mentionsBox.x < floatingBox.x + floatingBox.width
+      && mentionsBox.x + mentionsBox.width > floatingBox.x
+      && mentionsBox.y < floatingBox.y + floatingBox.height
+      && mentionsBox.y + mentionsBox.height > floatingBox.y;
+    expect(chevauchement, "WhatsApp recouvre le lien de mentions légales").toBe(false);
+    await mentions.click({ trial: true });
     expect(errors, errors.join("\n")).toEqual([]);
   });
 
-  test("le nom géant du pied de page n’est pas rogné par son animation", async ({ page }) => {
+  test("la galerie est accessible depuis le Hero", async ({ page }) => {
     await page.goto("/");
-    const name = page.locator("footer p[aria-hidden='true']");
-    const letters = name.locator("div > div");
-    await expect(letters).toHaveCount("ElyonCréa".length);
-
-    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
-    await expect.poll(() => letters.evaluateAll((elements) => elements.every((element) => {
-      const { transform } = getComputedStyle(element);
-      return transform === "none" || new DOMMatrix(transform).isIdentity;
-    }))).toBe(true);
-    // Le bouton flottant et l’en-tête bougent encore après l’arrivée en bas de page.
-    await page.waitForTimeout(2500);
-
-    const box = (await name.boundingBox())!;
-    const clip = { x: 0, y: box.y - box.height * 0.1, width: page.viewportSize()!.width, height: box.height * 1.3 };
-    const masked = await page.screenshot({ clip });
-    await page.addStyleTag({ content: "footer p[aria-hidden='true'] * { overflow: visible !important; }" });
-    const unmasked = await page.screenshot({ clip });
-    expect(masked.equals(unmasked), "les masques cachent une partie des lettres").toBe(true);
+    await page.getByRole("link", { name: "Voir nos réalisations" }).click();
+    await expect(page).toHaveURL(/\/#realisations$/);
+    await expect(page.locator("#realisations h2")).toBeInViewport();
+    const cartes = page.locator("#realisations article:visible");
+    expect(await cartes.count()).toBeGreaterThan(0);
+    expect(await cartes.count()).toBeLessThanOrEqual(6);
   });
 
   for (const reducedMotion of ["no-preference", "reduce"] as const) {
@@ -68,11 +61,9 @@ test.describe("Accueil", () => {
         const menu = page.getByRole("dialog", { name: "Navigation" });
         await expect(menu).toBeVisible();
         const menuTitle = menu.getByRole("heading", { name: "Navigation" });
-        await expect(menuTitle).toHaveCSS("font-size", "14px");
-        await expect(menuTitle).toHaveCSS("font-weight", "600");
         await expect(menuTitle).toHaveCSS("text-transform", "uppercase");
-        await expect(menuTitle).toHaveCSS("font-family", /Manrope/i);
-        await expect(menu.getByRole("link", { name: "Réalisations", exact: true })).toHaveAttribute("href", "/realisations");
+        await expect(menuTitle).toHaveCSS("font-family", /Montserrat/i);
+        await expect(menu.getByRole("link", { name: "Réalisations", exact: true })).toHaveAttribute("href", "/#realisations");
         await expect(menu.getByRole("link", { name: "Audit gratuit" })).toHaveAttribute("href", "/audit-gratuit");
         const box = await menu.boundingBox();
         expect(box?.width).toBe(width);
@@ -94,7 +85,7 @@ test.describe("Accueil", () => {
       } else {
         await expect(trigger).not.toBeVisible();
         await expect(header.getByRole("link", { name: "Services" })).toHaveAttribute("href", "/#services");
-        await expect(header.getByRole("link", { name: "Réalisations" })).toHaveAttribute("href", "/realisations");
+        await expect(header.getByRole("link", { name: "Réalisations" })).toHaveAttribute("href", "/#realisations");
       }
       await checkPage(page, testInfo, `header-${reducedMotion}`, errors);
       if (width < 1024) {
@@ -106,46 +97,46 @@ test.describe("Accueil", () => {
     });
   }
 
-  test("en-tête : défilement, focus et mouvement réduit en temps réel", async ({ page }) => {
-    const { errors } = trackErrors(page);
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    await page.goto("/");
-    await expect(page.locator("html")).toHaveClass(/lenis/);
-    // La landing est encore un écran de chantier sans hauteur de défilement.
-    // Cette hauteur de test permet d'exercer le vrai ScrollTrigger sans modifier le main.
-    await page.evaluate(() => {
-      document.querySelector("main")!.style.minHeight = "3000px";
-    });
-    // Un vrai changement de largeur évite ignoreMobileResize de ScrollTrigger.
-    // On revient à la largeur du projet avant toute interaction/assertion.
-    const viewport = page.viewportSize()!;
-    await page.setViewportSize({ ...viewport, width: viewport.width + 1 });
-    // Laisser passer le debounce resize avant de rétablir la largeur originale.
-    await page.waitForTimeout(300);
-    await page.setViewportSize(viewport);
-    await page.waitForTimeout(300);
+  test("le menu fixe laisse les sections lisibles sous l’en-tête", async ({ page }) => {
+    await page.goto("/#services");
     const header = page.getByRole("banner");
-    const audit = header.getByRole("link", { name: "Audit gratuit" });
-    const bottom = () => header.evaluate((el) => el.getBoundingClientRect().bottom);
-    await page.evaluate(() => window.scrollTo({ top: 500, behavior: "instant" }));
-    await expect.poll(bottom).toBeLessThanOrEqual(1);
-    await audit.focus();
-    await expect.poll(() => header.evaluate((el) => el.getBoundingClientRect().top)).toBe(0);
-    await audit.blur();
-    await page.evaluate(() => window.scrollTo({ top: 800, behavior: "instant" }));
-    await expect.poll(bottom).toBeLessThanOrEqual(1);
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect.poll(() => header.evaluate((el) => el.getBoundingClientRect().top)).toBe(0);
-    await page.evaluate(() => window.scrollTo({ top: 1000, behavior: "instant" }));
-    await expect.poll(() => header.evaluate((el) => el.getBoundingClientRect().top)).toBe(0);
-    await expect(header).toHaveCSS("background-color", "rgb(0, 0, 0)");
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
-    await expect.poll(bottom).toBeLessThanOrEqual(1);
-    await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
-    await expect.poll(() => header.evaluate((el) => el.getBoundingClientRect().top)).toBe(0);
-    expect(errors, errors.join("\n")).toEqual([]);
+    await expect(header).toBeInViewport();
+    await expect(page.locator("#services-titre")).toBeInViewport();
+    const barre = await header.boundingBox();
+    const titre = await page.locator("#services-titre").boundingBox();
+    expect(titre!.y).toBeGreaterThanOrEqual(barre!.height);
   });
+
+  test("les onze pôles présentent les prestations au clic et au clavier", async ({ page }) => {
+    await page.goto("/#services");
+    const section = page.locator("#services");
+    await expect(section.getByRole("article")).toHaveCount(11);
+    const bouton = section.getByRole("button", { name: "Audit de marque", exact: true });
+    await bouton.click();
+    await expect(bouton).toHaveAttribute("aria-expanded", "true");
+    await expect(section.getByText(/Analyse complète de votre image/)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(bouton).toHaveAttribute("aria-expanded", "false");
+    await bouton.focus();
+    await page.keyboard.press("Enter");
+    await expect(bouton).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("l’offre, la garantie, la FAQ et l’appel à l’audit suivent la maquette", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#offre li")).toHaveCount(6);
+    await expect(page.locator("#offre")).toContainText(/990\s000\sFCFA/);
+    await expect(page.getByText("Satisfaction garantie")).toBeVisible();
+    const questions = page.locator("#faq details");
+    await expect(questions.first()).toHaveAttribute("open", "");
+    await questions.first().locator("summary").click();
+    await expect(questions.first()).not.toHaveAttribute("open", "");
+    await questions.first().locator("summary").press("Enter");
+    await expect(questions.first().locator("p")).toBeVisible();
+    await page.getByRole("link", { name: "Recevoir mon audit gratuit" }).click();
+    await expect(page).toHaveURL(/\/audit-gratuit$/);
+  });
+
   test("hero : titre unique, 4 messages et boutons", async ({ page }) => {
     const { errors } = trackErrors(page);
     await page.goto("/");
@@ -153,7 +144,7 @@ test.describe("Accueil", () => {
     await expect(page.getByRole("region", { name: /De la stratégie au déploiement — votre communication 360°/ })).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toContainText("votre communication 360°");
     await expect(hero.getByRole("link", { name: "Démarrer mon projet" })).toHaveAttribute("href", "/audit-gratuit");
-    await expect(hero.getByRole("link", { name: "Voir nos réalisations" })).toHaveAttribute("href", "/realisations");
+    await expect(hero.getByRole("link", { name: "Voir nos réalisations" })).toHaveAttribute("href", "#realisations");
     const message = (n: number) => hero.getByRole("button", { name: `Afficher le message ${n}` });
     await expect(message(1)).toHaveAttribute("aria-current", "true");
     await message(2).click();
@@ -218,7 +209,25 @@ test.describe("Accueil", () => {
   test("problème → solution", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByText("Une image qui fait « amateur »")).toBeVisible();
+    await expect(page.getByRole("heading", { name: /L’Envol 360° — votre marque complète/ })).toBeAttached();
+    await expect(page.getByRole("heading", { name: "Un seul interlocuteur" })).toBeAttached();
+    await expect(page.getByRole("heading", { name: "Cohérent partout" })).toBeAttached();
     await expect(page.getByRole("link", { name: "Réserve ton offre" })).toHaveAttribute("href", "/#formules");
+    // Sous 1024 px, le trait se trouve entre « Le problème » et « La solution ».
+    const viewport = page.viewportSize();
+    if (viewport && viewport.width < 1024) {
+      const ys = await page.evaluate(() => {
+        const y = (el: Element | null) => (el ? el.getBoundingClientRect().top : NaN);
+        const section = document.querySelector("#probleme");
+        return {
+          probleme: y(document.querySelector("#probleme-titre")),
+          trait: y(section?.querySelector("[aria-hidden='true']") ?? null),
+          solution: y(section?.querySelectorAll("h2")[1] ?? null),
+        };
+      });
+      expect(ys.probleme).toBeLessThan(ys.trait);
+      expect(ys.trait).toBeLessThan(ys.solution);
+    }
   });
 
   test("s’affiche sans erreur ni débordement", async ({ page }, testInfo) => {
@@ -243,6 +252,30 @@ test.describe("Accueil", () => {
       await checkPage(page, testInfo, "accueil-reduced", errors);
       await page.getByRole("button", { name: "Afficher le message 2" }).click();
       await expect(page.locator("h1")).toContainText("une identité qui marque les esprits");
+    });
+
+    test("problème → solution : tout est visible, rien de figé à 0 ou 0,15", async ({ page }) => {
+      await page.goto("/");
+      await page.locator("#probleme").scrollIntoViewIfNeeded();
+      const elements = [
+        page.getByText("Une image qui fait « amateur »"),
+        page.getByRole("heading", { name: /L’Envol 360° — votre marque complète/ }),
+        page.getByRole("heading", { name: "Un seul interlocuteur" }),
+        page.getByRole("heading", { name: "Cohérent partout" }),
+        page.getByRole("link", { name: "Réserve ton offre" }),
+      ];
+      for (const el of elements) {
+        await expect(el).toBeVisible();
+        // Opacité effective : produit des opacités jusqu'à la section.
+        const opacite = await el.evaluate((n) => {
+          let o = 1;
+          for (let e: Element | null = n; e && e.id !== "probleme"; e = e.parentElement) {
+            o *= parseFloat(getComputedStyle(e).opacity);
+          }
+          return o;
+        });
+        expect(opacite).toBe(1);
+      }
     });
   });
 });

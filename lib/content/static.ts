@@ -1,6 +1,6 @@
 import type { Chiffre } from "./types";
 
-export const REALISATION_PLACEHOLDER = "/images/placeholders/realisation.jpg";
+export const REALISATION_PLACEHOLDER = "/images/domaines/branding.webp";
 
 /** Chiffres clés : valeurs à fournir par Steph (null = « [À CONFIRMER] »). */
 export const CHIFFRES: Chiffre[] = [
