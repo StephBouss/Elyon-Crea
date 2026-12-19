@@ -78,7 +78,9 @@
 @keyframes lisere { to { --angle: 360deg; } }
 
 /* Bandeau des métiers qui défile sans fin (le contenu est doublé, on glisse de 50 %). */
-.defilant { display: flex; width: max-content; animation: defile 48s linear infinite; }
+.defilant { display: flex; width: max-content; animation: defile 60s linear infinite; }
+/* Les mots apparaissent et disparaissent en douceur sur les bords (masque, pas de couleur ajoutée). */
+.defilant-cadre { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .defilant-cadre:hover .defilant { animation-play-state: paused; }
 @keyframes defile { to { transform: translateX(-50%); } }
 

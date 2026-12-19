@@ -41,14 +41,14 @@ export function Chiffres() {
 export function BandeauMetiers() {
   const serie = POLES.map(({ titre }) => titre);
   return (
-    <div aria-hidden="true" data-allow-overflow className="defilant-cadre overflow-clip border-y border-line bg-canvas py-6 md:py-8">
+    <div aria-hidden="true" data-allow-overflow className="defilant-cadre overflow-clip border-y border-line bg-canvas py-4 md:py-5">
       <div className="defilant">
         {[0, 1].map((copie) => (
           <ul key={copie} className="flex shrink-0 items-center">
             {serie.map((titre) => (
-              <li key={titre} className="flex items-center gap-8 pe-8 font-display text-[clamp(1.5rem,3.2vw,2.5rem)] font-semibold tracking-[-0.02em] whitespace-nowrap text-ink/85 md:gap-12 md:pe-12">
+              <li key={titre} className="flex items-center gap-6 pe-6 font-display text-[0.8125rem] font-semibold tracking-[0.16em] whitespace-nowrap text-on-dark-muted uppercase transition-colors duration-300 hover:text-white md:gap-10 md:pe-10 md:text-sm">
                 {titre}
-                <span className="size-2.5 rounded-full bg-cyan" />
+                <span className="size-1.5 rounded-full bg-cyan" />
               </li>
             ))}
           </ul>
@@ -167,7 +167,10 @@ const questionsPratiques: FaqItem[] = [
 ];
 
 export function Faq({ questions }: { questions: FaqItem[] }) {
-  const liste = questions.length ? questions : questionsPratiques;
+  // Les questions publiées passent d’abord ; on garde les renseignements pratiques qu’elles ne couvrent pas (audit, délai).
+  const liste = questions.length
+    ? [...questions, ...questionsPratiques.filter(({ id }) => id === "auditer" || id === "delai")]
+    : questionsPratiques;
   return (
     <section id="faq" className={cn(SECTION, "bg-deep-2")} aria-labelledby="faq-titre">
       <div className={cn(CONTENEUR, "grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20")}>
