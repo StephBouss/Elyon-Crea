@@ -5,6 +5,8 @@ import { prixAffiche } from "@/lib/content/mappers";
 import type { Formule, Places } from "@/lib/content/types";
 import { formatFCFA, formatNombre } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import anneau360 from "@/public/images/visuels/anneau-360.webp";
+import { ObjetFlottant } from "./objet-flottant";
 import { PlacesRestantes } from "./places-restantes";
 import { Lumieres, Plumes } from "./plumes";
 import { CONTENEUR, SECTION, TitreSection } from "./titre-section";
@@ -30,13 +32,21 @@ export function ContenuOffre({ formule, places, tarifIndicatif }: {
         <TitreSection id="offre-titre" label="L’offre L’Envol 360°" titre="Voici tout ce que contient L’Envol 360°." accent="L’Envol 360°."
           texte={`Chaque élément résout un problème concret. Pris séparément, cet ensemble vaut ${total}.`} centre={false} />
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)] lg:gap-20">
-          <ul data-cascade className="border-t border-line">{STACK_ITEMS.map(({ label, valeur }) => (
-            <li key={label} className="group flex items-center gap-3 border-b border-line py-5 transition-colors hover:bg-white/[0.03] md:gap-5 md:py-6">
-              <Coche />
-              <span className="min-w-0 flex-1 text-ink">{label}</span>
-              <strong className="shrink-0 font-display text-[0.9375rem] font-semibold whitespace-nowrap text-ink-muted transition-colors group-hover:text-ink md:text-base">{formatFCFA(valeur)}</strong>
-            </li>
-          ))}</ul>
+          <div className="min-w-0">
+            <ul data-cascade className="border-t border-line">{STACK_ITEMS.map(({ label, valeur }) => (
+              <li key={label} className="group flex items-center gap-3 border-b border-line py-5 transition-colors hover:bg-white/[0.03] md:gap-5 md:py-6">
+                <Coche />
+                <span className="min-w-0 flex-1 text-ink">{label}</span>
+                <strong className="shrink-0 font-display text-[0.9375rem] font-semibold whitespace-nowrap text-ink-muted transition-colors group-hover:text-ink md:text-base">{formatFCFA(valeur)}</strong>
+              </li>
+            ))}</ul>
+            <ObjetFlottant
+              image={anneau360}
+              alt="Anneau lumineux 360° entouré des objets de la marque en verre irisé"
+              sizes="(min-width: 1024px) 28rem, (min-width: 768px) 420px, 300px"
+              className="mx-auto mt-10 w-full max-w-[300px] md:max-w-[420px] lg:mt-14 lg:max-w-md"
+            />
+          </div>
           {formule && (
             <div data-apparition className="carte-lumineuse relative mx-auto flex w-full max-w-md flex-col rounded-3xl border border-line bg-raised p-7 text-center md:p-10 lg:sticky lg:top-28">
               <Plumes dessin className="absolute top-6 right-6 w-11" />

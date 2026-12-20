@@ -26,6 +26,22 @@ test.describe("Objets 3D de l’accueil", () => {
     expect(errors, errors.join("\n")).toEqual([]);
   });
 
+  test("offre : l’anneau 360° est chargé, entre la liste et la carte prix", async ({ page }) => {
+    await page.goto("/");
+    await expectImageChargee(page, "#offre [data-objet-3d] img");
+    await expect(page.locator("#offre [data-objet-3d] img")).toHaveAttribute("alt", /anneau/i);
+    // La liste garde exactement ses 6 éléments.
+    await expect(page.locator("#offre li")).toHaveCount(6);
+    const ys = await page.evaluate(() => {
+      const y = (el: Element | null) => (el ? el.getBoundingClientRect().top : NaN);
+      return {
+        liste: y(document.querySelector("#offre ul")),
+        anneau: y(document.querySelector("#offre [data-objet-3d]")),
+      };
+    });
+    expect(ys.liste).toBeLessThan(ys.anneau);
+  });
+
   test("les objets flottent quand le mouvement est autorisé", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
