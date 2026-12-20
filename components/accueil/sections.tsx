@@ -15,12 +15,12 @@ const CONTOUR = "inline-flex min-h-12 items-center justify-center gap-2 rounded-
 
 export function Chiffres() {
   return (
-    <section className="theme-sombre border-y border-line bg-deep-2" aria-label="Chiffres clés">
+    <section id="chiffres" className="theme-sombre border-y border-line bg-deep-2" aria-label="Chiffres clés">
       <dl data-cascade className={cn(CONTENEUR, "grid grid-cols-2 md:grid-cols-4")}>
         {CHIFFRES.map(({ label, valeur, prefixe, suffixe }, i) => (
           <div key={label} className={cn(
-            "flex min-w-0 flex-col-reverse justify-center gap-3 px-3 py-10 text-center md:py-14",
-            i % 2 === 1 && "border-l border-line",
+            "flex min-w-0 flex-col-reverse justify-center gap-3 border-line px-3 py-10 text-center md:py-14",
+            i % 2 === 1 && "border-l",
             i >= 2 && "max-md:border-t md:border-l",
           )}>
             <dt className="text-sm text-ink-muted md:text-base">{label}</dt>

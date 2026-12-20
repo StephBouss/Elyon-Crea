@@ -212,7 +212,7 @@
   &:focus-visible { outline: 2px solid var(--couleur-focus, var(--color-cyan)); outline-offset: 2px; }
   &[aria-invalid="true"] { border-color: var(--color-destructive); }
 }
-html { scroll-padding-top: 5.5rem; }
+html { scroll-padding-top: 5rem; } /* = hauteur de l’en-tête fixe : une ancre arrive juste dessous */
 body { background-color: var(--color-canvas); color: var(--color-ink); font-family: var(--font-body); font-weight: 400; }
 @layer base {
   h1,h2,h3,h4 { font-family: var(--font-display); font-weight: 700; }

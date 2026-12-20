@@ -33,7 +33,7 @@ function CarteProjet({ titre, categorie, src, resultat, illustration, lien }: {
         )}
         {lien && (
           <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-full bg-magenta px-3.5 py-1.5 text-xs font-semibold text-white transition-transform duration-300 group-hover:-translate-y-0.5">
-            Voir le site <span data-allow-overflow className="sr-only">(nouvel onglet)</span>
+            Voir le site <span className="sr-only">(nouvel onglet)</span>
             <ArrowUpRight aria-hidden className="size-3.5" strokeWidth={2.25} />
           </span>
         )}

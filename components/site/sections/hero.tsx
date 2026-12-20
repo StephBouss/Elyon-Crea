@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Pause, Play } from "lucide-react";
+import { ChevronDown, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Constellation } from "@/components/site/constellation/constellation";
 import type { HeroMessage } from "@/lib/content/hero";
@@ -214,7 +214,15 @@ export function Hero({ messages }: { messages: HeroMessage[] }) {
             ? <Play aria-hidden size={16} className="pointer-events-none" />
             : <Pause aria-hidden size={16} className="pointer-events-none" />}
         </button>
-        <span aria-hidden="true" className="text-label absolute left-1/2 hidden -translate-x-1/2 text-on-dark-muted lg:block">Défiler</span>
+        {/* Lien d’ancre : Lenis l’intercepte et fait glisser la page jusqu’à la section suivante. */}
+        <a
+          href="#chiffres"
+          aria-label="Défiler jusqu’à la section suivante"
+          className="text-label group absolute left-1/2 hidden h-11 -translate-x-1/2 items-center gap-1.5 rounded-full px-3 text-on-dark-muted transition-colors hover:text-on-dark focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cyan lg:inline-flex"
+        >
+          Défiler
+          <ChevronDown aria-hidden size={16} className="transition-transform duration-300 group-hover:translate-y-0.5" />
+        </a>
       </div>
     </section>
   );

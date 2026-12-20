@@ -71,7 +71,9 @@ export async function expectNoOverflow(page: Page, root = "body") {
     const range = document.createRange();
     const hidesSubtree = (style: CSSStyleDeclaration) =>
       style.display === "none" || style.opacity === "0" ||
-      style.contentVisibility === "hidden" || style.clip === "rect(0px, 0px, 0px, 0px)";
+      style.contentVisibility === "hidden" || style.clip === "rect(0px, 0px, 0px, 0px)" ||
+      // Texte réservé aux lecteurs d'écran (`sr-only` de Tailwind v4) : masqué volontairement.
+      style.clipPath === "inset(50%)";
     function* layoutElements(element: Element): Generator<[Element, CSSStyleDeclaration]> {
       const style = getComputedStyle(element);
       if (hidesSubtree(style)) return;

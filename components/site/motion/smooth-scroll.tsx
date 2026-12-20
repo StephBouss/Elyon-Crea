@@ -9,7 +9,9 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const lenis = new Lenis({ autoRaf: false, lerp: 0.1, anchors: { offset: -80 } });
+      // Liens d'ancre en glissement fluide. Pas de décalage ici : Lenis applique déjà
+      // le `scroll-padding-top` de globals.css (place de l'en-tête fixe).
+      const lenis = new Lenis({ autoRaf: false, lerp: 0.1, anchors: true });
       const update = (time: number) => lenis.raf(time * 1000);
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(update);
