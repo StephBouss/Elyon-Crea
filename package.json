@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "constellation": "tsx scripts/generate-constellation.ts",
-    "og-image": "tsx scripts/generate-og-image.ts"
+    "og-image": "tsx scripts/generate-og-image.ts",
+    "visuels": "tsx scripts/preparer-visuels.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
