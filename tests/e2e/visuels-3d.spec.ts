@@ -1,0 +1,49 @@
+import { expect, test, type Page } from "@playwright/test";
+import { trackErrors } from "./utils/layout";
+
+/** Fait défiler jusqu'à l'image puis attend qu'elle soit réellement chargée. */
+async function expectImageChargee(page: Page, selecteur: string) {
+  const image = page.locator(selecteur).first();
+  // evaluate plutôt que scrollIntoViewIfNeeded : l’image flotte en continu, Playwright ne la jugerait jamais « stable ».
+  await image.evaluate((img) => img.scrollIntoView({ block: "center" }));
+  await expect.poll(
+    () => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
+    { timeout: 15_000 },
+  ).toBe(true);
+}
+
+/** Nombre d'animations CSS en cours sur les objets flottants. */
+const animationsFlottantes = (page: Page) =>
+  page.locator(".objet-flottant").evaluateAll((elements) =>
+    elements.reduce((total, el) => total + el.getAnimations().length, 0));
+
+test.describe("Objets 3D de l’accueil", () => {
+  test("problème → solution : l’ampoule-colibri est chargée et décrite", async ({ page }) => {
+    const { errors } = trackErrors(page);
+    await page.goto("/");
+    await expectImageChargee(page, "#probleme [data-objet-3d] img");
+    await expect(page.locator("#probleme [data-objet-3d] img")).toHaveAttribute("alt", /ampoule/i);
+    expect(errors, errors.join("\n")).toEqual([]);
+  });
+
+  test("les objets flottent quand le mouvement est autorisé", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    await page.locator("#probleme [data-objet-3d]").scrollIntoViewIfNeeded();
+    expect(await animationsFlottantes(page)).toBeGreaterThan(0);
+  });
+
+  test.describe("Mouvement réduit", () => {
+    test.use({ reducedMotion: "reduce" });
+
+    test("aucun objet ne flotte ni ne bouge", async ({ page }) => {
+      await page.goto("/");
+      await page.locator("#probleme [data-objet-3d]").scrollIntoViewIfNeeded();
+      await page.waitForTimeout(500);
+      expect(await animationsFlottantes(page)).toBe(0);
+      const transformations = await page.locator("[data-objet-3d]").evaluateAll((elements) =>
+        elements.map((el) => getComputedStyle(el).transform));
+      for (const t of transformations) expect(t).toBe("none");
+    });
+  });
+});

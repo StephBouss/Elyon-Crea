@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ampouleColibri from "@/public/images/visuels/ampoule-colibri.webp";
 import { ArrowRight, Check, Clock, Gift, Layers, Minus, Plus, Rocket, ShieldCheck, User, Zap } from "lucide-react";
 import { Counter } from "@/components/site/motion/counter";
 import { CHIFFRES } from "@/lib/content/static";
@@ -6,6 +7,7 @@ import { POLES } from "@/lib/content/expertises";
 import type { FaqItem } from "@/lib/content/types";
 import { A_CONFIRMER, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { ObjetFlottant } from "./objet-flottant";
 import { Lumieres, Plumes } from "./plumes";
 import { AvecAccent, CONTENEUR, GRAND_TITRE, SECTION, Surtitre, TitreSection } from "./titre-section";
 
@@ -90,6 +92,12 @@ export function ProblemeSolution() {
             Une image qui fait « amateur » fait fuir vos clients avant même de vous parler.
           </h2>
           <p data-apparition className="text-body-lg mt-6 text-pretty text-ink-muted">On vous juge en 3 secondes. Un logo bricolé, un site absent, des visuels réseaux incohérents… et le client sérieux passe à côté, même si votre travail est excellent. Et jongler avec cinq prestataires différents ne donne qu’une image décousue et des délais qui s’éternisent.</p>
+          <ObjetFlottant
+            image={ampouleColibri}
+            alt="Ampoule en verre lumineuse où se pose un colibri : l’idée qui prend son envol"
+            sizes="(min-width: 1024px) 28rem, (min-width: 768px) 420px, 300px"
+            className="mx-auto mt-10 w-full max-w-[300px] md:max-w-[420px] lg:mt-12 lg:max-w-md"
+          />
         </div>
         <Separateur fleche />
         <div data-apparition className="carte-lumineuse relative min-w-0 rounded-3xl border border-line bg-raised p-6 md:p-10">

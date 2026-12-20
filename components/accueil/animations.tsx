@@ -14,6 +14,7 @@ const tous = <T extends Element = HTMLElement>(selecteur: string) => gsap.utils.
  * - `data-trait` : ligne qui se trace (vertical sur grand écran, horizontal sinon) ;
  * - `data-plumes` : les trois plumes se dessinent ;
  * - `data-magnetique` : le bouton suit légèrement la souris ;
+ * - `data-inclinaison` : l'objet 3D s'incline légèrement vers la souris (6° au plus) ;
  * - `.carte-lumineuse` : la bordure s'allume à l'endroit de la souris.
  * Avec « réduire les animations », tout est affiché immédiatement, sans mouvement.
  * Seuls transform et opacity sont animés : rien ne décale la mise en page.
@@ -100,6 +101,24 @@ export function AnimationsAccueil() {
           nettoyages.push(() => {
             bouton.removeEventListener("pointermove", attirer);
             bouton.removeEventListener("pointerleave", relacher);
+          });
+        }
+        for (const objet of tous("[data-inclinaison]")) {
+          gsap.set(objet, { transformPerspective: 900 });
+          const rx = gsap.quickTo(objet, "rotationX", { duration: 0.8, ease: "power3.out" });
+          const ry = gsap.quickTo(objet, "rotationY", { duration: 0.8, ease: "power3.out" });
+          const pencher = (e: PointerEvent) => {
+            const r = objet.getBoundingClientRect();
+            // -0,5 à 0,5 de part et d'autre du centre → ± 6°.
+            ry(((e.clientX - r.left) / r.width - 0.5) * 12);
+            rx(-((e.clientY - r.top) / r.height - 0.5) * 12);
+          };
+          const redresser = () => { rx(0); ry(0); };
+          objet.addEventListener("pointermove", pencher);
+          objet.addEventListener("pointerleave", redresser);
+          nettoyages.push(() => {
+            objet.removeEventListener("pointermove", pencher);
+            objet.removeEventListener("pointerleave", redresser);
           });
         }
       }
