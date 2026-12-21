@@ -7,8 +7,8 @@ test.describe("Accueil", () => {
     await page.goto("/");
     const footer = page.getByRole("contentinfo");
     await expect(footer.getByRole("link", { name: "contact@elyoncrea.com" })).toHaveAttribute("href", "mailto:contact@elyoncrea.com");
-    const mentions = footer.getByRole("link", { name: "Demander les mentions légales" });
-    await expect(mentions).toHaveAttribute("href", /^mailto:contact@elyoncrea\.com\?subject=/);
+    const mentions = footer.getByRole("link", { name: "Mentions légales" });
+    await expect(mentions).toHaveAttribute("href", "/mentions-legales");
     await expect(footer.getByRole("link", { name: "Audit gratuit" })).toHaveAttribute("href", "/audit-gratuit");
     await expect(footer.getByRole("link", { name: "Réalisations" })).toHaveAttribute("href", "/#realisations");
     await expect(footer).toContainText(`© ${new Date().getFullYear()} Elyon Créa · Libreville · Gabon`);

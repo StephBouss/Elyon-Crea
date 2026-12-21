@@ -69,7 +69,7 @@ Une tâche est cochée seulement quand build, lint, tests et tests Playwright pa
 ## Étape 1 · Lot 6 — Autres pages
 - [ ] 30. [Claude] Page Réalisations (tâche 26)
       → Pour publier cette page dédiée, retirer la redirection temporaire de `/realisations` vers la galerie de l’accueil dans `next.config.ts`.
-- [ ] 31. [Claude] Mentions légales (tâche 27)
+- [x] 31. [Claude] Mentions légales (tâche 27) ✅ (build OK · Playwright 8/8 tailles · captures vérifiées)
 - [ ] 32. [Claude] Connexion + back-office protégé (tâche 28)
 - [ ] 33. [Steph] Activer Google, Microsoft et ton compte admin (tâche 29)
 

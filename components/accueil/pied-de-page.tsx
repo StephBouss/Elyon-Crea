@@ -73,9 +73,9 @@ export function PiedDePage({ whatsapp }: { whatsapp: string | null }) {
           whatsapp ? "pb-28 md:pe-24 md:pb-10" : "pb-10",
         )}>
           <p>© {new Date().getFullYear()} {siteConfig.nom} · {siteConfig.ville}. Tous droits réservés.</p>
-          <a href={`mailto:${siteConfig.email}?subject=Mentions%20l%C3%A9gales`} className={cn(LIEN, "underline-offset-4 hover:underline")}>
-            Demander les mentions légales
-          </a>
+          <Link href="/mentions-legales" className={cn(LIEN, "underline-offset-4 hover:underline")}>
+            Mentions légales
+          </Link>
         </div>
       </div>
     </footer>
