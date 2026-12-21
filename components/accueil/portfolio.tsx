@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Realisation } from "@/lib/content/types";
 import { REALISATION_PLACEHOLDER } from "@/lib/content/static";
@@ -66,17 +67,16 @@ export function Portfolio({ projets }: { projets: Realisation[] }) {
       <div className={CONTENEUR}>
         <TitreSection id="realisations-titre" label="Réalisations" titre="Des résultats qui parlent d’eux-mêmes" accent="d’eux-mêmes"
           texte={projets.length
-            ? "Une sélection de sites livrés à nos clients. Cliquez sur un projet pour le visiter."
+            ? "Une sélection de projets livrés à nos clients : sites web, logos et supports imprimés."
             : "Ces visuels illustrent nos domaines d’intervention. Écrivez-nous pour recevoir une sélection de projets."} />
         <div data-cascade className={projets.length ? grillePour(Math.min(projets.length, 6)) : GRILLE}>
           {projets.length ? projets.slice(0, 6).map((p) => <ProjetPublie key={p.id} projet={p} />) :
             domaines.map((d) => <CarteProjet key={d.image} titre={d.titre} categorie={d.categorie} illustration src={`/images/domaines/${d.image}.webp`} />)}
         </div>
         {projets.length > 6 ? (
-          <details className="mt-12 text-center">
-            <summary className="btn-ghost cursor-pointer list-none [&::-webkit-details-marker]:hidden">Tous nos projets ({projets.length})</summary>
-            <div className={GRILLE + " mt-10 text-left"}>{projets.slice(6).map((p) => <ProjetPublie key={p.id} projet={p} />)}</div>
-          </details>
+          <div className="mt-12 flex justify-center">
+            <Link href="/realisations" className="btn-ghost max-sm:w-full">Voir tous nos projets ({projets.length})</Link>
+          </div>
         ) : (
           <div className="mt-12 flex justify-center">
             <a href={`mailto:${siteConfig.email}?subject=Demande%20de%20portfolio`} className="btn-ghost max-sm:w-full">Recevoir notre portfolio</a>

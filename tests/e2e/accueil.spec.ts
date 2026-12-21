@@ -160,15 +160,15 @@ test.describe("Accueil", () => {
     expect(errors, errors.join("\n")).toEqual([]);
   });
 
-  test("hero : « Défiler » fait glisser la page jusqu’aux chiffres clés", async ({ page }, testInfo) => {
+  test("hero : « Défiler » fait glisser la page jusqu’à la section suivante", async ({ page }, testInfo) => {
     test.skip(testInfo.project.use.viewport!.width < 1024, "le lien « Défiler » n’est affiché qu’à partir de 1024 px");
     await page.goto("/");
     const lien = page.getByRole("link", { name: "Défiler jusqu’à la section suivante" });
-    await expect(lien).toHaveAttribute("href", "#chiffres");
+    await expect(lien).toHaveAttribute("href", "#probleme");
     await lien.click();
-    // La section Chiffres arrive juste sous l’en-tête fixe : le Hero a quitté l’écran.
-    const chiffres = page.getByRole("region", { name: "Chiffres clés" });
-    await expect.poll(async () => (await chiffres.boundingBox())!.y, { timeout: 5000 }).toBeLessThan(120);
+    // La section suivante arrive sous l’en-tête fixe : le Hero a quitté l’écran.
+    const suivante = page.locator("#probleme");
+    await expect.poll(async () => (await suivante.boundingBox())!.y, { timeout: 5000 }).toBeLessThan(120);
     expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
   });
 
@@ -207,17 +207,10 @@ test.describe("Accueil", () => {
     }
   });
 
-  test("chiffres clés : 4 indicateurs provisoires, sans les faux chiffres de la maquette", async ({ page }) => {
+  test("aucun chiffre clé affiché", async ({ page }) => {
     await page.goto("/");
-    const stats = page.getByRole("region", { name: "Chiffres clés" });
-    for (const label of ["Projets livrés", "Clients satisfaits", "Années d'expérience", "Taux de satisfaction"]) {
-      await expect(stats.getByText(label)).toBeVisible();
-    }
-    await expect(stats).not.toContainText("[À CONFIRMER]");
-    // Années d'expérience : depuis 2018, calculées automatiquement.
-    await expect(stats).toContainText(String(new Date().getFullYear() - 2018));
-    await expect(stats).not.toContainText("+250");
-    await expect(stats).not.toContainText("98");
+    await expect(page.getByRole("region", { name: "Chiffres clés" })).toHaveCount(0);
+    await expect(page.getByRole("main")).not.toContainText(/Projets livrés|Clients satisfaits|Taux de satisfaction/);
   });
 
   test("problème → solution", async ({ page }) => {

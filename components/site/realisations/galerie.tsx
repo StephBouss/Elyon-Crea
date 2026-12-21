@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { useState } from "react";
 import type { Metier } from "@/lib/content/metiers";
 import type { Realisation } from "@/lib/content/types";
@@ -12,14 +12,34 @@ export type ProjetGalerie = Realisation & { metier: Metier };
 const TOUS = "Tous";
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
 
-// Un nombre de projets multiple de 3 tient sur 3 colonnes ; sinon 2 colonnes, pour éviter une carte orpheline.
+// 3 colonnes pour une grande sélection ou un multiple de 3 ; sinon 2, pour éviter une carte orpheline.
 const grille = (n: number) => cn(
   "grid grid-cols-1 gap-x-6 gap-y-12 lg:grid-cols-2",
-  n % 3 === 0 && "xl:grid-cols-3",
+  (n > 6 || n % 3 === 0) && "xl:grid-cols-3",
 );
 
+/** Le film n'est téléchargé qu'au clic, pour ménager les données mobiles. */
+function LecteurVideo({ src, affiche, titre }: { src: string; affiche: string; titre: string }) {
+  const [lecture, setLecture] = useState(false);
+  if (lecture) {
+    return (
+      <video src={src} poster={affiche} controls autoPlay playsInline aria-label={titre}
+        ref={(video) => video?.focus({ preventScroll: true })}
+        className="absolute inset-0 size-full bg-black object-contain" />
+    );
+  }
+  return (
+    <button type="button" onClick={() => setLecture(true)} aria-label={`Lire la vidéo : ${titre}`}
+      className="absolute inset-0 grid size-full cursor-pointer place-items-center rounded-3xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cyan">
+      <span className="grid size-16 place-items-center rounded-full bg-magenta text-white transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+        <Play aria-hidden className="ml-1 size-7 fill-current" strokeWidth={1.5} />
+      </span>
+    </button>
+  );
+}
+
 function CarteProjet({ projet }: { projet: ProjetGalerie }) {
-  const { titre, categorie, description, imageUrl, lien, resultat } = projet;
+  const { titre, categorie, description, imageUrl, lien, video, resultat } = projet;
   const domaine = lien ? new URL(lien).hostname.replace(/^www\./, "") : null;
   const visuel = (
     <div className="relative aspect-16/10 overflow-clip rounded-3xl border border-white/10 bg-raised">
@@ -30,6 +50,7 @@ function CarteProjet({ projet }: { projet: ProjetGalerie }) {
           {resultat}
         </span>
       )}
+      {video && <LecteurVideo src={video} affiche={imageUrl} titre={titre} />}
     </div>
   );
   const texte = (

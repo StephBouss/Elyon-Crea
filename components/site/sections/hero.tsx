@@ -216,7 +216,7 @@ export function Hero({ messages }: { messages: HeroMessage[] }) {
         </button>
         {/* Lien d’ancre : Lenis l’intercepte et fait glisser la page jusqu’à la section suivante. */}
         <a
-          href="#chiffres"
+          href="#probleme"
           aria-label="Défiler jusqu’à la section suivante"
           className="text-label group absolute left-1/2 hidden h-11 -translate-x-1/2 items-center gap-1.5 rounded-full px-3 text-on-dark-muted transition-colors hover:text-on-dark focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cyan lg:inline-flex"
         >

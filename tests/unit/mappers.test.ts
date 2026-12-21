@@ -58,6 +58,13 @@ describe("mapRealisation", () => {
     expect(r.imageUrl).toBe("/images/realisations/nce-sarl.webp");
     expect(r.lien).toBe("https://nce-sarl.com");
   });
+  it("traite un lien .mp4 comme une vidéo, lue depuis le site courant", () => {
+    const r = mapRealisation({ ...row, lien: "https://elyoncrea.com/videos/spot.mp4" }, (p) => p);
+    expect(r.video).toBe("/videos/spot.mp4");
+    expect(r.lien).toBeNull();
+    expect(mapRealisation({ ...row, lien: "https://cdn.exemple.com/a.mp4" }, (p) => p).video).toBe("https://cdn.exemple.com/a.mp4");
+    expect(mapRealisation({ ...row, lien: "https://nce-sarl.com" }, (p) => p).video).toBeNull();
+  });
   it("utilise l'image provisoire si aucune image", () => {
     const r = mapRealisation({ ...row, image_path: null }, (p) => p);
     expect(r.imageUrl).toBe(REALISATION_PLACEHOLDER);

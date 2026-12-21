@@ -5,44 +5,19 @@ import { GalerieRealisations } from "@/components/site/realisations/galerie";
 import { Surtitre } from "@/components/accueil/titre-section";
 import { metierDe, metiersPresents } from "@/lib/content/metiers";
 import { lireRealisations } from "@/lib/content/realisations";
-import { CHIFFRES } from "@/lib/content/static";
-import { formatNombre } from "@/lib/format";
-import { A_CONFIRMER, siteConfig } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Réalisations",
-  description: "Sites et projets livrés par Elyon Créa, agence de communication 360° à Libreville (Gabon).",
+  description: "Sites web, logos, affiches et films réalisés par Elyon Créa, agence de communication 360° à Libreville (Gabon).",
   alternates: { canonical: "/realisations" },
 };
 
 const CONTENEUR = "mx-auto w-full max-w-7xl px-5 md:px-10";
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
-
-/** Chiffres clés : les mêmes que sur l'accueil (provisoires, sauf les années d'expérience). */
-function Chiffres() {
-  return (
-    <div className="border-b border-line">
-      <div className={cn(CONTENEUR, "flex flex-col gap-8 py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12")}>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 lg:gap-x-14">
-          {CHIFFRES.map(({ label, valeur, prefixe, suffixe }) => (
-            <div key={label} className="flex min-w-0 flex-col-reverse gap-1">
-              <dt className="text-sm text-ink-muted">{label}</dt>
-              <dd className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-tight font-bold whitespace-nowrap text-magenta-text-dark">
-                {valeur === null ? A_CONFIRMER : `${prefixe}${formatNombre(valeur)}${suffixe.replace(" ", "\u00A0")}`}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <Link href="/audit-gratuit" className={cn("inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-full font-semibold text-magenta-text-dark hover:text-ink lg:self-center", FOCUS)}>
-          Discuter de votre projet <ArrowRight aria-hidden className="size-4" strokeWidth={2.25} />
-        </Link>
-      </div>
-    </div>
-  );
-}
 
 export default async function RealisationsPage() {
   const { projets, indisponible } = await lireRealisations();
@@ -53,8 +28,8 @@ export default async function RealisationsPage() {
     <main id="contenu">
       <header className="relative isolate overflow-hidden border-b border-line pt-32 pb-14 md:pt-40 md:pb-20">
         <div aria-hidden data-allow-overflow className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <span className="absolute -top-32 right-[-10%] size-[28rem] rounded-full bg-magenta/25 blur-3xl" />
-          <span className="absolute -bottom-40 left-[-15%] size-[22rem] rounded-full bg-cyan/10 blur-3xl" />
+          <span className="absolute -top-32 right-[-10%] size-[36rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-magenta)_32%,transparent),transparent)]" />
+          <span className="absolute -bottom-40 left-[-15%] size-[28rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-cyan)_13%,transparent),transparent)]" />
         </div>
         <div className={CONTENEUR}>
           <nav aria-label="Fil d'Ariane">
@@ -68,12 +43,13 @@ export default async function RealisationsPage() {
           <h1 className="text-display mt-5 max-w-3xl text-balance text-ink">Des projets qui font la différence</h1>
           <p className="text-body-lg mt-5 max-w-2xl text-pretty text-ink-muted">
             Une sélection de projets livrés par {siteConfig.nom} à des entreprises et associations gabonaises.
-            Cliquez sur un projet pour le visiter.
+            Sites web, logos, affiches et films.
           </p>
+          <Link href="/audit-gratuit" className={cn("mt-6 inline-flex min-h-11 items-center gap-2 rounded-full font-semibold text-magenta-text-dark hover:text-ink", FOCUS)}>
+            Discuter de votre projet <ArrowRight aria-hidden className="size-4" strokeWidth={2.25} />
+          </Link>
         </div>
       </header>
-
-      <Chiffres />
 
       <section aria-label="Projets" className={cn(CONTENEUR, "py-16 md:py-24")}>
         {avecMetier.length ? (

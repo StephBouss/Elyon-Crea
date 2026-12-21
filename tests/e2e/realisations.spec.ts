@@ -9,8 +9,8 @@ test.describe("Réalisations", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Des projets qui font la différence" })).toBeVisible();
     await expect(main.getByRole("navigation", { name: "Fil d'Ariane" }).getByRole("link", { name: "Accueil" })).toHaveAttribute("href", "/");
 
-    // Chiffres clés identiques à l'accueil, et lien vers l'audit.
-    await expect(main.getByText("Projets livrés", { exact: true })).toBeVisible();
+    // Chiffres clés retirés à la demande de Steph ; lien vers l'audit.
+    await expect(main).not.toContainText(/Projets livrés|Taux de satisfaction/);
     await expect(main.getByRole("link", { name: "Discuter de votre projet" })).toHaveAttribute("href", "/audit-gratuit");
 
     // Les projets publiés, chacun avec son lien externe en nouvel onglet.
@@ -30,8 +30,27 @@ test.describe("Réalisations", () => {
     if (await filtres.count()) {
       await expect(filtres.getByRole("button", { name: "Tous" })).toHaveAttribute("aria-pressed", "true");
       expect(await filtres.getByRole("button").count()).toBeGreaterThanOrEqual(3);
+      // Un filtre réduit la liste, « Tous » la rétablit.
+      const total = await cartes.count();
+      await filtres.getByRole("button").nth(1).click();
+      await expect(filtres.getByRole("button").nth(1)).toHaveAttribute("aria-pressed", "true");
+      expect(await cartes.count()).toBeLessThan(total);
+      await filtres.getByRole("button", { name: "Tous" }).click();
+      await expect(cartes).toHaveCount(total);
     }
     await checkPage(page, testInfo, "realisations", errors);
+  });
+
+  test("la vidéo se charge seulement au clic", async ({ page }) => {
+    await page.goto("/realisations");
+    const lire = page.getByRole("button", { name: /^Lire la vidéo/ });
+    test.skip((await lire.count()) === 0, "Aucune vidéo publiée");
+    await expect(page.locator("main video")).toHaveCount(0);
+    await lire.first().click();
+    const video = page.locator("main video");
+    await expect(video).toBeVisible();
+    const src = await video.getAttribute("src");
+    expect((await page.request.head(src!)).ok()).toBe(true);
   });
 
   test("le menu de l'accueil ouvre la page", async ({ page }) => {

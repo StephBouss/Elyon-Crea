@@ -26,11 +26,10 @@ export type Realisation = {
   imageUrl: string;
   /** Adresse du projet en ligne (ex. site livré), ouverte dans un nouvel onglet. */
   lien: string | null;
+  /** Film à lire dans la carte (lien Supabase se terminant par .mp4). */
+  video: string | null;
 };
 
 export type FaqItem = { id: string; question: string; reponse: string };
-
-/** valeur null → affiche « [À CONFIRMER] » sans animation. */
-export type Chiffre = { valeur: number | null; prefixe: string; suffixe: string; label: string };
 
 export type StackItem = { label: string; valeur: number };

@@ -32,7 +32,11 @@ export function mapPlaces(row: Row<"places"> | null): Places | null {
   return { total, restantes: Math.min(Math.max(0, row.restantes), total) };
 }
 
+// Une vidéo hébergée par le site est lue depuis l’adresse courante (production, aperçu ou local).
+const ORIGINE_SITE = /^https:\/\/(www\.)?elyoncrea\.com(?=\/)/;
+
 export function mapRealisation(row: Row<"realisations">, publicImageUrl: (path: string) => string): Realisation {
+  const estVideo = row.lien?.toLowerCase().endsWith(".mp4") ?? false;
   return {
     id: row.id,
     titre: row.titre,
@@ -43,7 +47,8 @@ export function mapRealisation(row: Row<"realisations">, publicImageUrl: (path: 
     // Un chemin qui commence par « / » désigne une image servie par le site (ex. capture d’un site livré).
     imageUrl: !row.image_path ? REALISATION_PLACEHOLDER
       : row.image_path.startsWith("/") ? row.image_path : publicImageUrl(row.image_path),
-    lien: row.lien,
+    lien: estVideo ? null : row.lien,
+    video: estVideo ? row.lien!.replace(ORIGINE_SITE, "") : null,
   };
 }
 

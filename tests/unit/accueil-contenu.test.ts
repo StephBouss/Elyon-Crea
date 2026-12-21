@@ -36,7 +36,7 @@ it("affiche les cartes, les projets et les questions publiés lorsque la base r�
   vi.mocked(getPlaces).mockResolvedValue({ total: 5, restantes: 0 });
   vi.mocked(getRealisations).mockResolvedValue([{
     id: "r", titre: "Projet publié", client: "Client test", resultat: "Identité déployée",
-    description: "", categorie: "Print", imageUrl: "/photo-test.webp", lien: "https://exemple.ga",
+    description: "", categorie: "Print", imageUrl: "/photo-test.webp", lien: "https://exemple.ga", video: null,
   }]);
   vi.mocked(getFaq).mockResolvedValue([{ id: "q", question: "Question publiée", reponse: "Réponse publiée" }]);
   const accueil = await lireAccueil();
