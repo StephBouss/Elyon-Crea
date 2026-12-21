@@ -13,6 +13,8 @@ import { Lumieres, Plumes } from "./plumes";
 import { CONTENEUR, SECTION, TitreSection } from "./titre-section";
 
 const total = formatFCFA(valeurTotaleStack(STACK_ITEMS));
+/** Le bouton d’une formule transmet son choix au formulaire d’audit (« Formule choisie : … »). */
+const lienAudit = (slug: string) => `/audit-gratuit?formule=${encodeURIComponent(slug)}`;
 
 /** Mention fiscale sous chaque prix : petite, discrète, jamais coupée. */
 function MentionPrix({ className }: { className?: string }) {
@@ -62,7 +64,7 @@ export function ContenuOffre({ formule, tarifIndicatif }: { formule?: Formule; t
               </strong>
               {formule.prix !== null && <span className="mt-2 font-display text-sm font-semibold tracking-[0.14em] text-magenta-text-dark">FCFA</span>}
               <MentionPrix className="mt-3" />
-              <Link data-magnetique className="btn-pill mt-8 w-full" href="/audit-gratuit">
+              <Link data-magnetique className="btn-pill mt-8 w-full" href={lienAudit(formule.slug)}>
                 {formule.cta}<ArrowRight aria-hidden className="fleche-glisse size-4" strokeWidth={2} />
               </Link>
             </div>
@@ -102,7 +104,7 @@ export function Formules({ formules, tarifIndicatif }: { formules: Formule[]; ta
             <ul className="mt-7 mb-9 grid gap-3.5 border-t border-line pt-7">{formule.avantages.map((item) => (
               <li key={item} className="flex items-start gap-3 text-ink"><Coche className="mt-0.5" /><span className="min-w-0">{item}</span></li>
             ))}</ul>
-            <Link data-magnetique={formule.miseEnAvant || undefined} className={cn("mt-auto w-full", formule.miseEnAvant ? "btn-pill" : "btn-ghost")} href="/audit-gratuit">
+            <Link data-magnetique={formule.miseEnAvant || undefined} className={cn("mt-auto w-full", formule.miseEnAvant ? "btn-pill" : "btn-ghost")} href={lienAudit(formule.slug)}>
               {formule.cta}<ArrowRight aria-hidden className="fleche-glisse size-4" strokeWidth={2} />
             </Link>
           </article>))}</div>

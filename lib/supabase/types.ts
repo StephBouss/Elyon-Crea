@@ -41,6 +41,7 @@ export type Database = {
           email_notification_ok: boolean | null
           entreprise: string
           fichiers: string[]
+          formule: string | null
           id: string
           ip_hash: string
           liens: string[]
@@ -61,6 +62,7 @@ export type Database = {
           email_notification_ok?: boolean | null
           entreprise: string
           fichiers?: string[]
+          formule?: string | null
           id?: string
           ip_hash: string
           liens?: string[]
@@ -81,6 +83,7 @@ export type Database = {
           email_notification_ok?: boolean | null
           entreprise?: string
           fichiers?: string[]
+          formule?: string | null
           id?: string
           ip_hash?: string
           liens?: string[]

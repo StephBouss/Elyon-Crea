@@ -80,3 +80,16 @@ describe("soumettreAudit", () => {
     expect(await soumettreAudit(data, "h", d)).toEqual({ ok: true, id: "d1" });
   });
 });
+
+describe("soumettreAudit — formule choisie", () => {
+  it("enregistre la formule choisie avec la demande", async () => {
+    const d = deps();
+    await soumettreAudit({ ...data, formule: "envol-web" }, "h", d);
+    expect(d.enregistrer).toHaveBeenCalledWith(expect.objectContaining({ formule: "envol-web" }));
+  });
+  it("enregistre null quand aucune formule n'est choisie", async () => {
+    const d = deps();
+    await soumettreAudit(data, "h", d);
+    expect(d.enregistrer).toHaveBeenCalledWith(expect.objectContaining({ formule: null }));
+  });
+});

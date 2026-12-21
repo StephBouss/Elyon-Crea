@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { checkPage, trackErrors } from "./utils/layout";
+import { checkPage, expectNoHorizontalScroll, expectNoOverflow, trackErrors } from "./utils/layout";
 
 async function remplir(page: Page) {
   await page.getByLabel("Votre nom").fill("Awa Ndong");
@@ -71,6 +71,48 @@ test.describe("Audit gratuit", () => {
     const alerte = page.getByRole("alert").filter({ hasText: "L'envoi a échoué" });
     await expect(alerte).toBeVisible();
     await expect(alerte.getByRole("link", { name: "Écrire sur WhatsApp" })).toBeVisible();
+  });
+
+  test("la formule choisie sur l'accueil est affichée et envoyée avec la demande", async ({ page }) => {
+    let corps: Record<string, unknown> | null = null;
+    await page.route("**/api/audit", async (r) => { corps = r.request().postDataJSON(); await r.fulfill({ json: { ok: true, id: "d1" } }); });
+    await page.goto("/audit-gratuit?formule=envol-web");
+    await expect(page.getByText("Formule choisie : Envol Web")).toBeVisible();
+    await expectNoHorizontalScroll(page);
+    await expectNoOverflow(page, "form");
+    await remplir(page);
+    await page.getByRole("button", { name: "Recevoir mon audit gratuit" }).click();
+    await expect(page.getByRole("heading", { name: /Merci Awa Ndong/ })).toBeVisible();
+    expect(corps).toMatchObject({ formule: "envol-web" });
+  });
+
+  test("une formule inconnue est ignorée sans message", async ({ page }) => {
+    let corps: Record<string, unknown> | null = null;
+    await page.route("**/api/audit", async (r) => { corps = r.request().postDataJSON(); await r.fulfill({ json: { ok: true, id: "d1" } }); });
+    await page.goto("/audit-gratuit?formule=pirate");
+    await expect(page.getByLabel("Votre nom")).toBeVisible();
+    await expect(page.getByText("Formule choisie")).toHaveCount(0);
+    await remplir(page);
+    await page.getByRole("button", { name: "Recevoir mon audit gratuit" }).click();
+    await expect(page.getByRole("heading", { name: /Merci Awa Ndong/ })).toBeVisible();
+    expect(corps).toMatchObject({ formule: null });
+  });
+
+  test("les besoins « Site vitrine » et « IA » sont cochables", async ({ page }) => {
+    await page.goto("/audit-gratuit");
+    for (const besoin of ["Site vitrine / landing page", "Intelligence artificielle (IA)"]) {
+      await page.getByLabel(besoin).check();
+      await expect(page.getByLabel(besoin)).toBeChecked();
+    }
+  });
+
+  test("les boutons des formules de l'accueil transmettent la formule", async ({ page }) => {
+    await page.goto("/");
+    const liens = page.locator("#formules article a, #offre a[href^='/audit-gratuit']");
+    expect(await liens.count()).toBeGreaterThan(0);
+    for (const href of await liens.evaluateAll((as) => as.map((a) => a.getAttribute("href")))) {
+      expect(href).toMatch(/^\/audit-gratuit\?formule=envol-[a-z0-9-]+$/);
+    }
   });
 
   test("trop de fichiers envoyés → message en français", async ({ page }) => {
