@@ -63,7 +63,7 @@ export function ProblemeSolution() {
   return (
     <section id="probleme" className={cn(SECTION, "relative isolate")} aria-labelledby="probleme-titre">
       <div className={cn(CONTENEUR, DUO)}>
-        <div className="min-w-0 lg:py-12">
+        <div className="min-w-0">
           <Surtitre>Le problème</Surtitre>
           <h2 id="probleme-titre" data-titre className="mt-5 font-display text-[clamp(1.625rem,2.8vw,2.25rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-balance text-ink">
             Une image qui fait « amateur » fait fuir vos clients avant même de vous parler.
@@ -72,12 +72,13 @@ export function ProblemeSolution() {
           <ObjetFlottant
             image={ampouleColibri}
             alt="Ampoule en verre lumineuse où se pose un colibri : l’idée qui prend son envol"
-            sizes="(min-width: 1024px) 28rem, (min-width: 768px) 420px, 300px"
-            className="mx-auto mt-10 w-full max-w-[300px] md:max-w-[420px] lg:mt-12 lg:max-w-md"
+            sizes="(min-width: 1024px) 24rem, (min-width: 768px) 420px, 300px"
+            className="mx-auto mt-10 w-full max-w-[300px] md:max-w-[420px] lg:mt-8 lg:max-w-sm"
           />
         </div>
         <Separateur fleche />
-        <div data-apparition className="carte-lumineuse relative min-w-0 rounded-3xl border border-line bg-raised p-6 md:p-10">
+        {/* Sur PC, la carte Solution se centre face au problème et à l’ampoule : plus de grand vide dessous. */}
+        <div data-apparition className="carte-lumineuse relative min-w-0 rounded-3xl border border-line bg-raised p-6 md:p-10 lg:self-center">
           <Surtitre className="text-accent">Solution — L’Envol 360°</Surtitre>
           <h2 className="mt-5 font-display text-[clamp(1.625rem,2.8vw,2.25rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-balance text-ink">
             <AvecAccent texte="L’Envol 360° — votre marque complète, clé en main." accent="clé en main." />

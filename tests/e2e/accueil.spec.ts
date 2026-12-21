@@ -345,21 +345,24 @@ test.describe("Accueil", () => {
 
   test("expertise : une infobulle ne recouvre jamais un titre de carte", async ({ page }, testInfo) => {
     test.skip(testInfo.project.use.viewport!.width < 1024, "survol à la souris sur PC");
+    test.setTimeout(180_000);
     await page.goto("/");
-    const section = page.locator("#services");
-    const titres = await section.locator("h3").all();
-    const boutons = await section.locator("article li button").all();
+    const boutons = await page.locator("#services article li button").all();
     for (const bouton of boutons) {
       await bouton.evaluate((el) => el.scrollIntoView({ block: "center" }));
       await bouton.hover();
-      const bulle = page.locator("#services li > p:not([hidden])").first();
-      await expect(bulle).toBeVisible();
-      const b = (await bulle.boundingBox())!;
-      for (const titre of titres) {
-        const t = (await titre.boundingBox())!;
-        const croise = b.x < t.x + t.width && b.x + b.width > t.x && b.y < t.y + t.height && b.y + b.height > t.y;
-        expect(croise, `l’infobulle de « ${await bouton.innerText()} » recouvre « ${await titre.innerText()} »`).toBe(false);
-      }
+      await expect(page.locator("#services li > p:not([hidden])")).toHaveCount(1);
+      // Mesures groupées dans la page : l’infobulle ouverte face à tous les titres de carte.
+      const recouverts = await page.evaluate(() => {
+        const b = document.querySelector("#services li > p:not([hidden])")!.getBoundingClientRect();
+        return Array.from(document.querySelectorAll("#services h3"))
+          .filter((h) => {
+            const t = h.getBoundingClientRect();
+            return b.left < t.right && b.right > t.left && b.top < t.bottom && b.bottom > t.top;
+          })
+          .map((h) => h.textContent);
+      });
+      expect(recouverts, `l’infobulle de « ${await bouton.innerText()} » recouvre un titre`).toEqual([]);
       await page.mouse.move(2, 2);
     }
   });

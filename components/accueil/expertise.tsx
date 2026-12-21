@@ -12,10 +12,11 @@ export function Expertise() {
       <div className={CONTENEUR}>
         <TitreSection id="services-titre" label="Notre expertise" titre="Une agence 360°, un seul partenaire." accent="un seul partenaire."
           texte="De la stratégie à la mesure des résultats, nous couvrons l’intégralité de votre communication." />
-        {/* Cartes compactes : 4 par ligne sur PC (3 lignes pour 11 pôles), 3 sur petit PC, 2 sur tablette. */}
-        <div data-cascade className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{POLES.map(({ icone: Icone, titre, sousTitre, items }, i) => (
+        {/* Cartes compactes : 4 par ligne sur PC, 3 sur petit PC, 2 sur tablette. 11 pôles ne remplissent pas
+            la dernière ligne : elle est centrée (flex-wrap) pour ne laisser aucun trou d’un seul côté. */}
+        <div data-cascade className="flex flex-wrap justify-center gap-4">{POLES.map(({ icone: Icone, titre, sousTitre, items }, i) => (
           // focus-within : la carte active passe au-dessus de ses voisines pour ne pas masquer l’infobulle.
-          <article key={titre} className="carte-lumineuse relative min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] p-5 hover:z-10 focus-within:z-10">
+          <article key={titre} className="carte-lumineuse relative w-full min-w-0 rounded-2xl sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)] xl:w-[calc((100%-3rem)/4)] border border-white/10 bg-white/[0.04] p-5 hover:z-10 focus-within:z-10">
             <span aria-hidden className="absolute top-5 right-5 font-display text-xs font-semibold text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
             <span className={cn(
               "mb-4 grid size-10 place-items-center rounded-xl",
