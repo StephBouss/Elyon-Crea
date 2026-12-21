@@ -33,8 +33,11 @@ export function creerDepsAudit(): AuditDeps {
         .from("demandes_audit")
         .insert({
           nom: d.nom, email: d.email, entreprise: d.entreprise, secteur: d.secteur, telephone: d.telephone,
-          budget: d.budget, besoins: d.besoins, formule: d.formule, message: d.message, liens: d.liens, fichiers: d.fichiers,
+          budget: d.budget, besoins: d.besoins, message: d.message, liens: d.liens, fichiers: d.fichiers,
           consent_confidentialite: d.consentConfidentialite, consent_marketing: d.consentMarketing, ip_hash: d.ipHash,
+          // Colonne envoyée seulement si une formule est choisie : sans formule, l'envoi fonctionne
+          // même avant la migration 20261221000002_audit_formule.sql.
+          ...(d.formule ? { formule: d.formule } : {}),
         })
         .select("id")
         .single();
