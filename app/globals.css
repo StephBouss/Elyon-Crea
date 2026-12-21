@@ -176,10 +176,11 @@
   &:hover { background-color: color-mix(in srgb, currentColor 7%, transparent); }
   &:focus-visible { outline: 2px solid var(--couleur-focus, var(--color-cyan-text)); outline-offset: 3px; }
 }
-/* Entrée du Hero : CSS seul, donc fluide avant même le chargement du JavaScript. */
-@keyframes hero-mot { from { transform: translateY(125%); } }
-/* 0,01 et non 0 : le texte reste « peint » dès la 1re image, donc compté tout de suite par Google (LCP), sans différence à l’œil. */
-@keyframes hero-fondu { from { opacity: 0.01; transform: translateY(20px); } }
+/* Entrée du Hero : CSS seul, donc fluide avant même le chargement du JavaScript.
+   Le titre et les boutons partent d’un état déjà lisible (opacité 0,6, léger décalage) : rien n’est
+   jamais caché au premier affichage, même sur un téléphone lent ou sans JavaScript. */
+@keyframes hero-mot { from { opacity: 0.6; transform: translateY(30%); } }
+@keyframes hero-fondu { from { opacity: 0.6; transform: translateY(12px); } }
 @media (prefers-reduced-motion: no-preference) {
   .hero-mot { animation: hero-mot 0.8s var(--ease-premium) var(--delai, 0s) backwards; }
   .hero-fondu { animation: hero-fondu 0.6s var(--ease-premium) var(--delai, 0s) backwards; }
