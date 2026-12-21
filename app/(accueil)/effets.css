@@ -103,3 +103,6 @@
 
 /* Bords de l'image fondus dans le fond aubergine : aucun rectangle visible. */
 .fondu-bords { mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+
+/* Bandeau de plumes : fondu en haut et en bas, il se raccorde aux sections voisines. */
+.fondu-bandeau { mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }

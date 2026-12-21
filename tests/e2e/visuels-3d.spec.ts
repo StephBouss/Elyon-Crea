@@ -42,6 +42,20 @@ test.describe("Objets 3D de l’accueil", () => {
     expect(ys.liste).toBeLessThan(ys.anneau);
   });
 
+  test("expertise en sombre, suivie du bandeau de plumes décoratif", async ({ page }) => {
+    await page.goto("/");
+    const services = page.locator("#services");
+    await expect(services).not.toHaveClass(/theme-clair/);
+    await expect(services.getByRole("article")).toHaveCount(11);
+    const bandeau = page.locator("[data-bandeau-plumes]");
+    await expect(bandeau).toHaveAttribute("aria-hidden", "true");
+    await expectImageChargee(page, "[data-bandeau-plumes] img");
+    await expect(page.locator("[data-bandeau-plumes] img")).toHaveAttribute("alt", "");
+    // Le bandeau suit directement la section Expertise.
+    const suivant = await services.evaluate((s) => s.nextElementSibling?.hasAttribute("data-bandeau-plumes"));
+    expect(suivant).toBe(true);
+  });
+
   test("les objets flottent quand le mouvement est autorisé", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
