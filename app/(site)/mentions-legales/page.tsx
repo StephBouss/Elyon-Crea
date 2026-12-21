@@ -15,15 +15,15 @@ const MISE_A_JOUR = "décembre 2026";
 
 /**
  * Informations légales, tirées de la fiche unique d'enregistrement ANPI-Gabon (« fiche circuit »).
- * Les numéros CNSS / CNAMGS et les données personnelles du fondateur n'ont pas à être publiés.
+ * Les numéros CNSS / CNAMGS et les données personnelles du gérant n'ont pas à être publiés.
  */
 const EDITEUR = {
   raisonSociale: siteConfig.nom,
   formeJuridique: "Entreprise individuelle",
   rccm: "RG LBV 2018A42050",
   nif: "296437 G",
-  siege: "Okala Carrière (près du CES Mikolongo), Akanda — B.P. 13173",
-  directeurPublication: "M. Stéphane Boussougou Iphuphu",
+  siege: "Okala",
+  directeurPublication: "M. Stéphane Boussougou",
   activite: "Prestation de services dans le domaine de la communication",
   dureeConservation: "3 ans après notre dernier échange, puis suppression. Les fichiers joints sont supprimés en même temps que la demande",
 };
@@ -96,7 +96,7 @@ export default function MentionsLegalesPage() {
           </Section>
 
           <Section id="directeur" numero={2} titre="Directeur de la publication">
-            <p>Le directeur de la publication est {EDITEUR.directeurPublication}, fondateur et exploitant d’{siteConfig.nom}. Pour toute question sur le contenu du site, écrivez-nous à {mail}.</p>
+            <p>Le directeur de la publication est {EDITEUR.directeurPublication}, gérant d’{siteConfig.nom}. Pour toute question sur le contenu du site, écrivez-nous à {mail}.</p>
           </Section>
 
           <Section id="hebergement" numero={3} titre="Hébergement">
@@ -132,7 +132,7 @@ export default function MentionsLegalesPage() {
           <Section id="contact" numero={8} titre="Contact">
             <ul className="space-y-1 rounded-xl border border-line bg-raised/70 p-5 md:p-6">
               <li className="flex min-h-11 items-center gap-3"><Mail aria-hidden size={18} className="shrink-0 text-magenta-text-dark" />{mail}</li>
-              <li className="flex min-h-11 items-center gap-3 text-ink"><MapPin aria-hidden size={18} className="shrink-0 text-magenta-text-dark" />Okala Carrière, Akanda — Gabon</li>
+              <li className="flex min-h-11 items-center gap-3 text-ink"><MapPin aria-hidden size={18} className="shrink-0 text-magenta-text-dark" />Okala — Gabon</li>
               <li className="flex min-h-11 items-center gap-3">
                 <Phone aria-hidden size={18} className="shrink-0 text-magenta-text-dark" />
                 {telHref.length > 4 ? <a href={`tel:${telHref}`} className={LIEN}>{tel}</a> : <span className="text-ink">{tel}</span>}

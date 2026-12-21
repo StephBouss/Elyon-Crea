@@ -67,8 +67,7 @@ Une tâche est cochée seulement quand build, lint, tests et tests Playwright pa
 - [x] 29. [Claude] Page Audit gratuit (tâche 25) ✅ (2026-11-23 — build et lint OK · 108/108 tests unitaires · Playwright 144/144 · captures vérifiées)
 
 ## Étape 1 · Lot 6 — Autres pages
-- [ ] 30. [Claude] Page Réalisations (tâche 26)
-      → Pour publier cette page dédiée, retirer la redirection temporaire de `/realisations` vers la galerie de l’accueil dans `next.config.ts`.
+- [x] 30. [Claude] Page Réalisations (tâche 26) ✅ (2026-12-21 — build et lint OK · 115/115 tests unitaires · Playwright 172 réussis, 4 ignorés, 8/8 formats · captures vérifiées)
 - [x] 31. [Claude] Mentions légales (tâche 27) ✅ (build OK · Playwright 8/8 tailles · captures vérifiées)
 - [ ] 32. [Claude] Connexion + back-office protégé (tâche 28)
 - [ ] 33. [Steph] Activer Google, Microsoft et ton compte admin (tâche 29)

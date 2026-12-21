@@ -6,7 +6,7 @@ import { ficheAgence } from "@/lib/donnees-structurees";
 describe("référencement", () => {
   it("le plan du site liste l’accueil, l’audit gratuit et les mentions légales", () => {
     const urls = sitemap().map((p) => new URL(p.url).pathname);
-    expect(urls).toEqual(["/", "/audit-gratuit", "/mentions-legales"]);
+    expect(urls).toEqual(["/", "/audit-gratuit", "/realisations", "/mentions-legales"]);
   });
 
   it("robots bloque le back-office et l’API, et pointe vers le plan du site", () => {

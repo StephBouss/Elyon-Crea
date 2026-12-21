@@ -10,7 +10,7 @@ test.describe("Accueil", () => {
     const mentions = footer.getByRole("link", { name: "Mentions légales" });
     await expect(mentions).toHaveAttribute("href", "/mentions-legales");
     await expect(footer.getByRole("link", { name: "Audit gratuit" })).toHaveAttribute("href", "/audit-gratuit");
-    await expect(footer.getByRole("link", { name: "Réalisations" })).toHaveAttribute("href", "/#realisations");
+    await expect(footer.getByRole("link", { name: "Réalisations" })).toHaveAttribute("href", "/realisations");
     await expect(footer).toContainText(`© ${new Date().getFullYear()} Elyon Créa · Libreville · Gabon`);
     await expect(footer).toContainText("sous 24h ouvrables");
     await expect(footer).not.toContainText("hello@");
@@ -63,7 +63,7 @@ test.describe("Accueil", () => {
         const menuTitle = menu.getByRole("heading", { name: "Navigation" });
         await expect(menuTitle).toHaveCSS("text-transform", "uppercase");
         await expect(menuTitle).toHaveCSS("font-family", /Montserrat/i);
-        await expect(menu.getByRole("link", { name: "Réalisations", exact: true })).toHaveAttribute("href", "/#realisations");
+        await expect(menu.getByRole("link", { name: "Réalisations", exact: true })).toHaveAttribute("href", "/realisations");
         await expect(menu.getByRole("link", { name: "Audit gratuit" })).toHaveAttribute("href", "/audit-gratuit");
         const box = await menu.boundingBox();
         expect(box?.width).toBe(width);
@@ -85,7 +85,7 @@ test.describe("Accueil", () => {
       } else {
         await expect(trigger).not.toBeVisible();
         await expect(header.getByRole("link", { name: "Services" })).toHaveAttribute("href", "/#services");
-        await expect(header.getByRole("link", { name: "Réalisations" })).toHaveAttribute("href", "/#realisations");
+        await expect(header.getByRole("link", { name: "Réalisations" })).toHaveAttribute("href", "/realisations");
       }
       await checkPage(page, testInfo, `header-${reducedMotion}`, errors);
       if (width < 1024) {
