@@ -17,7 +17,7 @@ const envolDeReference: Formule = {
   id: "envol-360", slug: "envol-360", nom: "Envol 360°", prix: 500000, prixMention: null,
   prixNote: null, prixBarre: null, accroche: "La marque complète, clé en main.",
   description: "Une identité graphique et tous ses supports, du site vitrine au grand format.",
-  avantages: STACK_ITEMS.map((item) => item.label), miseEnAvant: true, cta: "Demander les disponibilités",
+  avantages: STACK_ITEMS.map((item) => item.label), miseEnAvant: true, cta: "Réserver mon audit gratuit",
 };
 
 export async function lireAccueil() {

@@ -291,6 +291,7 @@ test.describe("Accueil", () => {
     const flottant = (await whatsapp.boundingBox())!;
     const badges = page.locator("#realisations").getByText("Voir le site");
     const n = await badges.count();
+    expect(n, "aucun lien « Voir le site » trouvé : le test passerait à vide").toBeGreaterThan(0);
     for (let i = 0; i < n; i++) {
       const badge = badges.nth(i);
       await badge.evaluate((el) => el.scrollIntoView({ block: "end" }));
