@@ -3,11 +3,9 @@ import Link from "next/link";
 import colibriVerre from "@/public/images/visuels/colibri-verre.webp";
 import ampouleColibri from "@/public/images/visuels/ampoule-colibri.webp";
 import { ArrowRight, Check, Clock, Gift, Layers, Minus, Plus, Rocket, ShieldCheck, User, Zap } from "lucide-react";
-import { Counter } from "@/components/site/motion/counter";
-import { CHIFFRES } from "@/lib/content/static";
 import { POLES } from "@/lib/content/expertises";
 import type { FaqItem } from "@/lib/content/types";
-import { A_CONFIRMER, siteConfig } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { AccentPlume, SphereChrome } from "./accents";
 import { ObjetFlottant } from "./objet-flottant";
@@ -17,30 +15,6 @@ import { AvecAccent, CONTENEUR, GRAND_TITRE, SECTION, Surtitre, TitreSection } f
 const TRAIT = 1.75;
 /** Bouton secondaire sur fond sombre ou magenta : contour blanc fin. */
 const CONTOUR = "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/50 px-6 py-3 text-center font-display text-[0.9375rem] font-semibold text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-cyan";
-
-export function Chiffres() {
-  return (
-    <section id="chiffres" className="theme-sombre border-y border-line bg-deep-2" aria-label="Chiffres clés">
-      <dl data-cascade className={cn(CONTENEUR, "grid grid-cols-2 md:grid-cols-4")}>
-        {CHIFFRES.map(({ label, valeur, prefixe, suffixe }, i) => (
-          <div key={label} className={cn(
-            "flex min-w-0 flex-col-reverse justify-center gap-3 border-line px-3 py-10 text-center md:py-14",
-            i % 2 === 1 && "border-l",
-            i >= 2 && "max-md:border-t md:border-l",
-          )}>
-            <dt className="text-sm text-ink-muted md:text-base">{label}</dt>
-            <dd className={cn(
-              "font-display leading-tight font-bold text-magenta-text-dark",
-              valeur === null ? "text-lg break-words md:text-2xl" : "text-[clamp(2rem,3.6vw,2.75rem)]",
-            )}>
-              {valeur === null ? A_CONFIRMER : <Counter to={valeur} prefixe={prefixe} suffixe={suffixe} />}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
 
 /** Bandeau infini des métiers (titres des pôles d'expertise), séparés par des points magenta. */
 export function BandeauMetiers() {

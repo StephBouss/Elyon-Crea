@@ -31,6 +31,5 @@ export type Realisation = {
 export type FaqItem = { id: string; question: string; reponse: string };
 
 /** valeur null → affiche « [À CONFIRMER] » sans animation. */
-export type Chiffre = { valeur: number | null; prefixe: string; suffixe: string; label: string };
 
 export type StackItem = { label: string; valeur: number };
