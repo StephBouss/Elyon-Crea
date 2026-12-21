@@ -92,6 +92,27 @@ export type Database = {
         }
         Relationships: []
       }
+      envois_audit: {
+        Row: {
+          created_at: string
+          ip_hash: string
+          nb_urls: number
+          upload_id: string
+        }
+        Insert: {
+          created_at?: string
+          ip_hash: string
+          nb_urls: number
+          upload_id: string
+        }
+        Update: {
+          created_at?: string
+          ip_hash?: string
+          nb_urls?: number
+          upload_id?: string
+        }
+        Relationships: []
+      }
       faq: {
         Row: {
           created_at: string
