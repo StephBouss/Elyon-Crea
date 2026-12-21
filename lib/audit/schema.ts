@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+// Sans compilation à la volée : Zod sonde sinon `new Function`, que la CSP du site interdit (violation signalée).
+z.config({ jitless: true });
+
 /** Liste provisoire — à valider par Steph (tâche 30). */
 export const SECTEURS = [
   "Banque & Finance",
