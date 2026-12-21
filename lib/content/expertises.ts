@@ -20,7 +20,7 @@ export const POLES: Pole[] = [
   {
     icone: PenTool,
     titre: 'Identité & Création',
-    sousTitre: 'Studio Graphic',
+    sousTitre: 'Studio graphique',
     items: [
       { label: 'Logo', desc: 'Conception d\'un logo unique, déclinable sur tous supports, représentant fidèlement votre identité.' },
       { label: 'Charte graphique', desc: 'Définition des règles d\'utilisation de votre identité : couleurs, typographies, espacements et tons.' },

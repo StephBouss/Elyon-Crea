@@ -100,7 +100,7 @@ export function ProblemeSolution() {
             ))}
           </ul>
           <Link data-magnetique className="btn-pill max-sm:w-full" href="/#formules">
-            Réserve ton offre<ArrowRight aria-hidden className="fleche-glisse size-4" strokeWidth={2} />
+            Réservez votre offre<ArrowRight aria-hidden className="fleche-glisse size-4" strokeWidth={2} />
           </Link>
         </div>
       </div>

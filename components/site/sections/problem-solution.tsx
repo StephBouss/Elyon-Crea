@@ -101,7 +101,7 @@ export function ProblemSolution() {
                 ))}
               </ul>
               <Link href="/#formules" className="btn-ghost mt-10 text-accent">
-                Réserve ton offre
+                Réservez votre offre
               </Link>
             </Reveal>
           </div>
