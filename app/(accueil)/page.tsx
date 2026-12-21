@@ -12,14 +12,14 @@ import { ficheAgence } from "@/lib/donnees-structurees";
 export const revalidate = 60;
 
 export default async function AccueilPage() {
-  const { formules, places, projets, faq, tarifIndicatif } = await lireAccueil();
+  const { formules, projets, faq, tarifIndicatif } = await lireAccueil();
   return (
     <main id="contenu">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ficheAgence()).replace(/</g, "\\u003c") }} />
       <Hero messages={HERO_MESSAGES} />
       <ProblemeSolution />
       <BandeauMetiers />
-      <ContenuOffre formule={formules.find((f) => f.slug === "envol-360")} places={places} tarifIndicatif={tarifIndicatif} />
+      <ContenuOffre formule={formules.find((f) => f.slug === "envol-360")} tarifIndicatif={tarifIndicatif} />
       <Expertise />
       <BandeauPlumes />
       <Formules formules={formules} tarifIndicatif={tarifIndicatif} />

@@ -2,13 +2,12 @@ import Link from "next/link";
 import { ArrowRight, Check, Star } from "lucide-react";
 import { STACK_ITEMS, valeurTotaleStack } from "@/lib/content/stack";
 import { prixAffiche } from "@/lib/content/mappers";
-import type { Formule, Places } from "@/lib/content/types";
+import type { Formule } from "@/lib/content/types";
 import { formatFCFA, formatNombre } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import anneau360 from "@/public/images/visuels/anneau-360.webp";
 import { AccentPlume, SphereChrome } from "./accents";
 import { ObjetFlottant } from "./objet-flottant";
-import { PlacesRestantes } from "./places-restantes";
 import { Lumieres, Plumes } from "./plumes";
 import { CONTENEUR, SECTION, TitreSection } from "./titre-section";
 
@@ -22,11 +21,7 @@ function Coche({ className }: { className?: string }) {
   );
 }
 
-export function ContenuOffre({ formule, places, tarifIndicatif }: {
-  formule?: Formule;
-  places: Places | null;
-  tarifIndicatif: boolean;
-}) {
+export function ContenuOffre({ formule, tarifIndicatif }: { formule?: Formule; tarifIndicatif: boolean }) {
   return (
     <section id="offre" className={cn(SECTION, "relative isolate bg-deep-2")} aria-labelledby="offre-titre">
       <div className={CONTENEUR}>
@@ -63,7 +58,6 @@ export function ContenuOffre({ formule, places, tarifIndicatif }: {
               <Link data-magnetique className="btn-pill mt-8 w-full" href="/audit-gratuit">
                 {formule.cta}<ArrowRight aria-hidden className="fleche-glisse size-4" strokeWidth={2} />
               </Link>
-              {places ? <PlacesRestantes initial={places} /> : <p className="mt-5 text-sm text-ink-muted">Disponibilités sur demande</p>}
             </div>
           )}
         </div>
@@ -93,7 +87,7 @@ export function Formules({ formules, tarifIndicatif }: { formules: Formule[]; ta
             )}
             <h3 className="text-label text-magenta-text-dark">{formule.nom}</h3>
             <p className="mt-4 font-display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-tight font-bold tracking-[-0.02em] text-ink">{prixAffiche(formule)}</p>
-            {tarifIndicatif && <p className="mt-2 text-sm text-ink-muted">Tarif de référence · Disponibilités sur demande</p>}
+            {tarifIndicatif && <p className="mt-2 text-sm text-ink-muted">Tarif de référence</p>}
             {formule.prixNote && <p className="mt-2 text-sm text-ink-muted">{formule.prixNote}</p>}
             <p className="text-subheading mt-6 text-ink">{formule.accroche}</p>
             <p className="mt-2 text-ink-muted">{formule.description}</p>
