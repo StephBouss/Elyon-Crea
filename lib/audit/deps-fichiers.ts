@@ -1,5 +1,6 @@
 import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { totalUrlsOuRepli, verifierEnregistrementEnvoi } from "./schema-absent";
 import type { EnvoisDeps } from "./envois";
 import type { FichierStocke, PurgeDeps } from "./orphelins";
 
@@ -13,18 +14,17 @@ export function creerDepsEnvois(): EnvoisDeps {
     nouvelId: () => crypto.randomUUID(),
 
     async compterUrlsRecentes(ipHash, depuis) {
-      const { data, error } = await supabase
+      const resultat = await supabase
         .from("envois_audit")
         .select("nb_urls")
         .eq("ip_hash", ipHash)
         .gte("created_at", depuis.toISOString());
-      if (error) throw new Error(error.message);
-      return data.reduce((total, ligne) => total + ligne.nb_urls, 0);
+      return totalUrlsOuRepli(resultat);
     },
 
     async enregistrerEnvoi({ uploadId, ipHash, nbUrls }) {
       const { error } = await supabase.from("envois_audit").insert({ upload_id: uploadId, ip_hash: ipHash, nb_urls: nbUrls });
-      if (error) throw new Error(error.message);
+      verifierEnregistrementEnvoi(error);
     },
 
     async creerUrlSignee(chemin) {
