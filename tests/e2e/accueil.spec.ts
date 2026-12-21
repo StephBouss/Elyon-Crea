@@ -160,16 +160,50 @@ test.describe("Accueil", () => {
     expect(errors, errors.join("\n")).toEqual([]);
   });
 
-  test("hero : « Défiler » fait glisser la page jusqu’aux chiffres clés", async ({ page }, testInfo) => {
+  test("hero : « Défiler » fait glisser la page jusqu’à la section Problème", async ({ page }, testInfo) => {
     test.skip(testInfo.project.use.viewport!.width < 1024, "le lien « Défiler » n’est affiché qu’à partir de 1024 px");
     await page.goto("/");
     const lien = page.getByRole("link", { name: "Défiler jusqu’à la section suivante" });
-    await expect(lien).toHaveAttribute("href", "#chiffres");
+    await expect(lien).toHaveAttribute("href", "#probleme");
     await lien.click();
-    // La section Chiffres arrive juste sous l’en-tête fixe : le Hero a quitté l’écran.
-    const chiffres = page.getByRole("region", { name: "Chiffres clés" });
-    await expect.poll(async () => (await chiffres.boundingBox())!.y, { timeout: 5000 }).toBeLessThan(120);
+    // La section qui suit le Hero arrive juste sous l’en-tête fixe : le Hero a quitté l’écran.
+    const suivante = page.locator("#probleme");
+    await expect.poll(async () => (await suivante.boundingBox())!.y, { timeout: 5000 }).toBeLessThan(120);
     expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+  });
+
+  test("hero : titre et boutons visibles avant le JavaScript et dès la première image", async ({ browser, baseURL }, testInfo) => {
+    const contexte = await browser.newContext({ ...testInfo.project.use, baseURL, javaScriptEnabled: false });
+    const page = await contexte.newPage();
+    await page.goto("/");
+    const hero = page.locator("section[aria-labelledby='hero-titre']");
+    const elements = [
+      page.locator("h1"),
+      hero.getByRole("link", { name: "Démarrer mon projet" }),
+      hero.getByRole("link", { name: "Voir nos réalisations" }),
+    ];
+    for (const el of elements) await expect(el).toBeVisible();
+    // Pire cas : toutes les animations ramenées à leur tout premier instant (délai compris).
+    await page.evaluate(() => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = 0; }));
+    for (const el of [...elements, ...await page.locator("h1 [data-mot]").all()]) {
+      const { opacite, visibleRatio } = await el.evaluate((n) => {
+        let o = 1;
+        for (let e: Element | null = n; e; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity);
+        // Part de l’élément réellement visible à travers son masque (overflow-clip) éventuel.
+        const r = n.getBoundingClientRect();
+        let top = r.top, bottom = r.bottom;
+        for (let e = n.parentElement; e && e.tagName !== "SECTION"; e = e.parentElement) {
+          if (getComputedStyle(e).overflowY !== "visible") {
+            const m = e.getBoundingClientRect();
+            top = Math.max(top, m.top); bottom = Math.min(bottom, m.bottom);
+          }
+        }
+        return { opacite: o, visibleRatio: Math.max(0, bottom - top) / r.height };
+      });
+      expect(opacite, "opacité au premier affichage").toBeGreaterThanOrEqual(0.5);
+      expect(visibleRatio, "part visible au premier affichage").toBeGreaterThanOrEqual(0.5);
+    }
+    await contexte.close();
   });
 
   test("hero : les particules sont dessinées", async ({ page }) => {
@@ -207,17 +241,127 @@ test.describe("Accueil", () => {
     }
   });
 
-  test("chiffres clés : 4 indicateurs provisoires, sans les faux chiffres de la maquette", async ({ page }) => {
+  test("chiffres clés retirés : ni section, ni chiffres provisoires", async ({ page }) => {
     await page.goto("/");
-    const stats = page.getByRole("region", { name: "Chiffres clés" });
-    for (const label of ["Projets livrés", "Clients satisfaits", "Années d'expérience", "Taux de satisfaction"]) {
-      await expect(stats.getByText(label)).toBeVisible();
+    await expect(page.getByRole("region", { name: "Chiffres clés" })).toHaveCount(0);
+    await expect(page.locator("#chiffres")).toHaveCount(0);
+    const texte = await page.locator("main").innerText();
+    for (const chiffre of [/\+\s?120/, /\+\s?70/, /95\s?%/]) expect(texte).not.toMatch(chiffre);
+  });
+
+  test("places limitées retirées de l’accueil", async ({ page }) => {
+    await page.goto("/");
+    const texte = await page.locator("main").innerText();
+    for (const mention of [/Places limitées/i, /places? restantes?/i, /Disponibilités sur demande/i]) {
+      expect(texte).not.toMatch(mention);
     }
-    await expect(stats).not.toContainText("[À CONFIRMER]");
-    // Années d'expérience : depuis 2018, calculées automatiquement.
-    await expect(stats).toContainText(String(new Date().getFullYear() - 2018));
-    await expect(stats).not.toContainText("+250");
-    await expect(stats).not.toContainText("98");
+  });
+
+  test("prix HT : mention TPS sous le prix de l’offre et de chaque formule", async ({ page }) => {
+    await page.goto("/");
+    const mention = "Prix HT · TPS 9,5 % en sus";
+    await expect(page.locator("#offre").getByText(mention, { exact: true })).toHaveCount(1);
+    const cartes = page.locator("#formules article");
+    const n = await cartes.count();
+    expect(n).toBeGreaterThan(0);
+    for (let i = 0; i < n; i++) await expect(cartes.nth(i).getByText(mention, { exact: true })).toHaveCount(1);
+    // Jamais coupée en plein milieu d’un groupe : « 9,5 % » reste sur une ligne.
+    const mentions = page.getByText(mention, { exact: true });
+    for (const el of await mentions.all()) {
+      const { largeur, parent } = await el.evaluate((n) => ({ largeur: n.scrollWidth, parent: n.clientWidth }));
+      expect(largeur).toBeLessThanOrEqual(parent);
+    }
+  });
+
+  test("vouvoiement et libellés corrigés", async ({ page }) => {
+    await page.goto("/");
+    const texte = await page.locator("main").innerText();
+    expect(texte).not.toContain("Réserve ton");
+    expect(texte).not.toContain("Studio Graphic");
+    // Aucune forme de tutoiement isolée (les lettres accentuées comptent comme lettres).
+    expect(texte).not.toMatch(/(?<![\p{L}’'])(tu|ton|ta|tes|toi|te)(?![\p{L}’'])/iu);
+    await expect(page.getByRole("link", { name: "Réservez votre offre" })).toHaveAttribute("href", "/#formules");
+    await expect(page.locator("#services")).toContainText("Studio graphique");
+  });
+
+  test("réalisations : le bouton WhatsApp flottant ne cache aucun « Voir le site »", async ({ page }) => {
+    await page.goto("/");
+    const whatsapp = page.getByRole("link", { name: "Nous écrire sur WhatsApp" });
+    await expect(whatsapp).toHaveCSS("opacity", "1");
+    const flottant = (await whatsapp.boundingBox())!;
+    const badges = page.locator("#realisations").getByText("Voir le site");
+    const n = await badges.count();
+    for (let i = 0; i < n; i++) {
+      const badge = badges.nth(i);
+      await badge.evaluate((el) => el.scrollIntoView({ block: "end" }));
+      await page.waitForTimeout(100);
+      const titre = badge.locator("xpath=ancestor::article//h3");
+      for (const cible of [badge, titre]) {
+        const b = (await cible.boundingBox())!;
+        const croise = b.x < flottant.x + flottant.width && b.x + b.width > flottant.x
+          && b.y < flottant.y + flottant.height && b.y + b.height > flottant.y;
+        expect(croise, `WhatsApp recouvre la carte ${i + 1}`).toBe(false);
+      }
+    }
+  });
+
+  test("réalisations : demande de portfolio sans lien e-mail", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("#realisations");
+    await expect(section.locator("a[href^='mailto:']")).toHaveCount(0);
+    const demande = section.getByRole("link", { name: /portfolio/i });
+    if (await demande.count()) await expect(demande).toHaveAttribute("href", /^(https:\/\/wa\.me\/\d{8,}\?text=|\/audit-gratuit$)/);
+  });
+
+  test("PC : la solution s’aligne sur le problème, sans grand vide dessous", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.use.viewport!.width < 1024, "colonnes côte à côte à partir de 1024 px");
+    await page.goto("/");
+    const mesures = await page.evaluate(() => {
+      const grille = document.querySelector("#probleme > div")!.getBoundingClientRect();
+      const carte = document.querySelector("#probleme .carte-lumineuse")!.getBoundingClientRect();
+      return { dessus: carte.top - grille.top, dessous: grille.bottom - carte.bottom };
+    });
+    expect(mesures.dessous, "vide sous la carte Solution").toBeLessThan(200);
+    expect(Math.abs(mesures.dessous - mesures.dessus)).toBeLessThan(120);
+  });
+
+  test("expertise : aucune ligne trouée (dernière ligne centrée ou pleine)", async ({ page }) => {
+    await page.goto("/");
+    const lignes = await page.locator("#services [data-cascade]").evaluate((grille) => {
+      const g = grille.getBoundingClientRect();
+      const parLigne = new Map<number, DOMRect[]>();
+      for (const carte of Array.from(grille.children)) {
+        const r = carte.getBoundingClientRect();
+        const cle = Math.round(r.top);
+        parLigne.set(cle, [...(parLigne.get(cle) ?? []), r]);
+      }
+      return [...parLigne.values()].map((cartes) => ({
+        gauche: Math.min(...cartes.map((r) => r.left)) - g.left,
+        droite: g.right - Math.max(...cartes.map((r) => r.right)),
+      }));
+    });
+    for (const { gauche, droite } of lignes) expect(Math.abs(gauche - droite), JSON.stringify(lignes)).toBeLessThanOrEqual(1);
+  });
+
+  test("expertise : une infobulle ne recouvre jamais un titre de carte", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.use.viewport!.width < 1024, "survol à la souris sur PC");
+    await page.goto("/");
+    const section = page.locator("#services");
+    const titres = await section.locator("h3").all();
+    const boutons = await section.locator("article li button").all();
+    for (const bouton of boutons) {
+      await bouton.evaluate((el) => el.scrollIntoView({ block: "center" }));
+      await bouton.hover();
+      const bulle = page.locator("#services li > p:not([hidden])").first();
+      await expect(bulle).toBeVisible();
+      const b = (await bulle.boundingBox())!;
+      for (const titre of titres) {
+        const t = (await titre.boundingBox())!;
+        const croise = b.x < t.x + t.width && b.x + b.width > t.x && b.y < t.y + t.height && b.y + b.height > t.y;
+        expect(croise, `l’infobulle de « ${await bouton.innerText()} » recouvre « ${await titre.innerText()} »`).toBe(false);
+      }
+      await page.mouse.move(2, 2);
+    }
   });
 
   test("problème → solution", async ({ page }) => {
@@ -226,7 +370,7 @@ test.describe("Accueil", () => {
     await expect(page.getByRole("heading", { name: /L’Envol 360° — votre marque complète/ })).toBeAttached();
     await expect(page.getByRole("heading", { name: "Un seul interlocuteur" })).toBeAttached();
     await expect(page.getByRole("heading", { name: "Cohérent partout" })).toBeAttached();
-    await expect(page.getByRole("link", { name: "Réserve ton offre" })).toHaveAttribute("href", "/#formules");
+    await expect(page.getByRole("link", { name: "Réservez votre offre" })).toHaveAttribute("href", "/#formules");
     // Sous 1024 px, le trait se trouve entre « Le problème » et « La solution ».
     const viewport = page.viewportSize();
     if (viewport && viewport.width < 1024) {
@@ -276,7 +420,7 @@ test.describe("Accueil", () => {
         page.getByRole("heading", { name: /L’Envol 360° — votre marque complète/ }),
         page.getByRole("heading", { name: "Un seul interlocuteur" }),
         page.getByRole("heading", { name: "Cohérent partout" }),
-        page.getByRole("link", { name: "Réserve ton offre" }),
+        page.getByRole("link", { name: "Réservez votre offre" }),
       ];
       for (const el of elements) {
         await expect(el).toBeVisible();
