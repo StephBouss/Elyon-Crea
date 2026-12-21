@@ -66,6 +66,16 @@ test.describe("Objets 3D de l’accueil", () => {
     await expect(appel.getByRole("link", { name: "Découvrir L’Envol 360°" })).toHaveAttribute("href", "#offre");
   });
 
+  test("accents décoratifs : masqués des lecteurs d’écran, visibles seulement sur grand écran", async ({ page }, testInfo) => {
+    await page.goto("/");
+    const accents = page.locator("[data-accent]");
+    await expect(accents).toHaveCount(5);
+    for (const accent of await accents.all()) await expect(accent).toHaveAttribute("aria-hidden", "true");
+    const largeur = testInfo.project.use.viewport!.width;
+    if (largeur >= 1280) await expect(accents.first()).toBeVisible();
+    else await expect(accents.first()).toBeHidden();
+  });
+
   test("les objets flottent quand le mouvement est autorisé", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");

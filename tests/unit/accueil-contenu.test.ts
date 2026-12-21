@@ -9,6 +9,8 @@ import { getFaq, getFormules, getPlaces, getRealisations } from "@/lib/content/q
 import type { Formule } from "@/lib/content/types";
 
 vi.mock("server-only", () => ({}));
+// Les images importées ne sont pas résolues par Vitest : les accents décoratifs sont neutralisés.
+vi.mock("@/components/accueil/accents", () => ({ AccentPlume: () => null, SphereChrome: () => null }));
 vi.mock("next/cache", () => ({ unstable_cache: (lire: unknown) => lire }));
 vi.mock("@/lib/content/queries", () => ({
   getFaq: vi.fn(), getFormules: vi.fn(), getPlaces: vi.fn(), getRealisations: vi.fn(),

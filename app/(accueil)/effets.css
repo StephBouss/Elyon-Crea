@@ -112,3 +112,11 @@
 @media (min-width: 1024px) {
   .voile-cta { background: linear-gradient(90deg, var(--color-deep-2) 30%, color-mix(in srgb, var(--color-deep-2) 55%, transparent) 55%, transparent 80%); }
 }
+
+/* Petite sphère chrome (accent décoratif, aucune image) : reflet blanc, teinte magenta et cyan. */
+.sphere-chrome {
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #fff 0 5%, color-mix(in srgb, var(--color-cyan) 55%, #fff) 16%, var(--color-magenta-dark) 52%, var(--color-deep-2) 82%);
+  opacity: 0.85;
+}

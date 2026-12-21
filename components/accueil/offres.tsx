@@ -6,6 +6,7 @@ import type { Formule, Places } from "@/lib/content/types";
 import { formatFCFA, formatNombre } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import anneau360 from "@/public/images/visuels/anneau-360.webp";
+import { AccentPlume, SphereChrome } from "./accents";
 import { ObjetFlottant } from "./objet-flottant";
 import { PlacesRestantes } from "./places-restantes";
 import { Lumieres, Plumes } from "./plumes";
@@ -105,6 +106,8 @@ export function Formules({ formules, tarifIndicatif }: { formules: Formule[]; ta
           </article>))}</div>
         {formules.length === 0 && <p className="text-center"><Link className="btn-pill" href="/audit-gratuit">Demander une offre adaptée</Link></p>}
       </div>
+      <AccentPlume numero={1} className="top-[6%] right-[4%] w-28" />
+      <SphereChrome className="top-[12%] left-[7%] w-12" />
       <Lumieres halos={[
         { couleur: "magenta", className: "top-1/4 left-[5%] w-[min(56rem,90%)]", parallaxe: -20 },
         { couleur: "cyan", className: "bottom-0 left-0 w-[min(28rem,70%)]", parallaxe: -40 },

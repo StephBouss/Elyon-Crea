@@ -9,6 +9,7 @@ import { POLES } from "@/lib/content/expertises";
 import type { FaqItem } from "@/lib/content/types";
 import { A_CONFIRMER, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { AccentPlume, SphereChrome } from "./accents";
 import { ObjetFlottant } from "./objet-flottant";
 import { Lumieres } from "./plumes";
 import { AvecAccent, CONTENEUR, GRAND_TITRE, SECTION, Surtitre, TitreSection } from "./titre-section";
@@ -185,7 +186,7 @@ export function Faq({ questions }: { questions: FaqItem[] }) {
     ? [...questions, ...questionsPratiques.filter(({ id }) => id === "auditer" || id === "delai")]
     : questionsPratiques;
   return (
-    <section id="faq" className={cn(SECTION, "bg-deep-2")} aria-labelledby="faq-titre">
+    <section id="faq" className={cn(SECTION, "relative isolate bg-deep-2")} aria-labelledby="faq-titre">
       <div className={cn(CONTENEUR, "grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20")}>
         <TitreSection id="faq-titre" label="FAQ" titre="Questions fréquentes" centre={false} className="mb-0 lg:sticky lg:top-32 lg:self-start" />
         <div data-cascade className="min-w-0 border-t border-line">
@@ -203,6 +204,8 @@ export function Faq({ questions }: { questions: FaqItem[] }) {
           ))}
         </div>
       </div>
+      <AccentPlume numero={2} className="top-6 right-[3%] w-20" parallaxe={-30} />
+      <SphereChrome className="bottom-16 left-[4%] w-10" />
     </section>
   );
 }

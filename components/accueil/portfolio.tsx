@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { Realisation } from "@/lib/content/types";
 import { REALISATION_PLACEHOLDER } from "@/lib/content/static";
 import { siteConfig } from "@/lib/site-config";
+import { SphereChrome } from "./accents";
 import { CONTENEUR, SECTION, TitreSection } from "./titre-section";
 
 const domaines = [
@@ -62,7 +63,7 @@ function ProjetPublie({ projet }: { projet: Realisation }) {
 
 export function Portfolio({ projets }: { projets: Realisation[] }) {
   return (
-    <section id="realisations" className={SECTION + " bg-deep-2"} aria-labelledby="realisations-titre">
+    <section id="realisations" className={SECTION + " relative isolate bg-deep-2"} aria-labelledby="realisations-titre">
       <div className={CONTENEUR}>
         <TitreSection id="realisations-titre" label="Réalisations" titre="Des résultats qui parlent d’eux-mêmes" accent="d’eux-mêmes"
           texte={projets.length
@@ -83,6 +84,7 @@ export function Portfolio({ projets }: { projets: Realisation[] }) {
           </div>
         )}
       </div>
+      <SphereChrome className="top-24 right-[8%] w-14" />
     </section>
   );
 }
