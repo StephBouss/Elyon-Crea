@@ -106,3 +106,9 @@
 
 /* Bandeau de plumes : fondu en haut et en bas, il se raccorde aux sections voisines. */
 .fondu-bandeau { mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }
+
+/* Voile de lisibilité du CTA final : uni sur mobile et tablette, plus léger à droite sur PC (côté colibri). */
+.voile-cta { background: color-mix(in srgb, var(--color-deep-2) 72%, transparent); }
+@media (min-width: 1024px) {
+  .voile-cta { background: linear-gradient(90deg, var(--color-deep-2) 30%, color-mix(in srgb, var(--color-deep-2) 55%, transparent) 55%, transparent 80%); }
+}

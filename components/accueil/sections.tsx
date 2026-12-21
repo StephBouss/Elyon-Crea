@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import colibriVerre from "@/public/images/visuels/colibri-verre.webp";
 import ampouleColibri from "@/public/images/visuels/ampoule-colibri.webp";
 import { ArrowRight, Check, Clock, Gift, Layers, Minus, Plus, Rocket, ShieldCheck, User, Zap } from "lucide-react";
 import { Counter } from "@/components/site/motion/counter";
@@ -8,7 +10,7 @@ import type { FaqItem } from "@/lib/content/types";
 import { A_CONFIRMER, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { ObjetFlottant } from "./objet-flottant";
-import { Lumieres, Plumes } from "./plumes";
+import { Lumieres } from "./plumes";
 import { AvecAccent, CONTENEUR, GRAND_TITRE, SECTION, Surtitre, TitreSection } from "./titre-section";
 
 const TRAIT = 1.75;
@@ -209,29 +211,26 @@ export function AppelAudit() {
   return (
     <section className="pb-20 md:pb-28" aria-labelledby="appel-titre">
       <div className={CONTENEUR}>
-        <div data-apparition className="theme-sombre relative isolate overflow-clip rounded-3xl bg-magenta px-6 py-16 text-center md:px-12 md:py-24">
-          <header className="mx-auto max-w-4xl">
+        <div data-apparition className="relative isolate overflow-clip rounded-3xl border border-line bg-deep-2 px-6 py-16 text-center md:px-12 md:py-24 lg:py-28 lg:text-left">
+          <header className="mx-auto max-w-4xl lg:mx-0 lg:max-w-xl">
             <p className="text-label inline-flex items-center gap-2.5 text-white before:size-1.5 before:rounded-full before:bg-cyan before:content-['']">Audit gratuit</p>
             <h2 id="appel-titre" data-titre className="mt-5 font-display text-[clamp(2rem,4.8vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-white">
               Prêt à faire décoller votre marque ?
             </h2>
-            <p className="text-body-lg mx-auto mt-6 max-w-2xl text-pretty text-white/90">Commencez par un audit gratuit de votre image. Nous identifions avec vous ce qui peut être amélioré et les premières actions à mettre en place.</p>
+            <p className="text-body-lg mx-auto mt-6 max-w-2xl text-pretty text-white/90 lg:mx-0">Commencez par un audit gratuit de votre image. Nous identifions avec vous ce qui peut être amélioré et les premières actions à mettre en place.</p>
           </header>
-          <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-            <Link data-magnetique href="/audit-gratuit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-white px-6 py-3 text-center font-display text-[0.9375rem] font-semibold text-magenta transition-colors hover:bg-magenta-soft focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white">
+          <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
+            <Link data-magnetique href="/audit-gratuit" className="btn-pill">
               <Zap aria-hidden className="size-4.5" strokeWidth={TRAIT} />Recevoir mon audit gratuit
             </Link>
             <a className={CONTOUR} href="#offre"><Rocket aria-hidden className="size-4.5" strokeWidth={TRAIT} />Découvrir L’Envol 360°</a>
           </div>
           <p className="mt-7 text-sm text-white/85">Sans engagement · Réponse {siteConfig.delaiReponse}</p>
-          <div aria-hidden="true" data-allow-overflow className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
-            <div data-parallaxe="-35" className="halo halo-cyan top-0 right-0 w-[min(40rem,90%)]" />
-            <div data-parallaxe="-15" className="absolute bottom-6 left-6 w-24 opacity-90 md:bottom-10 md:left-12 md:w-36">
-              <Plumes dessin planent className="w-full" />
+          <div data-fond-cta aria-hidden="true" data-allow-overflow className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
+            <div data-parallaxe="-6" className="absolute inset-x-0 -top-[6%] h-[112%]">
+              <Image src={colibriVerre} alt="" fill sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover object-[72%_50%]" />
             </div>
-            <div data-parallaxe="-50" className="absolute top-8 right-8 w-14 opacity-50 md:top-12 md:right-16 md:w-20">
-              <Plumes dessin className="w-full text-white" />
-            </div>
+            <div className="voile-cta absolute inset-0" />
           </div>
         </div>
       </div>

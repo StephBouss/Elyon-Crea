@@ -56,6 +56,16 @@ test.describe("Objets 3D de l’accueil", () => {
     expect(suivant).toBe(true);
   });
 
+  test("appel final : colibri de verre en fond, bouton vers l’audit", async ({ page }) => {
+    await page.goto("/");
+    const appel = page.locator("section[aria-labelledby='appel-titre']");
+    await expectImageChargee(page, "[data-fond-cta] img");
+    await expect(appel.locator("[data-fond-cta]")).toHaveAttribute("aria-hidden", "true");
+    await expect(appel.locator("[data-fond-cta] img")).toHaveAttribute("alt", "");
+    await expect(appel.getByRole("link", { name: "Recevoir mon audit gratuit" })).toHaveAttribute("href", "/audit-gratuit");
+    await expect(appel.getByRole("link", { name: "Découvrir L’Envol 360°" })).toHaveAttribute("href", "#offre");
+  });
+
   test("les objets flottent quand le mouvement est autorisé", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
