@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Star } from "lucide-react";
 import { STACK_ITEMS, valeurTotaleStack } from "@/lib/content/stack";
 import { prixAffiche } from "@/lib/content/mappers";
+import { MENTION_PRIX } from "@/lib/content/static";
 import type { Formule } from "@/lib/content/types";
 import { formatFCFA, formatNombre } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -12,6 +13,11 @@ import { Lumieres, Plumes } from "./plumes";
 import { CONTENEUR, SECTION, TitreSection } from "./titre-section";
 
 const total = formatFCFA(valeurTotaleStack(STACK_ITEMS));
+
+/** Mention fiscale sous chaque prix : petite, discrète, jamais coupée. */
+function MentionPrix({ className }: { className?: string }) {
+  return <p className={cn("text-sm whitespace-nowrap text-ink-muted", className)}>{MENTION_PRIX}</p>;
+}
 
 function Coche({ className }: { className?: string }) {
   return (
@@ -55,6 +61,7 @@ export function ContenuOffre({ formule, tarifIndicatif }: { formule?: Formule; t
                 {formule.prix !== null ? formatNombre(formule.prix) : prixAffiche(formule)}
               </strong>
               {formule.prix !== null && <span className="mt-2 font-display text-sm font-semibold tracking-[0.14em] text-magenta-text-dark">FCFA</span>}
+              <MentionPrix className="mt-3" />
               <Link data-magnetique className="btn-pill mt-8 w-full" href="/audit-gratuit">
                 {formule.cta}<ArrowRight aria-hidden className="fleche-glisse size-4" strokeWidth={2} />
               </Link>
@@ -87,6 +94,7 @@ export function Formules({ formules, tarifIndicatif }: { formules: Formule[]; ta
             )}
             <h3 className="text-label text-magenta-text-dark">{formule.nom}</h3>
             <p className="mt-4 font-display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-tight font-bold tracking-[-0.02em] text-ink">{prixAffiche(formule)}</p>
+            <MentionPrix className="mt-2" />
             {tarifIndicatif && <p className="mt-2 text-sm text-ink-muted">Tarif de référence</p>}
             {formule.prixNote && <p className="mt-2 text-sm text-ink-muted">{formule.prixNote}</p>}
             <p className="text-subheading mt-6 text-ink">{formule.accroche}</p>
