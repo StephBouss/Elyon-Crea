@@ -10,6 +10,8 @@ export type NouvelleDemande = {
   telephone: string;
   budget: string;
   besoins: string[];
+  /** Slug de la formule choisie sur l'accueil, ou null. */
+  formule: string | null;
   message: string | null;
   liens: string[];
   fichiers: string[];
@@ -54,6 +56,7 @@ export async function soumettreAudit(data: AuditSubmission, ipHash: string, deps
     telephone: data.telephone,
     budget: data.budget,
     besoins: data.besoins,
+    formule: data.formule ?? null,
     message: data.message.trim() === "" ? null : data.message,
     liens: data.liens,
     fichiers: data.fichiers,

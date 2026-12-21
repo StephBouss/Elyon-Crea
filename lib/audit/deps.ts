@@ -5,6 +5,7 @@ import { NotificationAudit } from "@/emails/notification-audit";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { siteConfig } from "@/lib/site-config";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { insererAvecRepliFormule } from "./schema-absent";
 import type { AuditDeps } from "./submit";
 
 const SEPT_JOURS = 60 * 60 * 24 * 7;
@@ -29,15 +30,17 @@ export function creerDepsAudit(): AuditDeps {
     },
 
     async enregistrer(d) {
-      const { data, error } = await supabase
-        .from("demandes_audit")
-        .insert({
-          nom: d.nom, email: d.email, entreprise: d.entreprise, secteur: d.secteur, telephone: d.telephone,
-          budget: d.budget, besoins: d.besoins, message: d.message, liens: d.liens, fichiers: d.fichiers,
-          consent_confidentialite: d.consentConfidentialite, consent_marketing: d.consentMarketing, ip_hash: d.ipHash,
-        })
-        .select("id")
-        .single();
+      const ligne = {
+        nom: d.nom, email: d.email, entreprise: d.entreprise, secteur: d.secteur, telephone: d.telephone,
+        budget: d.budget, besoins: d.besoins, message: d.message, liens: d.liens, fichiers: d.fichiers,
+        consent_confidentialite: d.consentConfidentialite, consent_marketing: d.consentMarketing, ip_hash: d.ipHash,
+        // Colonne envoyée seulement si une formule est choisie ; si elle n'existe pas encore (migration
+        // 20261221000002_audit_formule.sql non appliquée), on réessaie sans elle.
+        ...(d.formule ? { formule: d.formule } : {}),
+      };
+      const { data, error } = await insererAvecRepliFormule(ligne, (l) =>
+        supabase.from("demandes_audit").insert(l).select("id").single(),
+      );
       if (error) throw new Error(error.message);
       return data;
     },

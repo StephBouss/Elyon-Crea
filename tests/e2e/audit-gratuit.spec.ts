@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { checkPage, trackErrors } from "./utils/layout";
+import { checkPage, expectNoHorizontalScroll, expectNoOverflow, trackErrors } from "./utils/layout";
 
 async function remplir(page: Page) {
   await page.getByLabel("Votre nom").fill("Awa Ndong");
@@ -71,6 +71,75 @@ test.describe("Audit gratuit", () => {
     const alerte = page.getByRole("alert").filter({ hasText: "L'envoi a échoué" });
     await expect(alerte).toBeVisible();
     await expect(alerte.getByRole("link", { name: "Écrire sur WhatsApp" })).toBeVisible();
+  });
+
+  test("la formule choisie sur l'accueil est affichée et envoyée avec la demande", async ({ page }) => {
+    let corps: Record<string, unknown> | null = null;
+    await page.route("**/api/audit", async (r) => { corps = r.request().postDataJSON(); await r.fulfill({ json: { ok: true, id: "d1" } }); });
+    await page.goto("/audit-gratuit?formule=envol-web");
+    await expect(page.getByText("Formule choisie : Envol Web")).toBeVisible();
+    await expectNoHorizontalScroll(page);
+    await expectNoOverflow(page, "form");
+    await remplir(page);
+    await page.getByRole("button", { name: "Recevoir mon audit gratuit" }).click();
+    await expect(page.getByRole("heading", { name: /Merci Awa Ndong/ })).toBeVisible();
+    expect(corps).toMatchObject({ formule: "envol-web" });
+  });
+
+  test("une formule inconnue est ignorée sans message", async ({ page }) => {
+    let corps: Record<string, unknown> | null = null;
+    await page.route("**/api/audit", async (r) => { corps = r.request().postDataJSON(); await r.fulfill({ json: { ok: true, id: "d1" } }); });
+    await page.goto("/audit-gratuit?formule=pirate");
+    await expect(page.getByLabel("Votre nom")).toBeVisible();
+    await expect(page.getByText("Formule choisie")).toHaveCount(0);
+    await remplir(page);
+    await page.getByRole("button", { name: "Recevoir mon audit gratuit" }).click();
+    await expect(page.getByRole("heading", { name: /Merci Awa Ndong/ })).toBeVisible();
+    expect(corps).toMatchObject({ formule: null });
+  });
+
+  test("les besoins « Site vitrine » et « IA » sont cochables", async ({ page }) => {
+    await page.goto("/audit-gratuit");
+    for (const besoin of ["Site vitrine / landing page", "Intelligence artificielle (IA)"]) {
+      await page.getByLabel(besoin).check();
+      await expect(page.getByLabel(besoin)).toBeChecked();
+    }
+  });
+
+  test("les boutons des formules de l'accueil transmettent la formule", async ({ page }) => {
+    await page.goto("/");
+    const liens = page.locator("#formules article a, #offre a[href^='/audit-gratuit']");
+    expect(await liens.count()).toBeGreaterThan(0);
+    for (const href of await liens.evaluateAll((as) => as.map((a) => a.getAttribute("href")))) {
+      expect(href).toMatch(/^\/audit-gratuit\?formule=envol-[a-z0-9-]+$/);
+    }
+  });
+
+  test("trop de fichiers envoyés → message en français", async ({ page }) => {
+    await page.route("**/api/audit/upload-urls", (r) =>
+      r.fulfill({ status: 429, json: { erreur: "Trop de fichiers envoyés en peu de temps. Réessayez dans une heure ou écrivez-nous sur WhatsApp." } }));
+    await page.goto("/audit-gratuit");
+    await remplir(page);
+    await page.locator('input[type="file"]').first().setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: Buffer.from([137, 80, 78, 71]) });
+    await page.getByRole("button", { name: "Recevoir mon audit gratuit" }).click();
+    await expect(page.getByRole("alert").filter({ hasText: "Trop de fichiers envoyés en peu de temps." })).toBeVisible();
+  });
+
+  test("le serveur refuse trop de fichiers ou un format interdit avant toute URL d'envoi", async ({ request }) => {
+    const fichier = { nom: "logo.png", taille: 1000, type: "image/png" };
+    const trop = await request.post("/api/audit/upload-urls", { data: { fichiers: Array(6).fill(fichier) } });
+    expect(trop.status()).toBe(400);
+    expect((await trop.json()).erreur).toBe("5 fichiers maximum.");
+    const format = await request.post("/api/audit/upload-urls", { data: { fichiers: [{ ...fichier, type: "text/html" }] } });
+    expect(format.status()).toBe(400);
+    const lourd = await request.post("/api/audit/upload-urls", { data: { fichiers: [{ ...fichier, taille: 10 * 1024 * 1024 + 1 }] } });
+    expect((await lourd.json()).erreur).toBe("10 Mo maximum par fichier.");
+  });
+
+  test("la purge des fichiers refuse un appel sans le secret du cron", async ({ request }) => {
+    expect((await request.get("/api/cron/purge-fichiers")).status()).toBe(401);
+    const faux = await request.get("/api/cron/purge-fichiers", { headers: { authorization: "Bearer faux" } });
+    expect(faux.status()).toBe(401);
   });
 
   test("le bouton WhatsApp flottant ne cache pas le bouton d'envoi", async ({ page }) => {

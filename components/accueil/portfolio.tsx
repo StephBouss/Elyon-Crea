@@ -4,6 +4,10 @@ import { ArrowUpRight } from "lucide-react";
 import type { Realisation } from "@/lib/content/types";
 import { REALISATION_PLACEHOLDER } from "@/lib/content/static";
 import { siteConfig } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/site/icons/brand-icons";
+import { SphereChrome } from "./accents";
 import { CONTENEUR, SECTION, TitreSection } from "./titre-section";
 
 const domaines = [
@@ -27,13 +31,14 @@ function CarteProjet({ titre, categorie, src, resultat, illustration, lien }: {
       <div className="relative aspect-16/10 overflow-clip rounded-3xl border border-white/10 bg-raised">
         <Image src={src} alt="" fill sizes="(min-width: 1280px) 600px, (min-width: 640px) 46vw, 92vw"
           className="object-cover object-top transition-transform duration-700 ease-premium group-hover:scale-[1.04] motion-reduce:transition-none" />
+        {/* Badges à gauche : le bouton WhatsApp flottant occupe le coin inférieur droit de l’écran. */}
         {(resultat || illustration) && (
-          <span className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] rounded-full border border-white/15 bg-deep/70 px-3 py-1 text-xs font-medium text-on-dark backdrop-blur-md">
+          <span className={cn("absolute left-4 max-w-[calc(100%-2rem)]", lien ? "top-4" : "bottom-4", "rounded-full border border-white/15 bg-deep/70 px-3 py-1 text-xs font-medium text-on-dark backdrop-blur-md")}>
             {illustration ? "Illustration" : resultat}
           </span>
         )}
         {lien && (
-          <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-full bg-magenta px-3.5 py-1.5 text-xs font-semibold text-white transition-transform duration-300 group-hover:-translate-y-0.5">
+          <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-magenta px-3.5 py-1.5 text-xs font-semibold text-white transition-transform duration-300 group-hover:-translate-y-0.5">
             Voir le site <span className="sr-only">(nouvel onglet)</span>
             <ArrowUpRight aria-hidden className="size-3.5" strokeWidth={2.25} />
           </span>
@@ -62,8 +67,9 @@ function ProjetPublie({ projet }: { projet: Realisation }) {
 }
 
 export function Portfolio({ projets }: { projets: Realisation[] }) {
+  const whatsapp = buildWhatsAppLink(siteConfig.whatsappNumero, "Bonjour Elyon Créa, je souhaite recevoir votre portfolio.");
   return (
-    <section id="realisations" className={SECTION + " bg-deep-2"} aria-labelledby="realisations-titre">
+    <section id="realisations" className={SECTION + " relative isolate bg-deep-2"} aria-labelledby="realisations-titre">
       <div className={CONTENEUR}>
         <TitreSection id="realisations-titre" label="Réalisations" titre="Des résultats qui parlent d’eux-mêmes" accent="d’eux-mêmes"
           texte={projets.length
@@ -79,10 +85,18 @@ export function Portfolio({ projets }: { projets: Realisation[] }) {
           </div>
         ) : (
           <div className="mt-12 flex justify-center">
-            <a href={`mailto:${siteConfig.email}?subject=Demande%20de%20portfolio`} className="btn-ghost max-sm:w-full">Recevoir notre portfolio</a>
+            {/* WhatsApp plutôt qu’un lien e-mail, souvent sans effet sur téléphone ; à défaut, la page d’audit. */}
+            {whatsapp ? (
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-ghost max-sm:w-full">
+                <WhatsAppIcon className="size-4.5" />Recevoir notre portfolio<span className="sr-only"> sur WhatsApp (nouvel onglet)</span>
+              </a>
+            ) : (
+              <Link href="/audit-gratuit" className="btn-ghost max-sm:w-full">Recevoir notre portfolio</Link>
+            )}
           </div>
         )}
       </div>
+      <SphereChrome className="top-24 right-[8%] w-14" />
     </section>
   );
 }

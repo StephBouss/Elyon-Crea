@@ -41,6 +41,7 @@ export type Database = {
           email_notification_ok: boolean | null
           entreprise: string
           fichiers: string[]
+          formule: string | null
           id: string
           ip_hash: string
           liens: string[]
@@ -61,6 +62,7 @@ export type Database = {
           email_notification_ok?: boolean | null
           entreprise: string
           fichiers?: string[]
+          formule?: string | null
           id?: string
           ip_hash: string
           liens?: string[]
@@ -81,6 +83,7 @@ export type Database = {
           email_notification_ok?: boolean | null
           entreprise?: string
           fichiers?: string[]
+          formule?: string | null
           id?: string
           ip_hash?: string
           liens?: string[]
@@ -89,6 +92,27 @@ export type Database = {
           secteur?: string
           statut?: string
           telephone?: string
+        }
+        Relationships: []
+      }
+      envois_audit: {
+        Row: {
+          created_at: string
+          ip_hash: string
+          nb_urls: number
+          upload_id: string
+        }
+        Insert: {
+          created_at?: string
+          ip_hash: string
+          nb_urls: number
+          upload_id: string
+        }
+        Update: {
+          created_at?: string
+          ip_hash?: string
+          nb_urls?: number
+          upload_id?: string
         }
         Relationships: []
       }

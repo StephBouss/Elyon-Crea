@@ -1,5 +1,5 @@
 import { Body, Container, Head, Heading, Hr, Html, Link, Preview, Section, Text } from "@react-email/components";
-import { libelleBesoin, libelleBudget } from "@/lib/audit/schema";
+import { formuleDepuisParam, libelleBesoin, libelleBudget, nomFormule } from "@/lib/audit/schema";
 import type { DemandeEmail } from "@/lib/audit/submit";
 
 // E-mail interne, lu dans une messagerie claire : fond blanc, titres Orchidée (contraste suffisant sur blanc).
@@ -15,6 +15,7 @@ const ligne = (label: string, valeur: string) => (
 );
 
 export function NotificationAudit({ demande: d }: { demande: DemandeEmail }) {
+  const formule = formuleDepuisParam(d.formule);
   return (
     <Html lang="fr">
       <Head />
@@ -29,6 +30,7 @@ export function NotificationAudit({ demande: d }: { demande: DemandeEmail }) {
           {ligne("Secteur", d.secteur)}
           {ligne("Budget annuel", libelleBudget(d.budget))}
           {ligne("Besoins", d.besoins.map(libelleBesoin).join(" · "))}
+          {formule && ligne("Formule choisie", nomFormule(formule))}
           {ligne("Accepte les conseils par e-mail", d.consentMarketing ? "Oui" : "Non")}
           {d.message && (
             <Section style={{ margin: "16px 0" }}>

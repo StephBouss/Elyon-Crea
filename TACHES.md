@@ -51,12 +51,12 @@ Une tâche est cochée seulement quand build, lint, tests et tests Playwright pa
 - [x] 25. [Claude] Appel final + Google + vitesse mobile ≥ 90 (tâche 21) ✅ (2026-12-19 — build et lint OK · 109/109 tests unitaires · Playwright 184/184 · captures vérifiées) — plan du site, robots, fiche agence Google, image d’aperçu ; Lighthouse mobile accueil 91–93 (accessibilité, bonnes pratiques, référencement 100), audit gratuit 98
 
 ## Étape 1 · Lot 4d — Objets 3D en verre (plan `docs/superpowers/plans/2026-12-20-objets-3d-accueil.md`)
-- [ ] 39. [Claude] Préparer les visuels (images optimisées + 2 plumes recadrées)
-- [ ] 40. [Claude] Ampoule-colibri flottante dans « Problème → Solution »
-- [ ] 41. [Claude] Anneau 360° dans l'offre L'Envol 360°
-- [ ] 42. [Claude] Expertise en sombre + bandeau de plumes
-- [ ] 43. [Claude] Appel final avec le colibri de verre
-- [ ] 44. [Claude] Petits accents (plumes, sphères) sur grand écran
+- [x] 39. [Claude] Préparer les visuels (images optimisées + 2 plumes recadrées) ✅ (2026-12-21 — regroupé avec le site actuel · captures vérifiées)
+- [x] 40. [Claude] Ampoule-colibri flottante dans « Problème → Solution » ✅ (2026-12-21 — regroupé avec le site actuel · captures vérifiées)
+- [x] 41. [Claude] Anneau 360° dans l'offre L'Envol 360° ✅ (2026-12-21 — regroupé avec le site actuel · captures vérifiées)
+- [x] 42. [Claude] Expertise en sombre + bandeau de plumes ✅ (2026-12-21 — regroupé avec le site actuel · captures vérifiées)
+- [x] 43. [Claude] Appel final avec le colibri de verre ✅ (2026-12-21 — regroupé avec le site actuel · captures vérifiées)
+- [x] 44. [Claude] Petits accents (plumes, sphères) sur grand écran ✅ (2026-12-21 — regroupé avec le site actuel · captures vérifiées)
 - [ ] 45. [Claude] Vérification complète (Playwright 7 tailles, vitesse mobile ≥ 90, captures)
 - [ ] 46. [Steph] Regarder l'accueil et valider (ou demander des retouches)
 

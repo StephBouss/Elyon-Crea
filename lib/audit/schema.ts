@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+// Sans compilation à la volée : Zod sonde sinon `new Function`, que la CSP du site interdit (violation signalée).
+z.config({ jitless: true });
+
 /** Liste provisoire — à valider par Steph (tâche 30). */
 export const SECTEURS = [
   "Banque & Finance",
@@ -29,7 +32,25 @@ export const BESOINS = [
   { value: "video", label: "Produire des vidéos / contenu" },
   { value: "audit-marketing", label: "Auditer ma stratégie marketing" },
   { value: "evenement", label: "Organiser un événement / activation" },
+  { value: "site-vitrine", label: "Site vitrine / landing page" },
+  { value: "ia", label: "Intelligence artificielle (IA)" },
 ] as const;
+
+/** Formules de l'accueil (slugs de la table `formules`) : celle choisie arrive par `?formule=<slug>`. */
+export const FORMULES = [
+  { slug: "envol-decouverte", nom: "Envol Découverte" },
+  { slug: "envol-web", nom: "Envol Web" },
+  { slug: "envol-360", nom: "Envol 360°" },
+  { slug: "envol-signature", nom: "Envol Signature" },
+] as const;
+export type FormuleSlug = (typeof FORMULES)[number]["slug"];
+const FORMULE_SLUGS = FORMULES.map((f) => f.slug) as [FormuleSlug, ...FormuleSlug[]];
+
+/** Slug connu lu dans l'adresse, sinon null (un paramètre inconnu est ignoré sans message). */
+export function formuleDepuisParam(valeur: string | string[] | null | undefined): FormuleSlug | null {
+  return typeof valeur === "string" && (FORMULE_SLUGS as string[]).includes(valeur) ? (valeur as FormuleSlug) : null;
+}
+export const nomFormule = (slug: FormuleSlug) => FORMULES.find((f) => f.slug === slug)?.nom ?? slug;
 
 export const FICHIERS_MAX = 5;
 export const FICHIER_TAILLE_MAX = 10 * 1024 * 1024;
@@ -65,6 +86,8 @@ export const auditFormSchema = z.object({
     .max(LIENS_MAX, `${LIENS_MAX} liens maximum.`),
   consentConfidentialite: z.literal(true, { message: "Vous devez accepter la politique de confidentialité." }),
   consentMarketing: z.boolean(),
+  /** Formule choisie sur l'accueil : facultative, et une valeur inconnue devient null sans bloquer la demande. */
+  formule: z.enum(FORMULE_SLUGS).nullable().optional().catch(null),
   /** Piège à robots : champ invisible qui doit rester vide. */
   website: z.string().max(200).optional(),
 });

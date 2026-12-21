@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  auditFormSchema, auditSubmissionSchema, cheminFichier, uploadRequestSchema, FICHIER_TAILLE_MAX,
+  auditFormSchema, auditSubmissionSchema, cheminFichier, formuleDepuisParam, libelleBesoin, nomFormule,
+  uploadRequestSchema, FICHIER_TAILLE_MAX,
 } from "@/lib/audit/schema";
 
 const valide = {
@@ -109,5 +110,46 @@ describe("cheminFichier", () => {
   it("gère les noms sans extension ou vides", () => {
     expect(cheminFichier("abc", 2, "document")).toBe("abc/3-document");
     expect(cheminFichier("abc", 0, "###.pdf")).toBe("abc/1-fichier.pdf");
+  });
+});
+
+describe("nouveaux besoins", () => {
+  it("propose « Site vitrine / landing page » et « Intelligence artificielle (IA) »", () => {
+    expect(libelleBesoin("site-vitrine")).toBe("Site vitrine / landing page");
+    expect(libelleBesoin("ia")).toBe("Intelligence artificielle (IA)");
+  });
+  it("les accepte côté formulaire et côté serveur", () => {
+    const besoins = ["site-vitrine", "ia"];
+    expect(auditFormSchema.safeParse({ ...valide, besoins }).success).toBe(true);
+    expect(auditSubmissionSchema.safeParse({ ...valide, besoins, uploadId: null, fichiers: [] }).success).toBe(true);
+  });
+});
+
+describe("formule choisie", () => {
+  it("reconnaît les formules publiées et leur nom", () => {
+    expect(formuleDepuisParam("envol-decouverte")).toBe("envol-decouverte");
+    expect(formuleDepuisParam("envol-web")).toBe("envol-web");
+    expect(formuleDepuisParam("envol-360")).toBe("envol-360");
+    expect(nomFormule("envol-web")).toBe("Envol Web");
+    expect(nomFormule("envol-360")).toBe("Envol 360°");
+    expect(nomFormule("envol-decouverte")).toBe("Envol Découverte");
+  });
+  it("ignore un paramètre absent, inconnu ou répété", () => {
+    expect(formuleDepuisParam(null)).toBeNull();
+    expect(formuleDepuisParam(undefined)).toBeNull();
+    expect(formuleDepuisParam("")).toBeNull();
+    expect(formuleDepuisParam("pirate")).toBeNull();
+    expect(formuleDepuisParam("ENVOL-WEB")).toBeNull();
+    expect(formuleDepuisParam(["envol-web", "envol-360"])).toBeNull();
+  });
+  it("est facultative et transmise au serveur", () => {
+    expect(auditSubmissionSchema.safeParse({ ...valide, uploadId: null, fichiers: [] }).success).toBe(true);
+    const r = auditSubmissionSchema.safeParse({ ...valide, formule: "envol-web", uploadId: null, fichiers: [] });
+    expect(r.success && r.data.formule).toBe("envol-web");
+  });
+  it("une formule inconnue envoyée au serveur est ignorée sans bloquer la demande", () => {
+    const r = auditSubmissionSchema.safeParse({ ...valide, formule: "<script>", uploadId: null, fichiers: [] });
+    expect(r.success).toBe(true);
+    expect(r.success && r.data.formule).toBeNull();
   });
 });

@@ -1,10 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
+import colibriVerre from "@/public/images/visuels/colibri-verre.webp";
+import ampouleColibri from "@/public/images/visuels/ampoule-colibri.webp";
 import { ArrowRight, Check, Clock, Gift, Layers, Minus, Plus, Rocket, ShieldCheck, User, Zap } from "lucide-react";
 import { POLES } from "@/lib/content/expertises";
 import type { FaqItem } from "@/lib/content/types";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
-import { Lumieres, Plumes } from "./plumes";
+import { AccentPlume, SphereChrome } from "./accents";
+import { ObjetFlottant } from "./objet-flottant";
+import { Lumieres } from "./plumes";
 import { AvecAccent, CONTENEUR, GRAND_TITRE, SECTION, Surtitre, TitreSection } from "./titre-section";
 
 const TRAIT = 1.75;
@@ -58,15 +63,22 @@ export function ProblemeSolution() {
   return (
     <section id="probleme" className={cn(SECTION, "relative isolate")} aria-labelledby="probleme-titre">
       <div className={cn(CONTENEUR, DUO)}>
-        <div className="min-w-0 lg:py-12">
+        <div className="min-w-0">
           <Surtitre>Le problème</Surtitre>
           <h2 id="probleme-titre" data-titre className="mt-5 font-display text-[clamp(1.625rem,2.8vw,2.25rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-balance text-ink">
             Une image qui fait « amateur » fait fuir vos clients avant même de vous parler.
           </h2>
           <p data-apparition className="text-body-lg mt-6 text-pretty text-ink-muted">On vous juge en 3 secondes. Un logo bricolé, un site absent, des visuels réseaux incohérents… et le client sérieux passe à côté, même si votre travail est excellent. Et jongler avec cinq prestataires différents ne donne qu’une image décousue et des délais qui s’éternisent.</p>
+          <ObjetFlottant
+            image={ampouleColibri}
+            alt="Ampoule en verre lumineuse où se pose un colibri : l’idée qui prend son envol"
+            sizes="(min-width: 1024px) 24rem, (min-width: 768px) 420px, 300px"
+            className="mx-auto mt-10 w-full max-w-[300px] md:max-w-[420px] lg:mt-8 lg:max-w-sm"
+          />
         </div>
         <Separateur fleche />
-        <div data-apparition className="carte-lumineuse relative min-w-0 rounded-3xl border border-line bg-raised p-6 md:p-10">
+        {/* Sur PC, la carte Solution se centre face au problème et à l’ampoule : plus de grand vide dessous. */}
+        <div data-apparition className="carte-lumineuse relative min-w-0 rounded-3xl border border-line bg-raised p-6 md:p-10 lg:self-center">
           <Surtitre className="text-accent">Solution — L’Envol 360°</Surtitre>
           <h2 className="mt-5 font-display text-[clamp(1.625rem,2.8vw,2.25rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-balance text-ink">
             <AvecAccent texte="L’Envol 360° — votre marque complète, clé en main." accent="clé en main." />
@@ -89,7 +101,7 @@ export function ProblemeSolution() {
             ))}
           </ul>
           <Link data-magnetique className="btn-pill max-sm:w-full" href="/#formules">
-            Réserve ton offre<ArrowRight aria-hidden className="fleche-glisse size-4" strokeWidth={2} />
+            Réservez votre offre<ArrowRight aria-hidden className="fleche-glisse size-4" strokeWidth={2} />
           </Link>
         </div>
       </div>
@@ -149,7 +161,7 @@ export function Faq({ questions }: { questions: FaqItem[] }) {
     ? [...questions, ...questionsPratiques.filter(({ id }) => id === "auditer" || id === "delai")]
     : questionsPratiques;
   return (
-    <section id="faq" className={cn(SECTION, "bg-deep-2")} aria-labelledby="faq-titre">
+    <section id="faq" className={cn(SECTION, "relative isolate bg-deep-2")} aria-labelledby="faq-titre">
       <div className={cn(CONTENEUR, "grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20")}>
         <TitreSection id="faq-titre" label="FAQ" titre="Questions fréquentes" centre={false} className="mb-0 lg:sticky lg:top-32 lg:self-start" />
         <div data-cascade className="min-w-0 border-t border-line">
@@ -167,6 +179,8 @@ export function Faq({ questions }: { questions: FaqItem[] }) {
           ))}
         </div>
       </div>
+      <AccentPlume numero={2} className="top-6 right-[3%] w-20" parallaxe={-30} />
+      <SphereChrome className="bottom-16 left-[4%] w-10" />
     </section>
   );
 }
@@ -175,29 +189,26 @@ export function AppelAudit() {
   return (
     <section className="pb-20 md:pb-28" aria-labelledby="appel-titre">
       <div className={CONTENEUR}>
-        <div data-apparition className="theme-sombre relative isolate overflow-clip rounded-3xl bg-magenta px-6 py-16 text-center md:px-12 md:py-24">
-          <header className="mx-auto max-w-4xl">
+        <div data-apparition className="relative isolate overflow-clip rounded-3xl border border-line bg-deep-2 px-6 py-16 text-center md:px-12 md:py-24 lg:py-28 lg:text-left">
+          <header className="mx-auto max-w-4xl lg:mx-0 lg:max-w-xl">
             <p className="text-label inline-flex items-center gap-2.5 text-white before:size-1.5 before:rounded-full before:bg-cyan before:content-['']">Audit gratuit</p>
             <h2 id="appel-titre" data-titre className="mt-5 font-display text-[clamp(2rem,4.8vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-white">
               Prêt à faire décoller votre marque ?
             </h2>
-            <p className="text-body-lg mx-auto mt-6 max-w-2xl text-pretty text-white/90">Commencez par un audit gratuit de votre image. Nous identifions avec vous ce qui peut être amélioré et les premières actions à mettre en place.</p>
+            <p className="text-body-lg mx-auto mt-6 max-w-2xl text-pretty text-white/90 lg:mx-0">Commencez par un audit gratuit de votre image. Nous identifions avec vous ce qui peut être amélioré et les premières actions à mettre en place.</p>
           </header>
-          <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-            <Link data-magnetique href="/audit-gratuit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-white px-6 py-3 text-center font-display text-[0.9375rem] font-semibold text-magenta transition-colors hover:bg-magenta-soft focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white">
+          <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
+            <Link data-magnetique href="/audit-gratuit" className="btn-pill">
               <Zap aria-hidden className="size-4.5" strokeWidth={TRAIT} />Recevoir mon audit gratuit
             </Link>
             <a className={CONTOUR} href="#offre"><Rocket aria-hidden className="size-4.5" strokeWidth={TRAIT} />Découvrir L’Envol 360°</a>
           </div>
           <p className="mt-7 text-sm text-white/85">Sans engagement · Réponse {siteConfig.delaiReponse}</p>
-          <div aria-hidden="true" data-allow-overflow className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
-            <div data-parallaxe="-35" className="halo halo-cyan top-0 right-0 w-[min(40rem,90%)]" />
-            <div data-parallaxe="-15" className="absolute bottom-6 left-6 w-24 opacity-90 md:bottom-10 md:left-12 md:w-36">
-              <Plumes dessin planent className="w-full" />
+          <div data-fond-cta aria-hidden="true" data-allow-overflow className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
+            <div data-parallaxe="-6" className="absolute inset-x-0 -top-[6%] h-[112%]">
+              <Image src={colibriVerre} alt="" fill sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover object-[72%_50%]" />
             </div>
-            <div data-parallaxe="-50" className="absolute top-8 right-8 w-14 opacity-50 md:top-12 md:right-16 md:w-20">
-              <Plumes dessin className="w-full text-white" />
-            </div>
+            <div className="voile-cta absolute inset-0" />
           </div>
         </div>
       </div>

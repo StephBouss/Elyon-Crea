@@ -2,25 +2,27 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  AlertCircle, ArrowRight, BarChart2, Briefcase, ChevronDown, Loader2, Mail, Megaphone, MessageSquare, Palette, Phone,
-  ShoppingCart, TrendingUp, User, Video, type LucideIcon,
+  AlertCircle, ArrowRight, BarChart2, Briefcase, ChevronDown, Globe, Loader2, Mail, Megaphone, MessageSquare, Palette, Phone,
+  ShoppingCart, Sparkles, Star, TrendingUp, User, Video, type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useForm, useWatch, type FieldError } from "react-hook-form";
 import { AuditSuccess } from "@/components/site/audit/audit-success";
 import { FilePicker } from "@/components/site/audit/file-picker";
 import { LinksInput } from "@/components/site/audit/links-input";
 import { WhatsAppIcon } from "@/components/site/icons/brand-icons";
 import { envoyerDemandeAudit } from "@/lib/audit/client";
-import { auditFormSchema, BESOINS, BUDGETS, SECTEURS, type AuditFormValues } from "@/lib/audit/schema";
+import {
+  auditFormSchema, BESOINS, BUDGETS, formuleDepuisParam, nomFormule, SECTEURS, type AuditFormValues,
+} from "@/lib/audit/schema";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 const ICONES_BESOINS: Record<string, LucideIcon> = {
   identite: Palette, visibilite: TrendingUp, ecommerce: ShoppingCart, video: Video,
-  "audit-marketing": BarChart2, evenement: Megaphone,
+  "audit-marketing": BarChart2, evenement: Megaphone, "site-vitrine": Globe, ia: Sparkles,
 };
 
 /** Champ sombre de la charte : fond aubergine profond, filet fin, arrondi 6 px, halo magenta lumineux au focus. */
@@ -48,7 +50,19 @@ const aria = (id: string, erreur?: FieldError) => ({
   "aria-describedby": erreur ? `${id}-erreur` : undefined,
 });
 
+const sansAbonnement = () => () => {};
+
+/**
+ * Formule choisie sur l'accueil (`?formule=<slug>`), lue dans le navigateur : la page reste pré-générée.
+ * Un slug inconnu donne null et n'affiche rien.
+ */
+function useFormuleChoisie() {
+  const recherche = useSyncExternalStore(sansAbonnement, () => window.location.search, () => "");
+  return formuleDepuisParam(new URLSearchParams(recherche).get("formule"));
+}
+
 export function AuditForm() {
+  const formule = useFormuleChoisie();
   const [etat, setEtat] = useState<Etat>({ etape: "formulaire" });
   const [fichiers, setFichiers] = useState<File[]>([]);
   const { register, handleSubmit, setValue, control, trigger, formState: { errors, isSubmitted } } = useForm({
@@ -65,7 +79,7 @@ export function AuditForm() {
 
   const envoyer = async (valeurs: AuditFormValues) => {
     setEtat({ etape: "envoi" });
-    const resultat = await envoyerDemandeAudit(valeurs, fichiers);
+    const resultat = await envoyerDemandeAudit({ ...valeurs, formule }, fichiers);
     setEtat(resultat.ok
       ? { etape: "succes", nom: valeurs.nom, entreprise: valeurs.entreprise }
       : { etape: "erreur", message: resultat.message });
@@ -82,6 +96,12 @@ export function AuditForm() {
 
   return (
     <form noValidate onSubmit={handleSubmit(envoyer)} className="scheme-dark space-y-8" aria-busy={envoi}>
+      {formule && (
+        <p className="flex min-w-0 items-start gap-3 rounded-md border border-magenta-dark/40 bg-magenta/20 px-4 py-3 text-base text-ink">
+          <Star aria-hidden size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-magenta-text-dark" />
+          <span className="min-w-0">Formule choisie : <strong className="font-semibold">{nomFormule(formule)}</strong></span>
+        </p>
+      )}
       <fieldset disabled={envoi} className="min-w-0 space-y-8">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="min-w-0">

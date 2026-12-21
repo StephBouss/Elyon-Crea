@@ -91,3 +91,32 @@
 /* Flèche des liens et boutons : elle glisse au survol. */
 .fleche-glisse { transition: transform 0.4s var(--ease-premium); }
 :is(a, button):hover > .fleche-glisse { transform: translateX(4px); }
+
+/*
+ * Objets 3D en verre (Lot 4d). Le conteneur [data-objet-3d] reçoit parallaxe et inclinaison (GSAP) ;
+ * l'enfant .objet-flottant porte le flottement CSS, pour que les deux transformations ne se gênent pas.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .objet-flottant { animation: flotter 6s ease-in-out infinite; }
+}
+@keyframes flotter { 50% { transform: translate3d(0, -8px, 0); } }
+
+/* Bords de l'image fondus dans le fond aubergine : aucun rectangle visible. */
+.fondu-bords { mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+
+/* Bandeau de plumes : fondu en haut et en bas, il se raccorde aux sections voisines. */
+.fondu-bandeau { mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }
+
+/* Voile de lisibilité du CTA final : uni sur mobile et tablette, plus léger à droite sur PC (côté colibri). */
+.voile-cta { background: color-mix(in srgb, var(--color-deep-2) 72%, transparent); }
+@media (min-width: 1024px) {
+  .voile-cta { background: linear-gradient(90deg, var(--color-deep-2) 30%, color-mix(in srgb, var(--color-deep-2) 55%, transparent) 55%, transparent 80%); }
+}
+
+/* Petite sphère chrome (accent décoratif, aucune image) : reflet blanc, teinte magenta et cyan. */
+.sphere-chrome {
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #fff 0 5%, color-mix(in srgb, var(--color-cyan) 55%, #fff) 16%, var(--color-magenta-dark) 52%, var(--color-deep-2) 82%);
+  opacity: 0.85;
+}

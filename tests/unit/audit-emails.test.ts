@@ -17,6 +17,7 @@ const demande: DemandeEmail = {
   telephone: "077123456",
   budget: "500k-2m",
   besoins: ["identite", "video"],
+  formule: "envol-web",
   message: "Ligne 1\nLigne 2",
   liens: ["https://boutique-awa.ga"],
   fichiers: ["u/1-logo.png"],
@@ -64,5 +65,14 @@ describe("e-mail de notification", () => {
   it("indique où trouver les fichiers si les liens sont indisponibles", async () => {
     const page = await html(createElement(NotificationAudit, { demande: { ...demande, liensTelechargement: [] } }));
     expect(page).toContain("audit-fichiers");
+  });
+});
+
+describe("e-mail de notification — formule choisie", () => {
+  it("indique la formule choisie sur l’accueil", async () => {
+    expect(await html(createElement(NotificationAudit, { demande }))).toContain("Formule choisie :</strong> Envol Web");
+  });
+  it("n’affiche rien quand aucune formule n’est choisie", async () => {
+    expect(await html(createElement(NotificationAudit, { demande: { ...demande, formule: null } }))).not.toContain("Formule choisie");
   });
 });
